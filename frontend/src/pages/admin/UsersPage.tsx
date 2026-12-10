@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { usersService, userKeys } from "@/services/users";
 import { userLabel } from "@/utils/format";
+import { ChevronCell } from "@/components/ui/ChevronCell";
 
 export function UsersPage() {
   const { t } = useTranslation();
@@ -50,18 +51,7 @@ export function UsersPage() {
                 </span>
               </td>
               <td>{u.is_superadmin ? "✓" : ""}</td>
-              <td className="sf-table__chevron" aria-hidden>
-                <svg viewBox="0 0 16 16" width="16" height="16">
-                  <path
-                    d="M5 2.5 11.5 8 5 13.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </td>
+              <ChevronCell />
             </tr>
           ))}
         </tbody>

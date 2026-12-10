@@ -25,6 +25,7 @@ from ..repositories import get_repos
 from ..storage import BlobNotFound, get_blob_store
 from . import gpx as gpx_service
 from . import ingestion
+from .users import user_summary
 
 
 def _parse_ts(iso: str) -> datetime:
@@ -124,8 +125,7 @@ def complete_import(import_row, *, boat_id: uuid.UUID,
         ingestion.stage_raw_upload(upload.id, import_row.original_filename, blob.get_bytes(raw_key))
         repos.ingest.update_import(import_row.id, {"status": "processed"})
 
-    from ..routers._common import user_summary  # local: avoids an import cycle
-
+    
     return {
         # Flat, same shape as GET /api/imports/{id} (frontend's `ImportRow`)
         # — the wizard polls that endpoint after this call and assigns both

@@ -1,0 +1,142 @@
+# The architecture of this project, read by ff arch, ff lint (ARCHNAME/ARCHDEP) and ff orient. Edited by hand from context.md.
+[architecture]
+style = "rest-layered"
+summary = "FastAPI REST API (router -> service -> repository -> model), React SPA wrapped by Capacitor, standalone OTA server, processing workers and a shared wind library"
+
+# Before "service": the first matching [[layer]] classifies a file, and the two
+# pure services below must be held to the leaf rule, not the service one.
+[[layer]]
+name = "domain-meta"
+paths = ["backend/richtext.py", "backend/legal.py", "backend/onboarding.py", "backend/support.py", "backend/services/geo.py", "backend/services/maneuver_reconciliation.py"]
+may_import = []
+role = "leaf modules, no project imports: prose sanitiser, version/id tracking for copy that lives in the frontend, and pure no-I/O helpers (geo math, maneuver time-window reconciliation) that repositories may call"
+example = "backend/richtext.py"
+
+[[layer]]
+name = "router"
+paths = ["backend/routers/**"]
+may_import = ["service", "repository", "schema", "auth", "storage", "model", "domain-meta"]
+role = "HTTP and routing only, one module per resource, registered in ALL_ROUTERS; shared helpers in routers/_common.py"
+example = "backend/routers/boats.py"
+
+[[layer]]
+name = "service"
+paths = ["backend/services/**"]
+may_import = ["repository", "schema", "storage", "model", "auth", "windfusion", "domain-meta"]
+role = "business logic by domain; no HTTP concerns"
+example = "backend/services/boat_merge.py"
+
+[[layer]]
+name = "auth"
+paths = ["backend/auth/**"]
+may_import = ["repository", "model", "schema", "domain-meta"]
+role = "passwords, tokens, permissions, RBAC seed"
+example = "backend/auth/permissions.py"
+
+[[layer]]
+name = "repository"
+paths = ["backend/repositories/**"]
+may_import = ["model", "domain-meta"]
+role = "data access only; base in base.py, SQL in sql/"
+example = "backend/repositories/sql/boat_repo.py"
+
+[[layer]]
+name = "schema"
+paths = ["backend/schemas/**"]
+may_import = ["domain-meta", "model"]
+role = "Pydantic request/response DTOs, separate from ORM models; prose fields use backend/richtext.py types"
+example = "backend/schemas/boat.py"
+
+[[layer]]
+name = "model"
+paths = ["backend/db/**"]
+may_import = []
+role = "SQLAlchemy ORM entities; every change needs an Alembic migration"
+example = "backend/db/models/boat.py"
+
+[[layer]]
+name = "storage"
+paths = ["backend/storage/**"]
+may_import = ["external"]
+role = "object-store abstraction (S3/MinIO)"
+example = "backend/storage/object_store.py"
+
+[[layer]]
+name = "page"
+paths = ["frontend/src/pages/**"]
+may_import = ["component", "hook", "client", "state", "util"]
+role = "one route; data through hooks"
+example = "frontend/src/pages/diario/ImportPage.tsx"
+
+[[layer]]
+name = "component"
+paths = ["frontend/src/components/**", "frontend/src/onboarding/**"]
+may_import = ["hook", "client", "state", "util"]
+role = "shared UI and guided tours; page-block primitives in components/ui"
+example = "frontend/src/components/ui/Combobox.tsx"
+
+[[layer]]
+name = "hook"
+paths = ["frontend/src/hooks/**"]
+may_import = ["client", "state", "util"]
+role = "TanStack Query data hooks"
+example = "frontend/src/hooks/useLiveRecordingPresence.ts"
+
+[[layer]]
+name = "client"
+paths = ["frontend/src/api/**", "frontend/src/services/**", "frontend/src/plugins/**", "frontend/src/demo/**"]
+may_import = ["state", "util"]
+role = "API client, native/offline services, demo fixtures; no React UI"
+example = "frontend/src/services/offlineCache.ts"
+
+[[layer]]
+name = "state"
+paths = ["frontend/src/contexts/**", "frontend/src/stores/**"]
+may_import = ["client", "util"]
+role = "app-wide state"
+example = "frontend/src/stores/unitsStore.ts"
+
+[[layer]]
+name = "util"
+paths = ["frontend/src/utils/**", "frontend/src/types/**", "frontend/src/config/**", "frontend/src/content/**", "frontend/src/i18n/**"]
+may_import = ["state"]
+role = "pure helpers, types, copy"
+example = "frontend/src/utils/markRoles.ts"
+
+# Not project code: third-party Python packages whose dotted path contains a
+# segment named like a frontend layer folder (botocore.config, sklearn.utils).
+# The "@/" alias makes a bare "config"/"utils" resolve to the frontend "util"
+# layer, so without this entry those imports read as Python -> TypeScript.
+[[layer]]
+name = "external"
+paths = ["botocore/**", "sklearn/**"]
+may_import = []
+role = "third-party packages that would otherwise be mistaken for a frontend layer"
+
+[[layer]]
+name = "ota"
+paths = ["ota-service/src/**"]
+may_import = []
+role = "standalone Express OTA server: no backend or database dependency"
+example = "ota-service/src/server.ts"
+
+[[layer]]
+name = "worker"
+paths = ["workers/**"]
+may_import = ["windfusion", "external"]
+role = "heavy processing, self-contained: never imports backend/; reports results through the HTTP callback"
+example = "workers/process_upload/processing/wind.py"
+
+[[layer]]
+name = "windfusion"
+paths = ["libs/xgsail_windfusion/**"]
+may_import = []
+role = "stdlib-only shared wind fusion, imported by backend services and the worker"
+example = "libs/xgsail_windfusion/xgsail_windfusion/waypoint.py"
+
+[conventions]
+endpoints = "router in backend/routers (add to ALL_ROUTERS), DTO in schemas/, logic in services/, queries in repositories/sql/, then a TanStack Query hook"
+auth = "always through current_user() (Bearer for native, cookie for web); never read the auth cookie directly"
+payloads = "a resource served by more than one router has one payload builder in routers/_common.py"
+migrations = "any db/models change ships with an Alembic revision that has a working downgrade"
+styles = "global sf-* primitives in styles/global.css, everything else in a colocated Component.module.css"

@@ -86,44 +86,17 @@ class _IssuedTokens:
         self.refresh = refresh
 
 
-def _set_auth_cookies(response: Response, user_id: uuid.UUID) -> _IssuedTokens:
+def _set_auth_cookies(
+    response: Response, user_id: uuid.UUID,
+    family_id: Optional[str] = None, prev_id: Optional[uuid.UUID] = None,
+) -> _IssuedTokens:
     """Issue access+refresh+csrf, set them as cookies (web), and persist the
     refresh token row. Also returns the raw values for the JSON body
-    (native)."""
+    (native). A login starts a new refresh family; a refresh rotation passes
+    the current ``family_id`` and the row it replaces as ``prev_id``."""
     secure = cookie_secure()
-
-    access = issue_access_token(user_id)
-    response.set_cookie(
-        ACCESS_COOKIE, access, httponly=True, secure=secure,
-        samesite="lax", max_age=access_max_age(), path="/",
-    )
-
-    refresh = new_refresh_token()
-    repos.auth_tokens.create(
-        user_id=user_id,
-        token_hash=hash_refresh(refresh),
-        family_id=new_family_id(),
-        issued_at=datetime.now(timezone.utc),
-        expires_at=refresh_expiry(),
-    )
-    response.set_cookie(
-        REFRESH_COOKIE, refresh, httponly=True, secure=secure,
-        samesite="lax", max_age=refresh_max_age(), path=REFRESH_COOKIE_PATH,
-    )
-
-    csrf = new_csrf_token()
-    response.set_cookie(
-        CSRF_COOKIE, csrf, httponly=False, secure=secure,
-        samesite="lax", max_age=refresh_max_age(), path="/",
-    )
-    return _IssuedTokens(csrf, access, refresh)
-
-
-def _rotate_refresh(
-    response: Response, user_id: uuid.UUID, family_id: str, prev_id: uuid.UUID
-) -> _IssuedTokens:
-    """Issue a fresh access + rotated refresh in the same family."""
-    secure = cookie_secure()
+    if family_id is None:
+        family_id = new_family_id()
 
     access = issue_access_token(user_id)
     response.set_cookie(
@@ -273,7 +246,7 @@ def refresh(request: Request, response: Response, body: Optional[RefreshModel] =
         _clear_auth_cookies(response)
         raise HTTPException(401, "Refresh token expired")
     # Rotate: mint a successor in the same family, revoke the presented one.
-    issued = _rotate_refresh(response, row.user_id, row.family_id, row.id)
+    issued = _set_auth_cookies(response, row.user_id, row.family_id, row.id)
     repos.auth_tokens.revoke(row.id, datetime.now(timezone.utc))
     return {
         "csrf_token": issued.csrf,

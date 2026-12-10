@@ -6,21 +6,8 @@
 Database-free, following ``test_boat_session_notes.py``: an in-memory SQLite
 engine with the real repositories over the real ORM tables, plus a fake
 ``get_repos()``/``get_blob_store()`` for the service-layer helpers.
-
-``media.session_photo_payload`` does ``from ..routers._common import
-user_summary`` as a local import (the established pattern in
-``services/physio.py``/``nav_source.py`` — "avoids an import cycle"). Actually
-importing ``backend.routers._common`` for real pulls in every router module
-and, through them, a live AWS/Postgres client at import time (see
-``test_admin_access_log.py``'s comment) — infeasible in this suite. So these
-tests pre-seed ``sys.modules`` with a tiny fake ``backend.routers``/
-``backend.routers._common`` before exercising anything that triggers that
-import, exactly the way a real ``user_summary`` would answer for the users
-seeded in the fixture DB below.
 """
 
-import sys
-import types
 import uuid
 from datetime import datetime, timedelta, timezone
 
@@ -97,34 +84,15 @@ def repos(db):
 
 
 @pytest.fixture(autouse=True)
-def _fake_router_common(monkeypatch, repos):
-    """Stand in for the real ``backend.routers._common.user_summary`` (see
-    module docstring) with one backed by this test's own fixture DB, so
-    ``media.session_photo_payload`` sees real names instead of crashing on
-    import."""
-    def user_summary(user_id):
-        if user_id is None:
-            return None
-        u = repos.users.get_by_id(user_id)
-        if u is None:
-            return None
-        return {"id": u.id, "first_name": u.first_name, "last_name": u.last_name,
-                "email": u.email, "profile_image": None}
-
-    fake_common = types.ModuleType("backend.routers._common")
-    fake_common.user_summary = user_summary
-    monkeypatch.setitem(sys.modules, "backend.routers", types.ModuleType("backend.routers"))
-    monkeypatch.setitem(sys.modules, "backend.routers._common", fake_common)
-
-
-@pytest.fixture(autouse=True)
 def _wire_media(monkeypatch, repos):
     """``services/media.py`` resolves ``get_repos()``/``get_blob_store()`` at
     call time — point both at this test's fixtures instead of the real
     (DB/S3-backed) singletons."""
     import backend.services.media as media
+    import backend.services.users as users
 
     monkeypatch.setattr(media, "get_repos", lambda: repos)
+    monkeypatch.setattr(users, "get_repos", lambda: repos)
     monkeypatch.setattr(media, "get_blob_store", lambda: _FakeBlobStore())
     return media
 

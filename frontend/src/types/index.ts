@@ -1210,3 +1210,33 @@ export interface AdminAccessLogEntry {
   actor: UserSummary | null;
   target: UserSummary | null;
 }
+
+/** Who/what an activity or regatta is attributed to, shown as an extra badge
+ * next to the kind badge (personal vs. club vs. group — color + text, not
+ * just color, per the diario redesign). */
+export type Ownership = {
+  // "crew" = an outing someone else created that I was aboard for; it reaches
+  // my diary through session_crew, not through authorship.
+  kind: "personal" | "crew" | "club" | "group";
+  name?: string;
+};
+
+export type EventItem =
+  | {
+      kind: "regatta";
+      id: UUID;
+      title: string;
+      date: string | null;
+      endDate: string | null;
+      regatta: Regatta;
+      ownership?: Ownership;
+    }
+  | {
+      kind: "activity";
+      id: UUID;
+      title: string;
+      date: string | null;
+      endDate: null;
+      activity: Activity;
+      ownership?: Ownership;
+    };

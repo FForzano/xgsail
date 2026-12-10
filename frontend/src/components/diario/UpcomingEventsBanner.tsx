@@ -10,7 +10,7 @@ import { groupsService, groupKeys } from "@/services/groups";
 import { fmtDateTime } from "@/utils/format";
 import { activityDisplayName } from "@/utils/activityName";
 import { useOnboarding } from "@/onboarding/OnboardingContext";
-import type { EventItem } from "@/components/diario/EventRow";
+import type { EventItem } from "@/types";
 import styles from "./calloutStrip.module.css";
 
 const LIMIT = 5;

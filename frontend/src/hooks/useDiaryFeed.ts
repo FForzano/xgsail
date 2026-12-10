@@ -8,7 +8,7 @@ import { groupsService, groupKeys } from "@/services/groups";
 import { useInfiniteScrollSentinel } from "@/hooks/useInfiniteScrollSentinel";
 import { useAuth } from "@/hooks/useAuth";
 import { activityDisplayName } from "@/utils/activityName";
-import type { EventItem, Ownership } from "@/components/diario/EventRow";
+import type { EventItem, Ownership } from "@/types";
 
 const PAGE_SIZE = 20;
 

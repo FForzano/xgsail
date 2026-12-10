@@ -4,7 +4,8 @@ Pure functions, no I/O — shared by GPX parsing and course auto-suggestion.
 """
 
 import math
-from datetime import datetime
+from datetime import datetime, timezone
+from typing import Optional
 
 EARTH_RADIUS_M = 6_371_000.0
 METERS_PER_DEG_LAT = 111_320.0
@@ -57,6 +58,16 @@ def mean_angle_deg(angles: list[float]) -> float:
 def angle_diff_deg(a: float, b: float) -> float:
     """Smallest signed difference a-b, in degrees, in [-180, 180]."""
     return (a - b + 180.0) % 360.0 - 180.0
+
+
+def parse_point_t(t: str) -> Optional[datetime]:
+    """Parse a sensor point's ``t`` field (ISO timestamp), assuming UTC if no
+    offset is given."""
+    try:
+        dt = datetime.fromisoformat(t.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
 
 
 def iso_diff_seconds(end: str, start: str) -> float:

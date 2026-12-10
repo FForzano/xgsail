@@ -406,7 +406,7 @@ def register_gps_stream(upload_id: uuid.UUID, session_id: uuid.UUID,
         waypoints = sample_wind_waypoints(points)
         write_wind_cache(prefix, waypoints, started_at, ended_at, session_id=session_id)
     except Exception:
-        pass
+        logger.warning("wind cache pre-fetch failed for upload %s", upload_id, exc_info=True)
     if background_tasks is not None:
         background_tasks.add_task(dispatch_analysis, bucket_name(), prefix)
     return prefix

@@ -22,6 +22,7 @@ from ..db.models.ingest import PHYSIO_SENSOR_TYPES
 from ..repositories import get_repos
 from ..storage import get_blob_store
 from . import hr_zones as hr_zones_service
+from .users import user_summary
 
 
 def visible_physio_streams(session, user) -> "list[tuple[object, object]]":
@@ -54,8 +55,7 @@ def session_physio(session, user) -> list[dict]:
     not be able to tell "this session has no watch data" apart from "this
     session has data you aren't allowed to see".
     """
-    from ..routers._common import user_summary  # local: avoids an import cycle
-
+    
     repos = get_repos()
     stats_by_upload = repos.ingest.list_physio_stats_for_session(session.id)
     blob = get_blob_store()

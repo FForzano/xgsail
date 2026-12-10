@@ -138,7 +138,9 @@ export function useAutoSaveOnClose(options: {
     confirming && options.discard ? (
       <ConfirmDialog
         title={t("common.discardChanges")}
-        message={t(options.discard.destroysRecord() ? "common.discardConfirmNew" : "common.discardConfirm")}
+        message={t(
+          options.discard.destroysRecord() ? "common.discardConfirmNew" : "common.discardConfirm",
+        )}
         busy={discarding}
         onConfirm={confirmDiscard}
         onClose={() => setConfirming(false)}
