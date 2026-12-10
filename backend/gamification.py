@@ -153,6 +153,7 @@ class SessionRecord:
     loa_m: Optional[float] = None
     is_race: bool = False
     maneuvers: "tuple[Maneuver, ...]" = ()
+    activity_id: Optional[object] = None
 
 
 @dataclass(frozen=True)
@@ -304,7 +305,9 @@ def next_goal(replay: Replay, hull: Optional[str] = None) -> Optional[Goal]:
         return Goal("count", skill, hull, SERIES_LEN)
     if state.level < max(SKILL_LEVELS):
         wanted = SKILL_LEVELS[state.level + 1][0]
-        target = min(wanted, max(SKILL_LEVELS[2][0], round(state.form) + 5))
+        form = round(state.form)
+        # Never below current form: a level can lag the score for lack of wind variety.
+        target = max(form, min(wanted, max(SKILL_LEVELS[2][0], form + 5)))
     else:
         target = SKILL_LEVELS[state.level][0]
     return Goal("score", skill, hull, target,

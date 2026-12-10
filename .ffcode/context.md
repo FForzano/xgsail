@@ -360,6 +360,7 @@ for the repo; per-developer files under `.impeccable/` are gitignored.
 ├── docs/
 │   ├── device-protocol.md      # Hardware-agnostic device integration protocol
 │   ├── estimation-pipeline.md  # Position/wind/maneuver estimation pipeline
+│   ├── gamification.md         # XP, grades, skills, goals: rules and model
 │   ├── native-apps.md          # Capacitor iOS/Android shells, Bearer auth for native
 │   └── ota-updates.md          # ota-service architecture + manifest/bundle contract
 ├── backend/                    # FastAPI REST API (API-only, no static mount)
@@ -1277,6 +1278,13 @@ Capacitor plugin changes, which still require a store release.
   only where the column is NULL, and `0068`'s frozen copy) pointing at real
   ids — `tests/backend/test_class_silhouettes.py` parses the TS file to check.
   The replay payload carries it next to `hull_type` (`_common._class_shape`).
+- **Gamification is replayed on every read, and only unlocks are stored.**
+  `backend/gamification.py` is a pure function of the sailor's crewed sessions,
+  so changing a threshold or reanalysing a session rewrites XP, levels and goals
+  retroactively; `user_achievements` is the high-water mark that is never taken
+  back. Don't persist derived counters, and don't put any of it in a public
+  payload (`docs/gamification.md`).
+
 If new gotchas turn up (a non-obvious break, a silent trap), add them
 here — this is the highest-value section for avoiding a wrong change.
 

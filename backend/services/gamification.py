@@ -39,6 +39,7 @@ def _records(user_id: uuid.UUID, tz_offset_minutes: int) -> "list[game.SessionRe
     winds = repo.session_winds(user_id)
     return [game.SessionRecord(
         session_id=row["id"],
+        activity_id=row["activity_id"],
         started_at=to_local(row["started_at"], tz_offset_minutes),
         duration_s=row["duration_s"] or 0,
         distance_m=row["distance_m"] or 0.0,
@@ -58,6 +59,7 @@ class _State:
         repo = get_repos().gamification
         records = _records(user_id, tz_offset_minutes)
         self.replay = game.replay_history(records)
+        self.activity_of = {r.session_id: r.activity_id for r in records}
         self.today: date = to_local(now, tz_offset_minutes).date()
         started = {r.session_id: r.started_at for r in records}
         have = {(a.achievement_id, a.tier) for a in repo.list_achievements(user_id)}
@@ -136,7 +138,8 @@ def _medals(state: _State) -> "list[MedalModel]":
         medals.append(MedalModel(
             id=medal, target=target, current=current,
             unlocked_at=row.unlocked_at if row else None,
-            session_id=row.session_id if row else None))
+            session_id=row.session_id if row else None,
+            activity_id=state.activity_of.get(row.session_id) if row else None))
     return medals
 
 

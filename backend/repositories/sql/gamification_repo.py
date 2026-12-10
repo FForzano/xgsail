@@ -28,7 +28,7 @@ class SqlGamificationRepo:
         what is needed to judge it."""
         with self.Session() as s:
             q = (
-                select(SessionORM.id, SessionORM.started_at,
+                select(SessionORM.id, SessionORM.activity_id, SessionORM.started_at,
                        SessionStatsORM.distance_m, SessionStatsORM.duration_s,
                        BoatClassORM.name.label("class_name"), BoatClassORM.hull_type,
                        func.coalesce(BoatORM.loa_m, BoatClassORM.loa_m).label("loa_m"),

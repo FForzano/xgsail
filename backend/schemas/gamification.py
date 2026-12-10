@@ -49,6 +49,7 @@ class MedalModel(BaseModel):
     id: str
     unlocked_at: Optional[datetime] = None
     session_id: Optional[uuid.UUID] = None
+    activity_id: Optional[uuid.UUID] = None
     current: int
     target: int
 

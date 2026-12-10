@@ -120,6 +120,15 @@ def test_unclassed_boat_earns_activity_only():
     assert ("first_outing", 1) in replay.outings[0].unlocked
 
 
+def test_goal_is_never_easier_than_current_form():
+    replay = game.Replay(last_hull="monohull")
+    for skill in game.SKILLS:
+        replay.skills[(skill, "monohull")] = game.SkillState(
+            level=4, history=[game.SkillEntry(_day(0).date(), 79, 3.9, "medium")],
+            family="dinghy", loa_m=LOA)
+    assert game.next_goal(replay).target == 79
+
+
 # --- service over a real repo --------------------------------------------------
 
 class _Repos:
@@ -178,7 +187,7 @@ def test_summary_is_idempotent_and_celebrates_once(sailor):
     assert (tack.hull, tack.level, tack.form) == ("monohull", 2, 70)
     assert tack.next.level == 3 and tack.next.outings_needed == 5
     medal = next(m for m in first.medals if m.id == "first_outing")
-    assert medal.session_id == sessions[0]
+    assert medal.session_id == sessions[0] and medal.activity_id
     assert first.unseen
     service.mark_seen(user_id, now=now)
     assert service.summary(user_id, now=now).unseen == []

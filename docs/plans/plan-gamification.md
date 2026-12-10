@@ -199,6 +199,10 @@ Solo app, nessun firmware:
    miglia, 50 e 500 virate, 4 e 12 settimane, primo record, prima regata).
 4. Obiettivo dell'uscita e debrief.
 
+Stato (10/12/2026): MVP realizzato, regole in `docs/gamification.md`. Differenze
+dal piano: tutto calcolato in lettura (nessuna tabella `session_game_results`,
+solo gli sblocchi sono salvati) e nessun obiettivo di stagione.
+
 Poi classifiche mensili con adesione, Bolina e Partenza, quindi gli esercizi live
 sull'E1.
 
