@@ -12,7 +12,7 @@ import { useCapabilities } from "@/hooks/useCapabilities";
 import { useStreamJson } from "@/hooks/useStreamJson";
 import { useBoatClass } from "@/hooks/useBoatClass";
 import { useToast } from "@/hooks/useToast";
-import { useAutoSaveOnClose } from "@/hooks/useAutoSaveOnClose";
+import { useAutoSaveOnClose } from "@/components/common/useAutoSaveOnClose";
 import { timeController } from "@/stores/timeController";
 import { buildTrack, medianIntervalMs, timeBounds, trackColor } from "@/components/race/raceModel";
 import { MapView, type MapMark } from "@/components/race/MapView";

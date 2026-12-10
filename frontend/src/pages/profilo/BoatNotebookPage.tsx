@@ -17,7 +17,7 @@ import { sessionsService, sessionKeys } from "@/services/sessions";
 import { useCapabilities } from "@/hooks/useCapabilities";
 import { useToast } from "@/hooks/useToast";
 import { useInfiniteScrollSentinel } from "@/hooks/useInfiniteScrollSentinel";
-import { useAutoSaveOnClose } from "@/hooks/useAutoSaveOnClose";
+import { useAutoSaveOnClose } from "@/components/common/useAutoSaveOnClose";
 import { ApiError } from "@/api/client";
 import { BackLink } from "@/components/ui/BackLink";
 import { Section } from "@/components/ui/Section";

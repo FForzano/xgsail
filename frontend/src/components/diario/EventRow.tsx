@@ -10,38 +10,8 @@ import { PostComposer } from "@/components/gruppi/PostComposer";
 import { RichText } from "@/components/ui/RichText";
 import { fmtDateRange, fmtDateTime } from "@/utils/format";
 import { OutingSummary } from "./OutingSummary";
-import type { Activity, Regatta, UUID } from "@/types";
+import type { EventItem, UUID } from "@/types";
 import styles from "./EventRow.module.css";
-
-/** Who/what an activity or regatta is attributed to, shown as an extra badge
- * next to the kind badge (personal vs. club vs. group — color + text, not
- * just color, per the diario redesign). */
-export type Ownership = {
-  // "crew" = an outing someone else created that I was aboard for; it reaches
-  // my diary through session_crew, not through authorship.
-  kind: "personal" | "crew" | "club" | "group";
-  name?: string;
-};
-
-export type EventItem =
-  | {
-      kind: "regatta";
-      id: UUID;
-      title: string;
-      date: string | null;
-      endDate: string | null;
-      regatta: Regatta;
-      ownership?: Ownership;
-    }
-  | {
-      kind: "activity";
-      id: UUID;
-      title: string;
-      date: string | null;
-      endDate: null;
-      activity: Activity;
-      ownership?: Ownership;
-    };
 
 /** One activity/regatta rendered as a social-feed-style post card, shared by
  * the club "Eventi" tab and the two diario tabs (Personale / Circoli e

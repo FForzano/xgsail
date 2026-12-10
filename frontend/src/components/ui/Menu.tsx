@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
-import { MoreVertical } from "lucide-react";
 import { Popover } from "@/components/ui/Popover";
+import { OptionsTrigger } from "@/components/ui/OptionsTrigger";
 import styles from "./Menu.module.css";
 
 export interface MenuItem {
@@ -96,22 +95,10 @@ export function Menu({
    * guided-tour step target (see `OptionsMenu`'s `triggerDataTour`). */
   triggerDataTour?: string;
 }) {
-  const { t } = useTranslation();
   return (
     <Popover
       panelClassName={styles.panel}
-      trigger={({ open, toggle }) => (
-        <button
-          data-tour={triggerDataTour}
-          className="sf-btn sf-btn--ghost sf-btn--icon-sm"
-          aria-label={t("common.options")}
-          aria-haspopup="menu"
-          aria-expanded={open}
-          onClick={toggle}
-        >
-          <MoreVertical size={16} />
-        </button>
-      )}
+      trigger={(state) => <OptionsTrigger {...state} dataTour={triggerDataTour} />}
     >
       {({ close }) =>
         sections.map((section, i) => (

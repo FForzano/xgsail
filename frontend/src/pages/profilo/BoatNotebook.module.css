@@ -98,6 +98,9 @@
   border-radius: var(--sf-radius);
   color: var(--sf-muted);
 }
+.logSearch:focus-within {
+  outline: 2px solid var(--sf-primary);
+}
 .logSearchInput {
   flex: 1;
   border: 0;

@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { InputField } from "@/components/ui/InputField";
 import { RichTextField } from "@/components/ui/RichTextField";
-import { EventRow, type EventItem } from "@/components/diario/EventRow";
+import { EventRow } from "@/components/diario/EventRow";
 import feedStyles from "@/components/diario/EventRow.module.css";
-import type { UUID } from "@/types";
+import type { EventItem, UUID } from "@/types";
 
 export function ClubEvents({
   clubId,
@@ -109,6 +109,25 @@ export function ClubEvents({
     .filter((i) => !(i.date && new Date(i.date).getTime() >= now))
     .sort((a, b) => new Date(b.date ?? 0).getTime() - new Date(a.date ?? 0).getTime());
 
+  const renderFeed = (list: EventItem[]) =>
+    list.length ? (
+      <div className={feedStyles.feed}>
+        {list.map((i) => (
+          <EventRow
+            key={`${i.kind}-${i.id}`}
+            item={i}
+            manage={manageRegattas}
+            open={openRegattaId === i.id}
+            onToggle={() => setOpenRegattaId(openRegattaId === i.id ? null : i.id)}
+            clubId={clubId}
+            canAnnounce={i.kind === "regatta" ? manageRegattas : manageActivities}
+          />
+        ))}
+      </div>
+    ) : (
+      <p className="sf-muted">{t("gruppi.emptyEvents")}</p>
+    );
+
   return (
     <>
       <div className={feedStyles.page}>
@@ -128,43 +147,11 @@ export function ClubEvents({
         )}
         <div data-tour="club-events">
           <h3>{t("gruppi.upcomingEvents")}</h3>
-          {upcoming.length ? (
-            <div className={feedStyles.feed}>
-              {upcoming.map((i) => (
-                <EventRow
-                  key={`${i.kind}-${i.id}`}
-                  item={i}
-                  manage={manageRegattas}
-                  open={openRegattaId === i.id}
-                  onToggle={() => setOpenRegattaId(openRegattaId === i.id ? null : i.id)}
-                  clubId={clubId}
-                  canAnnounce={i.kind === "regatta" ? manageRegattas : manageActivities}
-                />
-              ))}
-            </div>
-          ) : (
-            <p className="sf-muted">{t("gruppi.emptyEvents")}</p>
-          )}
+          {renderFeed(upcoming)}
         </div>
 
         <h3 style={{ marginTop: "1.5rem" }}>{t("gruppi.pastEvents")}</h3>
-        {past.length ? (
-          <div className={feedStyles.feed}>
-            {past.map((i) => (
-              <EventRow
-                key={`${i.kind}-${i.id}`}
-                item={i}
-                manage={manageRegattas}
-                open={openRegattaId === i.id}
-                onToggle={() => setOpenRegattaId(openRegattaId === i.id ? null : i.id)}
-                clubId={clubId}
-                canAnnounce={i.kind === "regatta" ? manageRegattas : manageActivities}
-              />
-            ))}
-          </div>
-        ) : (
-          <p className="sf-muted">{t("gruppi.emptyEvents")}</p>
-        )}
+        {renderFeed(past)}
       </div>
 
       {creatingRegatta && (

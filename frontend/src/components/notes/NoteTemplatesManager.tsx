@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Pencil, Trash2 } from "lucide-react";
 import { noteTemplatesService, noteTemplateKeys } from "@/services/noteTemplates";
-import { useAutoSaveOnClose } from "@/hooks/useAutoSaveOnClose";
+import { useAutoSaveOnClose } from "@/components/common/useAutoSaveOnClose";
 import { Button } from "@/components/ui/Button";
 import { RichTextField } from "@/components/ui/RichTextField";
 import { Modal } from "@/components/ui/Modal";

@@ -1,6 +1,5 @@
-import { useTranslation } from "react-i18next";
-import { MoreVertical } from "lucide-react";
 import { Popover } from "@/components/ui/Popover";
+import { OptionsTrigger } from "@/components/ui/OptionsTrigger";
 
 export interface OptionsMenuItem {
   label: string;
@@ -20,22 +19,10 @@ export function OptionsMenu({
    * guided-tour step target (e.g. the diario "importa" action). */
   triggerDataTour?: string;
 }) {
-  const { t } = useTranslation();
   return (
     <Popover
       panelClassName="sf-optionsmenu__panel"
-      trigger={({ open, toggle }) => (
-        <button
-          data-tour={triggerDataTour}
-          className="sf-btn sf-btn--ghost sf-btn--icon-sm"
-          aria-label={t("common.options")}
-          aria-haspopup="menu"
-          aria-expanded={open}
-          onClick={toggle}
-        >
-          <MoreVertical size={16} />
-        </button>
-      )}
+      trigger={(state) => <OptionsTrigger {...state} dataTour={triggerDataTour} />}
     >
       {({ close }) =>
         items.map((it, i) => (

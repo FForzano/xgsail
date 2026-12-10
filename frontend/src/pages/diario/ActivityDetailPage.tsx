@@ -29,6 +29,7 @@ import { fmtDateTime, fmtDistance, fmtKnots, userLabel } from "@/utils/format";
 import { MARK_ROLES, MARK_ROLE_LETTERS } from "@/utils/markRoles";
 import type { MarkRole, UUID, Visibility } from "@/types";
 import { BackLink } from "@/components/ui/BackLink";
+import { ChevronCell } from "@/components/ui/ChevronCell";
 import pageStyles from "./ActivityDetailPage.module.css";
 import sessionStyles from "@/components/session/SessionDetail.module.css";
 
@@ -586,18 +587,7 @@ export function ActivityDetailPage() {
                             <td>{stats ? fmtDistance(stats.distance_m) : "—"}</td>
                             <td>{stats ? fmtKnots(stats.avg_speed_kts) : "—"}</td>
                             <td>{stats ? fmtKnots(stats.max_speed_kts) : "—"}</td>
-                            <td className="sf-table__chevron" aria-hidden>
-                              <svg viewBox="0 0 16 16" width="16" height="16">
-                                <path
-                                  d="M5 2.5 11.5 8 5 13.5"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2.2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                />
-                              </svg>
-                            </td>
+                            <ChevronCell />
                           </tr>
                         );
                       })}
