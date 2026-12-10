@@ -1,0 +1,43 @@
+[project]
+name = "xgsail"
+languages = ["python", "shell", "html", "typescript"]
+
+[commands]  # run from the project root; empty or missing = skipped. Wrap in docker/ssh here if needed.
+# Python and shellcheck run in containers: the host has neither the backend deps nor shellcheck.
+
+# format_check = ""
+lint = '''docker run --rm -v "$PWD":/mnt -w /mnt koalaman/shellcheck:stable $(git ls-files '*.sh')'''
+typecheck = "npm --prefix frontend run typecheck && npm --prefix ota-service run typecheck"
+test = '''docker run --rm -v "$PWD":/src -w /src -v xgsail-pip:/root/.cache/pip python:3.12-slim sh -c "pip install -q -r deploy/requirements.txt -r workers/process_upload/requirements.txt ./libs/xgsail_windfusion pytest && pytest -q -p no:cacheprovider"'''
+test_one = '''docker run --rm -v "$PWD":/src -w /src -v xgsail-pip:/root/.cache/pip python:3.12-slim sh -c "pip install -q -r deploy/requirements.txt -r workers/process_upload/requirements.txt ./libs/xgsail_windfusion pytest && pytest -q -p no:cacheprovider {files}"'''
+build = "npm --prefix frontend run build && npm --prefix ota-service run build"
+
+[limits]  # used by ffcode lint; project overrides of the defaults
+max_function_lines = 50
+max_file_lines = 500
+max_params = 5
+max_line_length = 100
+dup_window = 10
+
+[commit]
+style = "imperative"  # conventional | imperative
+max_subject = 72
+
+# coverage = ""   # e.g. "pytest --cov=. --cov-report=xml"; then set [coverage] report
+[coverage]
+# report = "coverage.xml"  # Cobertura, Clover or lcov
+# min = 80  # minimum diff coverage in percent
+
+# [mutation]  # optional, slow: areas where a surviving mutant costs money or data
+# critical = ["services/payments/**"]
+# command = "mutmut run --paths-to-mutate {files}"
+
+[check]
+secrets = true
+base = "main"  # branch used for --changed
+
+ui = true  # run ffcode uilint in check (a11y, tokens, motion, i18n)
+
+[frontend]  # design context; empty = PRODUCT.md/DESIGN.md at the root if present, else .ffcode/product.md, design.md
+# product = ""
+# design = ""
