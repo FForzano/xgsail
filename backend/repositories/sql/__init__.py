@@ -29,6 +29,7 @@ from .note_template_repo import SqlNoteTemplateRepo
 from .live_recording_repo import SqlLiveRecordingRepo
 from .osm_poi_repo import SqlOsmPoiRepo
 from .admin_log_repo import SqlAdminLogRepo
+from .gamification_repo import SqlGamificationRepo
 
 
 def build_sql_repos(blob: BlobStore, data_prefix: str) -> Repositories:
@@ -57,6 +58,7 @@ def build_sql_repos(blob: BlobStore, data_prefix: str) -> Repositories:
         live_recordings=SqlLiveRecordingRepo(sf),
         osm_pois=SqlOsmPoiRepo(sf),
         admin_log=SqlAdminLogRepo(sf),
+        gamification=SqlGamificationRepo(sf),
     )
 
 
