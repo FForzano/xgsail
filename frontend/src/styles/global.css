@@ -16,6 +16,8 @@
   --sf-danger: #e05a5a;
   --sf-success: #3fbf7f;
   --sf-warning: #e0b24a;
+  /* Only for what the sailor has earned: grade, levels, medals. */
+  --sf-brass: #e3bd74;
   /* Map-pin categorical colors (tack/gybe/course_change, upwind/reach/
    * downwind) — validated for CVD safety against a light map-tile surface
    * with the dataviz skill's validator (all-pairs, normal + colorblind-

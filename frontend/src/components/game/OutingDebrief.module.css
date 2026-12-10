@@ -1,0 +1,92 @@
+.debrief {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.debrief p {
+  margin: 0;
+}
+.xp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+}
+.total {
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--sf-brass);
+}
+.parts,
+.skills,
+.unlocked {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.parts,
+.unlocked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.goal {
+  display: flex;
+  gap: 0.6rem;
+  color: var(--sf-muted);
+}
+.goal svg {
+  flex: none;
+  margin-top: 0.1rem;
+}
+.goal p {
+  color: var(--sf-text);
+}
+.met {
+  color: var(--sf-success);
+}
+.skills li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 0.75rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--sf-border);
+  font-variant-numeric: tabular-nums;
+}
+.skillName {
+  font-weight: 600;
+}
+.lost {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.detail {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+}
+.better {
+  color: var(--sf-success);
+}
+.worse {
+  color: var(--sf-muted);
+}
+.unlocked li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--sf-brass);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sf-brass) 12%, transparent);
+  font-size: 0.8rem;
+}
+.unlocked svg {
+  color: var(--sf-brass);
+}
+.next {
+  font-size: 0.9rem;
+}

@@ -1,0 +1,93 @@
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  overflow: hidden;
+}
+.splash {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 190px;
+}
+.splash > * {
+  grid-area: 1 / 1;
+}
+.drop {
+  animation: drop 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+/* Wake rings spreading from where the medallion lands, once. */
+.ripple {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 2px solid var(--sf-brass);
+  opacity: 0;
+  animation: ripple 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+.ripple:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.ripple:nth-child(3) {
+  animation-delay: 0.7s;
+}
+.headline {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-wrap: balance;
+  animation: settle 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+}
+.others {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+}
+.others li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--sf-border);
+  font-size: 0.9rem;
+}
+.others svg {
+  flex: none;
+  color: var(--sf-brass);
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-48px) scale(1.35) rotate(-25deg);
+  }
+}
+@keyframes ripple {
+  from {
+    opacity: 0.8;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop,
+  .ripple,
+  .headline {
+    animation: none;
+  }
+}

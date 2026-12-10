@@ -1630,5 +1630,105 @@
     "pause": "Pause",
     "stepForward": "Step forward",
     "speed": "Playback speed {{speed}}×, change"
+  },
+  "game": {
+    "pageTitle": "Your course",
+    "grades": {
+      "mozzo": "Deck hand",
+      "marinaio": "Sailor",
+      "gabbiere": "Topman",
+      "nostromo": "Bosun",
+      "capitano": "Captain",
+      "ammiraglio": "Admiral"
+    },
+    "xpToNext": "{{xp}} XP · {{left}} to go for {{grade}}",
+    "xpMax": "{{xp}} XP",
+    "goalTitle": "Goal for your next outing",
+    "goal": {
+      "count": {
+        "tack": "Complete at least {{count}} tacks in one outing.",
+        "gybe": "Complete at least {{count}} gybes in one outing."
+      },
+      "score": {
+        "tack": "Lose no more than {{metres}} m per tack.",
+        "gybe": "Lose no more than {{metres}} m per gybe."
+      }
+    },
+    "firstOuting": "Sail for at least 20 minutes: your first outing is worth 20 XP.",
+    "setClass": "Set your boat's class to get a score for tacks and gybes.",
+    "setClassLink": "My boats",
+    "streak_one": "week in a row",
+    "streak_other": "weeks in a row",
+    "outThisWeek": "You've already been out this week.",
+    "notYet": "No outing this week yet.",
+    "pauses_one": "You can still skip {{count}} week and keep the streak",
+    "pauses_other": "You can still skip {{count}} weeks and keep the streak",
+    "noPauses": "Go out this week to keep the streak",
+    "percentile": "In the last month you went out more than {{pct}}% of active sailors.",
+    "skillsTitle": "Skills",
+    "skills": {
+      "tack": "Tacking",
+      "gybe": "Gybing",
+      "consistency": "Consistency"
+    },
+    "hulls": {
+      "monohull": "monohull",
+      "multihull": "multihull"
+    },
+    "level": "Level {{level}} of {{max}}",
+    "form": "Form {{form}}/100 (last 5 outings)",
+    "lost": "{{metres}} m lost per maneuver last outing",
+    "resting": "Resting: your first two outings back don't count towards the level.",
+    "next": "For level {{level}}: {{needs}}",
+    "needScoreFirst": "score at least {{target}}",
+    "needOutings": "{{done}}/{{needed}} outings with maneuvers",
+    "needWinds": "{{done}}/{{needed}} wind strengths",
+    "needYears": "{{done}}/{{needed}} different years",
+    "needWeeks": "{{done}}/{{needed}} weeks with an outing",
+    "medalsTitle": "Milestones",
+    "medalCount": "{{done}} of {{total}}",
+    "medals": {
+      "first_outing": "First outing",
+      "outings_10": "10 outings",
+      "outings_50": "50 outings",
+      "clean_series": "5 clean tacks in a row",
+      "tacks_50": "50 tacks",
+      "tacks_500": "500 tacks",
+      "miles_100": "100 miles",
+      "miles_500": "500 miles",
+      "streak_4": "4 weeks in a row",
+      "streak_12": "12 weeks in a row",
+      "first_record": "First record",
+      "first_regatta": "First regatta"
+    },
+    "celebrateTitle": "New milestone",
+    "celebrateTitleMany": "New progress",
+    "continue": "Continue",
+    "unlock": {
+      "grade": "Rank: {{grade}}",
+      "skill": "{{skill}}, level {{level}}"
+    },
+    "debriefTitle": "Your outing",
+    "tooShort": "Under 20 minutes earns no XP.",
+    "wholeDay": "Adds up the {{count}} sessions of this day.",
+    "goalMet": "Goal reached",
+    "goalMissed": "Goal still open",
+    "xpEarned": "+{{xp}} XP",
+    "xpPresence": "Outing",
+    "xpGoal": "Goal",
+    "xpRecord": "Personal record",
+    "maneuvers_one": "{{count}} maneuver measured",
+    "maneuvers_other": "{{count}} maneuvers measured",
+    "median": "{{metres}} m lost per maneuver",
+    "better": "{{metres}} m better than last time",
+    "worse": "{{metres}} m more than last time",
+    "same": "same as last time",
+    "nextTitle": "Next time",
+    "openProgress": "See your course",
+    "needScore_one": "score {{target}} on the last outing (now {{score}})",
+    "needScore_other": "score {{target}} over the last {{count}} outings (now {{score}})",
+    "sameGoal": "same goal, now confirm it.",
+    "streakTitle": "Outing streak",
+    "courseLabel": "Course to the next rank"
   }
 }

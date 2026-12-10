@@ -1,0 +1,97 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+/* About the height of the course block, so the page below doesn't jump. */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 15rem;
+}
+/* The one surfaced block of the panel: where the sailor stands right now. */
+.course {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--sf-border);
+  border-radius: calc(var(--sf-radius) * 1.6);
+  background: linear-gradient(160deg, var(--sf-surface-2), var(--sf-bg-2));
+}
+.rank {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.grade {
+  margin: 0;
+  font-size: clamp(1.6rem, 7vw, 2.1rem);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.goal {
+  display: flex;
+  gap: 0.7rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--sf-border);
+}
+.goal svg {
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--sf-primary);
+}
+.goal h3 {
+  margin: 0 0 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sf-muted);
+}
+.goal p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.note {
+  margin: 0;
+  font-size: 0.82rem;
+}
+.streak {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+.weeks {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.weeks strong {
+  margin-right: 0.15rem;
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+.streakNotes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--sf-muted);
+}
+.streakNotes p {
+  margin: 0;
+}
+.pauses {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.pauseLeft {
+  color: var(--sf-primary);
+}
+.pauseUsed {
+  opacity: 0.35;
+}

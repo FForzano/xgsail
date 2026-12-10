@@ -1630,5 +1630,105 @@
     "pause": "Pausa",
     "stepForward": "Avanti",
     "speed": "Velocità di riproduzione {{speed}}×, cambia"
+  },
+  "game": {
+    "pageTitle": "Il tuo percorso",
+    "grades": {
+      "mozzo": "Mozzo",
+      "marinaio": "Marinaio",
+      "gabbiere": "Gabbiere",
+      "nostromo": "Nostromo",
+      "capitano": "Capitano",
+      "ammiraglio": "Ammiraglio"
+    },
+    "xpToNext": "{{xp}} XP · ne mancano {{left}} per {{grade}}",
+    "xpMax": "{{xp}} XP",
+    "goalTitle": "Obiettivo per la prossima uscita",
+    "goal": {
+      "count": {
+        "tack": "Completa almeno {{count}} virate in un'uscita.",
+        "gybe": "Completa almeno {{count}} abbattute in un'uscita."
+      },
+      "score": {
+        "tack": "In virata perdi al massimo {{metres}} m a manovra.",
+        "gybe": "In abbattuta perdi al massimo {{metres}} m a manovra."
+      }
+    },
+    "firstOuting": "Esci per almeno 20 minuti: la prima uscita vale 20 XP.",
+    "setClass": "Imposta la classe della tua barca per avere un punteggio su virate e abbattute.",
+    "setClassLink": "Le mie barche",
+    "streak_one": "settimana di fila",
+    "streak_other": "settimane di fila",
+    "outThisWeek": "Questa settimana c'è già un'uscita.",
+    "notYet": "Questa settimana non risultano uscite.",
+    "pauses_one": "Puoi saltare ancora {{count}} settimana senza perdere la serie",
+    "pauses_other": "Puoi saltare ancora {{count}} settimane senza perdere la serie",
+    "noPauses": "Serve un'uscita questa settimana per tenere la serie",
+    "percentile": "Nell'ultimo mese hai fatto più uscite del {{pct}}% dei velisti attivi.",
+    "skillsTitle": "Abilità",
+    "skills": {
+      "tack": "Virata",
+      "gybe": "Abbattuta",
+      "consistency": "Costanza"
+    },
+    "hulls": {
+      "monohull": "monoscafo",
+      "multihull": "multiscafo"
+    },
+    "level": "Livello {{level}} di {{max}}",
+    "form": "Forma {{form}}/100 (ultime 5 uscite)",
+    "lost": "{{metres}} m persi a manovra nell'ultima uscita",
+    "resting": "A riposo: le prime due uscite del rientro non contano per il livello.",
+    "next": "Per il livello {{level}}: {{needs}}",
+    "needScoreFirst": "punteggio almeno {{target}}",
+    "needOutings": "{{done}}/{{needed}} uscite con manovre",
+    "needWinds": "{{done}}/{{needed}} intensità di vento",
+    "needYears": "{{done}}/{{needed}} anni diversi",
+    "needWeeks": "{{done}}/{{needed}} settimane con un'uscita",
+    "medalsTitle": "Traguardi",
+    "medalCount": "{{done}} di {{total}}",
+    "medals": {
+      "first_outing": "Prima uscita",
+      "outings_10": "10 uscite",
+      "outings_50": "50 uscite",
+      "clean_series": "5 virate pulite di fila",
+      "tacks_50": "50 virate",
+      "tacks_500": "500 virate",
+      "miles_100": "100 miglia",
+      "miles_500": "500 miglia",
+      "streak_4": "4 settimane di fila",
+      "streak_12": "12 settimane di fila",
+      "first_record": "Primo record",
+      "first_regatta": "Prima regata"
+    },
+    "celebrateTitle": "Nuovo traguardo",
+    "celebrateTitleMany": "Nuovi progressi",
+    "continue": "Continua",
+    "unlock": {
+      "grade": "Grado {{grade}}",
+      "skill": "{{skill}}, livello {{level}}"
+    },
+    "debriefTitle": "La tua uscita",
+    "tooShort": "Sotto i 20 minuti non assegna XP.",
+    "wholeDay": "Somma le {{count}} sessioni di questa giornata.",
+    "goalMet": "Obiettivo raggiunto",
+    "goalMissed": "Obiettivo ancora aperto",
+    "xpEarned": "+{{xp}} XP",
+    "xpPresence": "Uscita",
+    "xpGoal": "Obiettivo",
+    "xpRecord": "Record personale",
+    "maneuvers_one": "{{count}} manovra misurata",
+    "maneuvers_other": "{{count}} manovre misurate",
+    "median": "{{metres}} m persi a manovra",
+    "better": "{{metres}} m meglio dell'ultima volta",
+    "worse": "{{metres}} m in più dell'ultima volta",
+    "same": "come l'ultima volta",
+    "nextTitle": "La prossima volta",
+    "openProgress": "Vedi il tuo percorso",
+    "needScore_one": "punteggio {{target}} sull'ultima uscita (ora {{score}})",
+    "needScore_other": "punteggio {{target}} sulle ultime {{count}} uscite (ora {{score}})",
+    "sameGoal": "stesso obiettivo, da confermare.",
+    "streakTitle": "Serie di uscite",
+    "courseLabel": "Percorso verso il prossimo grado"
   }
 }
