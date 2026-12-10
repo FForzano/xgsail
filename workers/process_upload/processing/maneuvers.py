@@ -22,6 +22,7 @@ from .angles import angular_diff as _angular_diff
 from .angles import circular_mean as _circular_mean
 from .maneuver_classification import classify_maneuver
 from .maneuver_features import FeatureContext, extract_features
+from .maneuver_loss import distance_lost_m
 from .models import GpsPoint, ImuReading, Maneuver, ManeuverCandidate, ManeuverType
 
 
@@ -294,6 +295,7 @@ def _candidate_from_window(
         speed_min_kts=speed_min,
         speed_after_kts=speed_after,
         recovery_time_sec=recovery_time,
+        distance_lost_m=distance_lost_m(gps, times, t_start),
         start_lat=start_lat,
         start_lon=start_lon,
         features=extract_features(ctx),
@@ -362,6 +364,11 @@ def _finalize(
     if enforce_min_heading_change and abs(cand.heading_change_deg) < min_change:
         return None
 
+    # A same-tack course change has no wind axis between its two courses.
+    lost = cand.distance_lost_m
+    if maneuver_type == ManeuverType.COURSE_CHANGE:
+        lost = None
+
     return Maneuver(
         maneuver_type=maneuver_type,
         start_time=cand.start_time,
@@ -373,6 +380,7 @@ def _finalize(
         speed_after_kts=round(cand.speed_after_kts, 2),
         recovery_time_sec=round(cand.recovery_time_sec, 1),
         heading_change_deg=round(cand.heading_change_deg, 1),
+        distance_lost_m=None if lost is None else round(lost, 1),
         start_lat=cand.start_lat,
         start_lon=cand.start_lon,
         features=cand.features,

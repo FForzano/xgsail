@@ -130,6 +130,7 @@ class ManeuverCandidate:
     speed_min_kts: float
     speed_after_kts: float
     recovery_time_sec: float
+    distance_lost_m: Optional[float] = None
     start_lat: Optional[float] = None
     start_lon: Optional[float] = None
     # Classifier inputs (rel_before/rel_after to the wind axis) + the richer
