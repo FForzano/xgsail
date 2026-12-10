@@ -6,11 +6,14 @@ uploaded) → client PUTs to the returned ref → parent's confirm endpoint flip
 status to processed. Readers embed ``download_ref`` and skip deleted rows.
 """
 
+import logging
 import uuid
 from typing import Optional
 
 from ..repositories import get_repos
 from ..storage import get_blob_store
+
+logger = logging.getLogger(__name__)
 
 UPLOAD_URL_EXPIRY_S = 3600
 
@@ -91,7 +94,8 @@ def delete_image(image_id: uuid.UUID, deleted_by: Optional[uuid.UUID],
     try:
         get_blob_store().delete(image.ref)
     except Exception:
-        pass  # row is the source of truth; a stray blob is harmless
+        # The row is the source of truth; a stray blob is harmless.
+        logger.warning("could not delete blob %s", image.ref, exc_info=True)
     return True
 
 
@@ -104,7 +108,7 @@ def delete_file(file_id: uuid.UUID, deleted_by: Optional[uuid.UUID]) -> bool:
     try:
         get_blob_store().delete(file.ref)
     except Exception:
-        pass
+        logger.warning("could not delete blob %s", file.ref, exc_info=True)
     return True
 
 
@@ -173,7 +177,7 @@ def session_photo_payload(link, image=None, *, users_by_id: Optional[dict] = Non
     caller-owned uploader cache for the same reason: a gallery is usually
     many photos by a handful of people, and ``user_summary`` costs a user
     row plus a profile-image lookup each time."""
-    from ..routers._common import user_summary  # local: avoids an import cycle
+    from .users import user_summary  # local: users imports media
 
     base = image_ref(image) if image is not None else image_payload(link.image_id)
     if base is None:

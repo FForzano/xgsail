@@ -16,7 +16,7 @@ and that difference is load-bearing:
 
 import os
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Optional
 
 from fastapi import HTTPException
@@ -25,6 +25,8 @@ from ..storage import get_blob_store, BlobNotFound
 from ..db.models.ingest import NAV_SENSOR_TYPES, PHYSIO_SENSOR_TYPES
 from ..repositories import get_repos
 from ..services import media
+from ..services.geo import parse_point_t
+from ..services.users import user_summary
 
 # Process-wide singletons (both are lazy singletons internally, so importing
 # this module from many routers is cheap and shares one instance).
@@ -85,17 +87,6 @@ def delete_prefix(prefix: str) -> int:
 
 # --- Wire helpers -----------------------------------------------------------
 
-def user_summary(user_id) -> dict | None:
-    """Minimal public user shape embedded in member/crew rows (boats, clubs,
-    groups) so rosters can render names (+ profile photo) without extra
-    requests."""
-    u = repos.users.get_by_id(user_id)
-    if u is None:
-        return None
-    return {"id": u.id, "first_name": u.first_name, "last_name": u.last_name,
-            "email": u.email, "profile_image": media.image_payload(u.profile_image_id)}
-
-
 def with_user(row_dict: dict, user_id) -> dict:
     """Attach ``user_id`` + embedded ``user`` summary to a membership row."""
     return row_dict | {"user_id": user_id, "user": user_summary(user_id)}
@@ -124,16 +115,6 @@ def is_group_manager(user, group_id: uuid.UUID, *, owner_only: bool = False) -> 
 
 
 # --- Sensor data (activity/race replay) ------------------------------------
-
-def parse_point_t(t: str) -> Optional[datetime]:
-    """Parse a sensor point's ``t`` field (ISO timestamp), assuming UTC if no
-    offset is given."""
-    try:
-        dt = datetime.fromisoformat(t.replace("Z", "+00:00"))
-        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
-    except Exception:
-        return None
-
 
 def window_filter(points: list[dict], start: Optional[datetime],
                   end: Optional[datetime]) -> list[dict]:

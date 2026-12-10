@@ -32,6 +32,8 @@ from typing import Optional
 from ..db.models.ingest import NAV_SENSOR_TYPES
 from ..repositories import get_repos
 from ..storage import BlobNotFound, get_blob_store
+from .geo import parse_point_t
+from .users import user_summary
 
 logger = logging.getLogger(__name__)
 
@@ -193,7 +195,6 @@ def _series_quality(data_ref: str) -> dict:
         points = get_blob_store().get_json(data_ref)
     except (BlobNotFound, ValueError):
         return out
-    from ..routers._common import parse_point_t  # local: avoids a router import cycle
 
     stamps = sorted(t for t in (parse_point_t(p.get("t", "")) for p in points) if t)
     if not stamps:
@@ -224,7 +225,6 @@ def candidate_payloads(session_id: uuid.UUID, *, with_quality: bool = False) -> 
     candidates = nav_candidates(session_id)
     if len(candidates) < 2:
         return []
-    from ..routers._common import user_summary  # local: avoids an import cycle
 
     repos = get_repos()
     session = repos.sessions.get(session_id)
