@@ -7,25 +7,12 @@ saving results alongside the processed data.
 import json
 import sys
 from dataclasses import asdict, dataclass
-from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-
-
-def _to_timestamp(t) -> float:
-    """Convert ISO string or datetime to Unix timestamp."""
-    if isinstance(t, (int, float)):
-        return float(t)
-    if isinstance(t, str):
-        t = t.replace("Z", "+00:00")
-        return datetime.fromisoformat(t).timestamp()
-    if isinstance(t, datetime):
-        return t.timestamp()
-    return 0.0
 
 from processing import tack_wind, track
 from processing.angles import circular_mean
@@ -40,6 +27,7 @@ from processing.stats import (
 )
 from processing.straight_lines import _haversine_nm, leg_comparison, segment_legs
 from processing.vmg import compute_vmg_series
+from processing.wind import _to_timestamp
 from processing.wind_estimation import estimate as estimate_wind
 from processing.wind_estimation import refinements_from
 

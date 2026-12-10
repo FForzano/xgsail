@@ -416,6 +416,29 @@ def _post_callback(payload: dict):
                  label=str(payload.get('session_upload_id')))
 
 
+# AccessDenied is what AWS answers for a missing key without s3:ListBucket.
+_MISSING_OBJECT_CODES = ('NoSuchKey', '404', 'AccessDenied')
+
+
+def _merge_with_existing(bucket: str, key: str, records: list) -> list:
+    """``records`` merged into the series already stored at ``key``, deduped and
+    sorted by timestamp. Raises if that series exists but cannot be read."""
+    try:
+        existing = s3.get_object(Bucket=bucket, Key=key)
+        stored = json.loads(existing['Body'].read().decode('utf-8'))
+    except Exception as e:
+        code = getattr(e, 'response', {}).get('Error', {}).get('Code')
+        if code not in _MISSING_OBJECT_CODES:
+            raise
+        stored = []
+    by_time = {}
+    for item in stored + records:
+        t = item.get('t', '')
+        if t:
+            by_time.setdefault(t, item)
+    return [by_time[t] for t in sorted(by_time)]
+
+
 def process_file(bucket: str, key: str):
     """Process one file of a device upload bundle.
 
@@ -461,6 +484,21 @@ def process_file(bucket: str, key: str):
         else:
             # heart_rate / energy / hrv / respiration — wearable scalar streams.
             data = process_scalar(csv_content, SCALAR_SENSOR_COLUMNS[sensor_type])
+
+        prefix = f"processed/uploads/{upload_id}/"
+        output_key = f"{prefix}{sensor_type}.json"
+
+        # A bundle may contain several files of the same sensor.
+        merged = _merge_with_existing(bucket, output_key, data)
+        s3.put_object(Bucket=bucket, Key=output_key,
+                      Body=json.dumps(merged, default=str), ContentType='application/json')
+        logger.info(f"Wrote {len(merged)} records to {output_key}")
+
+        if sensor_type == 'gps' and data_10hz:
+            key_10hz = f"{prefix}gps_10hz.json"
+            merged_10hz = _merge_with_existing(bucket, key_10hz, data_10hz)
+            s3.put_object(Bucket=bucket, Key=key_10hz,
+                          Body=json.dumps(merged_10hz, default=str), ContentType='application/json')
     except Exception as e:
         _post_callback({
             'session_upload_id': upload_id,
@@ -469,49 +507,6 @@ def process_file(bucket: str, key: str):
             'streams': [],
         })
         raise
-
-    prefix = f"processed/uploads/{upload_id}/"
-    output_key = f"{prefix}{sensor_type}.json"
-
-    # Merge with anything already processed for this upload (a bundle may
-    # contain several files of the same sensor): dedupe by timestamp, sort.
-    existing_data = []
-    try:
-        existing = s3.get_object(Bucket=bucket, Key=output_key)
-        existing_data = json.loads(existing['Body'].read().decode('utf-8'))
-    except Exception:
-        pass
-    seen = set()
-    merged = []
-    for item in existing_data + data:
-        t = item.get('t', '')
-        if t and t not in seen:
-            seen.add(t)
-            merged.append(item)
-    merged.sort(key=lambda x: x.get('t', ''))
-
-    s3.put_object(Bucket=bucket, Key=output_key,
-                  Body=json.dumps(merged, default=str), ContentType='application/json')
-    logger.info(f"Wrote {len(merged)} records to {output_key}")
-
-    if sensor_type == 'gps' and data_10hz:
-        key_10hz = f"{prefix}gps_10hz.json"
-        existing_10hz = []
-        try:
-            existing = s3.get_object(Bucket=bucket, Key=key_10hz)
-            existing_10hz = json.loads(existing['Body'].read().decode('utf-8'))
-        except Exception:
-            pass
-        seen = set()
-        merged_10hz = []
-        for item in existing_10hz + data_10hz:
-            t = item.get('t', '')
-            if t and t not in seen:
-                seen.add(t)
-                merged_10hz.append(item)
-        merged_10hz.sort(key=lambda x: x.get('t', ''))
-        s3.put_object(Bucket=bucket, Key=key_10hz,
-                      Body=json.dumps(merged_10hz, default=str), ContentType='application/json')
 
     # The physiological streams arrive at HealthKit's own cadence — heart rate
     # every few seconds, HRV/respiration far more sparsely — so measure it
@@ -685,7 +680,7 @@ def process_gps(csv_content: str, date: str = None, start_time: str = None) -> t
             pass
 
     # Time correction only for S1 (Pi5 clock was ~41 minutes ahead)
-    TIME_CORRECTION_SECONDS = 0 if is_e1_format else -2460
+    TIME_CORRECTION_SECONDS = 0 if is_e1_format else S1_CLOCK_CORRECTION_S
 
     # Collect all valid records for 10Hz output and group by second for 1Hz
     all_valid_records = []  # Full 10Hz data
@@ -895,6 +890,71 @@ def process_gps(csv_content: str, date: str = None, start_time: str = None) -> t
     return result_1hz, all_valid_records, actual_date, drops
 
 
+# S1's Pi5 clock ran ~41 minutes ahead; E1 and the watch stamp from GPS.
+S1_CLOCK_CORRECTION_S = -2460
+
+
+def _start_seconds(start_time: str = None) -> int:
+    """Seconds since midnight of a filename's HHMMSS start time; 0 when absent
+    or not six characters. Old E1 rows count their ``ms`` from here."""
+    if start_time and len(start_time) == 6:
+        return int(start_time[:2]) * 3600 + int(start_time[2:4]) * 60 + int(start_time[4:6])
+    return 0
+
+
+def _e1_second(row: dict, date: str, has_utc: bool, base_seconds: int) -> "Optional[str]":
+    """The ``YYYY-MM-DDTHH:MM:SS`` an E1 sensor row belongs to, or None when
+    its time column is empty or unparseable. New E1 files carry the GPS
+    ``utc`` (HHMMSS.mmm); old ones only ``ms`` since boot, added to the
+    filename's start time and wrapped at midnight without advancing ``date``."""
+    if has_utc:
+        utc_raw = row.get('utc', '')
+        if not utc_raw:
+            return None
+        try:
+            utc_float = float(utc_raw)
+            hours = int(utc_float // 10000)
+            minutes = int((utc_float % 10000) // 100)
+            seconds = int(utc_float % 100)
+        except ValueError:
+            return None
+    else:
+        ms = row.get('ms', '')
+        if not ms:
+            return None
+        try:
+            total_sec = base_seconds + int(float(ms) // 1000)
+        except ValueError:
+            return None
+        hours = (total_sec // 3600) % 24
+        minutes = (total_sec % 3600) // 60
+        seconds = total_sec % 60
+    return f"{date}T{hours:02d}:{minutes:02d}:{seconds:02d}"
+
+
+def _s1_second(ts: str) -> str:
+    """An S1 ``utc_time`` truncated to the second with the clock correction
+    applied; an unparseable value is kept verbatim (first 19 chars)."""
+    try:
+        dt = datetime.strptime(ts[:19], '%Y-%m-%dT%H:%M:%S')
+    except ValueError:
+        return ts[:19]
+    return (dt + timedelta(seconds=S1_CLOCK_CORRECTION_S)).strftime('%Y-%m-%dT%H:%M:%S')
+
+
+def _e1_last_per_second(rows: list, date: str, start_time: str) -> list:
+    """``[(second, row)]`` in time order, keeping the last E1 row of each
+    second — for the already-1Hz pressure and wind streams."""
+    has_utc = 'utc' in rows[0]
+    base_seconds = _start_seconds(start_time)
+    by_second = defaultdict(list)
+    for row in rows:
+        second = _e1_second(row, date, has_utc, base_seconds)
+        if second is not None:
+            by_second[second].append(row)
+    return [(second, samples[-1]) for second, samples in sorted(by_second.items())]
+
+
 def process_imu(csv_content: str, date: str = None, start_time: str = None) -> list:
     """Downsample IMU from 50Hz to 1Hz, averaging values.
 
@@ -908,8 +968,6 @@ def process_imu(csv_content: str, date: str = None, start_time: str = None) -> l
         date: Date string (YYYY-MM-DD) for E1 timestamp generation
         start_time: Start time (HHMMSS) from filename for old E1 format
     """
-    from datetime import timedelta
-
     reader = _csv_reader(csv_content)
     rows = list(reader)
     if not rows:
@@ -919,57 +977,20 @@ def process_imu(csv_content: str, date: str = None, start_time: str = None) -> l
     first_row = rows[0]
     is_e1_format = 'ms' in first_row and 'ax' in first_row
     has_utc = 'utc' in first_row  # New E1 format with GPS time
-
-    # Time correction only for S1 (Pi5 clock was ~41 minutes ahead)
-    TIME_CORRECTION_SECONDS = 0 if is_e1_format else -2460
-
-    # Parse start_time for old E1 format
-    base_seconds = 0
-    if start_time and len(start_time) == 6:
-        base_seconds = int(start_time[:2]) * 3600 + int(start_time[2:4]) * 60 + int(start_time[4:6])
+    base_seconds = _start_seconds(start_time)
 
     # Group by second
     by_second = defaultdict(list)
     for row in rows:
         if is_e1_format:
-            if has_utc:
-                # New E1 format: utc is HHMMSS.mmm from GPS
-                utc_raw = row.get('utc', '')
-                if not utc_raw:
-                    continue
-                try:
-                    utc_float = float(utc_raw)
-                    hours = int(utc_float // 10000)
-                    minutes = int((utc_float % 10000) // 100)
-                    seconds = int(utc_float % 100)
-                    second = f"{date}T{hours:02d}:{minutes:02d}:{seconds:02d}"
-                except ValueError:
-                    continue
-            else:
-                # Old E1 format: ms is milliseconds since boot, add to start_time from filename
-                ms = row.get('ms', '')
-                if not ms:
-                    continue
-                try:
-                    sec_offset = int(float(ms) // 1000)
-                    total_sec = base_seconds + sec_offset
-                    hours = (total_sec // 3600) % 24
-                    minutes = (total_sec % 3600) // 60
-                    secs = total_sec % 60
-                    second = f"{date}T{hours:02d}:{minutes:02d}:{secs:02d}"
-                except ValueError:
-                    continue
+            second = _e1_second(row, date, has_utc, base_seconds)
+            if second is None:
+                continue
         else:
-            # S1 format: utc_time is ISO timestamp
             ts = row.get('utc_time', '')
             if not ts:
                 continue
-            try:
-                dt = datetime.strptime(ts[:19], '%Y-%m-%dT%H:%M:%S')
-                dt_corrected = dt + timedelta(seconds=TIME_CORRECTION_SECONDS)
-                second = dt_corrected.strftime('%Y-%m-%dT%H:%M:%S')
-            except ValueError:
-                second = ts[:19]
+            second = _s1_second(ts)
 
         by_second[second].append(row)
 
@@ -1056,88 +1077,34 @@ def process_pressure(csv_content: str, date: str = None, start_time: str = None)
         date: Date string (YYYY-MM-DD) for E1 timestamp generation
         start_time: Start time (HHMMSS) from filename for old E1 format
     """
-    from datetime import timedelta
-
     reader = _csv_reader(csv_content)
     rows = list(reader)
     if not rows:
         return []
 
-    # Detect format based on column names
-    first_row = rows[0]
-    is_e1_format = 'ms' in first_row
-    has_utc = 'utc' in first_row
-
-    # Time correction only for S1 (Pi5 clock was ~41 minutes ahead)
-    TIME_CORRECTION_SECONDS = 0 if is_e1_format else -2460
-
-    # Parse start_time for old E1 format
-    base_seconds = 0
-    if start_time and len(start_time) == 6:
-        base_seconds = int(start_time[:2]) * 3600 + int(start_time[2:4]) * 60 + int(start_time[4:6])
-
-    if is_e1_format:
-        by_second = defaultdict(list)
-        for row in rows:
-            if has_utc:
-                utc_raw = row.get('utc', '')
-                if not utc_raw:
-                    continue
-                try:
-                    utc_float = float(utc_raw)
-                    hours = int(utc_float // 10000)
-                    minutes = int((utc_float % 10000) // 100)
-                    seconds = int(utc_float % 100)
-                    second = f"{date}T{hours:02d}:{minutes:02d}:{seconds:02d}"
-                except ValueError:
-                    continue
-            else:
-                ms = row.get('ms', '')
-                if not ms:
-                    continue
-                try:
-                    sec_offset = int(float(ms) // 1000)
-                    total_sec = base_seconds + sec_offset
-                    hours = (total_sec // 3600) % 24
-                    minutes = (total_sec % 3600) // 60
-                    seconds = total_sec % 60
-                    second = f"{date}T{hours:02d}:{minutes:02d}:{seconds:02d}"
-                except ValueError:
-                    continue
-            by_second[second].append(row)
-
-        result = []
-        for second, samples in sorted(by_second.items()):
-            best = samples[-1]
-            result.append({
+    if 'ms' in rows[0]:
+        return [
+            {
                 't': second + 'Z',
-                'hpa': round(float(best.get('pressure_hpa', 0) or 0), 1),
-                'temp_c': round(float(best.get('temp_c', 0) or 0), 1),
-            })
-        return result
-    else:
-        # S1 format
-        result = []
-        for row in rows:
-            ts = row.get('utc_time', '')
-            if not ts:
-                continue
-
-            try:
-                dt = datetime.strptime(ts[:19], '%Y-%m-%dT%H:%M:%S')
-                dt_corrected = dt + timedelta(seconds=TIME_CORRECTION_SECONDS)
-                corrected_ts = dt_corrected.strftime('%Y-%m-%dT%H:%M:%SZ')
-            except ValueError:
-                corrected_ts = ts[:19] + 'Z'
-
-            result.append({
-                't': corrected_ts,
                 'hpa': round(float(row.get('pressure_hpa', 0) or 0), 1),
-                'temp_c': round(float(row.get('temperature_c', 0) or 0), 1),
-                'trend': row.get('pressure_trend', '')
-            })
+                'temp_c': round(float(row.get('temp_c', 0) or 0), 1),
+            }
+            for second, row in _e1_last_per_second(rows, date, start_time)
+        ]
 
-        return result
+    # S1 format: every row kept as is
+    result = []
+    for row in rows:
+        ts = row.get('utc_time', '')
+        if not ts:
+            continue
+        result.append({
+            't': _s1_second(ts) + 'Z',
+            'hpa': round(float(row.get('pressure_hpa', 0) or 0), 1),
+            'temp_c': round(float(row.get('temperature_c', 0) or 0), 1),
+            'trend': row.get('pressure_trend', '')
+        })
+    return result
 
 
 def process_wind(csv_content: str, date: str = None, start_time: str = None) -> list:
@@ -1153,94 +1120,36 @@ def process_wind(csv_content: str, date: str = None, start_time: str = None) -> 
         date: Date string (YYYY-MM-DD) for E1 timestamp generation
         start_time: Start time (HHMMSS) from filename for old E1 format
     """
-    from datetime import timedelta
-
     reader = _csv_reader(csv_content)
     rows = list(reader)
     if not rows:
         return []
 
-    # Detect format based on column names
     first_row = rows[0]
-    is_e1_format = 'ms' in first_row and 'aws_kts' in first_row
-    has_utc = 'utc' in first_row  # New E1 format with GPS time
-
-    # Time correction only for S1 (Pi5 clock was ~41 minutes ahead)
-    TIME_CORRECTION_SECONDS = 0 if is_e1_format else -2460
-
-    # Parse start_time for old E1 format
-    base_seconds = 0
-    if start_time and len(start_time) == 6:
-        base_seconds = int(start_time[:2]) * 3600 + int(start_time[2:4]) * 60 + int(start_time[4:6])
-
-    # Group by second for E1 (may have multiple samples)
-    if is_e1_format:
-        by_second = defaultdict(list)
-        for row in rows:
-            if has_utc:
-                # New E1 format: utc is HHMMSS.mmm from GPS
-                utc_raw = row.get('utc', '')
-                if not utc_raw:
-                    continue
-                try:
-                    utc_float = float(utc_raw)
-                    hours = int(utc_float // 10000)
-                    minutes = int((utc_float % 10000) // 100)
-                    seconds = int(utc_float % 100)
-                    second = f"{date}T{hours:02d}:{minutes:02d}:{seconds:02d}"
-                except ValueError:
-                    continue
-            else:
-                # Old E1 format: ms is milliseconds since boot, add to start_time from filename
-                ms = row.get('ms', '')
-                if not ms:
-                    continue
-                try:
-                    sec_offset = int(float(ms) // 1000)
-                    total_sec = base_seconds + sec_offset
-                    hours = (total_sec // 3600) % 24
-                    minutes = (total_sec % 3600) // 60
-                    seconds = total_sec % 60
-                    second = f"{date}T{hours:02d}:{minutes:02d}:{seconds:02d}"
-                except ValueError:
-                    continue
-            by_second[second].append(row)
-
-        result = []
-        for second, samples in sorted(by_second.items()):
-            # Take last sample per second (most recent)
-            best = samples[-1]
-            result.append({
+    if 'ms' in first_row and 'aws_kts' in first_row:
+        return [
+            {
                 't': second + 'Z',
-                'aws_kn': round(float(best.get('aws_kts', 0) or 0), 1),
-                'awa': round(float(best.get('awa_deg', 0) or 0), 0),
+                'aws_kn': round(float(row.get('aws_kts', 0) or 0), 1),
+                'awa': round(float(row.get('awa_deg', 0) or 0), 0),
                 'heading': 0  # E1 wind sensor doesn't provide heading
-            })
-        return result
-    else:
-        # S1 format
-        result = []
-        for row in rows:
-            ts = row.get('utc_time', '')
-            if not ts:
-                continue
+            }
+            for second, row in _e1_last_per_second(rows, date, start_time)
+        ]
 
-            # Apply time correction
-            try:
-                dt = datetime.strptime(ts[:19], '%Y-%m-%dT%H:%M:%S')
-                dt_corrected = dt + timedelta(seconds=TIME_CORRECTION_SECONDS)
-                corrected_ts = dt_corrected.strftime('%Y-%m-%dT%H:%M:%SZ')
-            except ValueError:
-                corrected_ts = ts[:19] + 'Z'
-
-            result.append({
-                't': corrected_ts,
-                'aws_kn': round(float(row.get('apparent_wind_speed_knots', 0) or 0), 1),
-                'awa': round(float(row.get('apparent_wind_angle_deg', 0) or 0), 0),
-                'heading': round((float(row.get('compass_heading_deg', 0) or 0) + 180) % 360, 1)
-            })
-
-        return result
+    # S1 format: every row kept as is
+    result = []
+    for row in rows:
+        ts = row.get('utc_time', '')
+        if not ts:
+            continue
+        result.append({
+            't': _s1_second(ts) + 'Z',
+            'aws_kn': round(float(row.get('apparent_wind_speed_knots', 0) or 0), 1),
+            'awa': round(float(row.get('apparent_wind_angle_deg', 0) or 0), 0),
+            'heading': round((float(row.get('compass_heading_deg', 0) or 0) + 180) % 360, 1)
+        })
+    return result
 
 
 def process_scalar(csv_content: str, value_col: str) -> list:
