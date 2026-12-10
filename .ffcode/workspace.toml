@@ -1,0 +1,16 @@
+# Multi-repo workspace. Clones live in .ffcode/repos/<name> (git-ignored). Run: ff workspace sync
+[[repo]]
+name = "xgsail"
+self = true
+role = "backend, frontend, workers, OTA service"
+url = "git@github.com:FForzano/xgsail.git"
+branch = "main"
+contracts = ["docs/device-protocol.md", "backend/routers/device_api.py", ".env.example"]
+
+[[repo]]
+name = "xgsail-e1"
+role = "E1 firmware and hardware"
+url = "git@github.com:FForzano/xgsail-e1.git"
+branch = "master"
+depends_on = ["xgsail"]
+contracts = ["docs/ble-config.md", "firmware/config.txt"]

@@ -24,6 +24,22 @@ rather than through code that assumes a specific board. See
 
 ---
 
+## Product map
+
+| Repo | Owns | Branch |
+|---|---|---|
+| `xgsail` (this one) | backend API, web/native frontend, workers, OTA JS bundles, self-hosted deploy | `main` |
+| `xgsail-e1` | E1 firmware (ESP32), hardware, BLE/provisioning clients, firmware OTA | `master` |
+
+- E1 depends on `xgsail`, never the reverse: it follows `docs/device-protocol.md`
+  (claim, presigned upload, health) over WiFi or the phone's BLE relay.
+- Contract changes go backend first, additive, then firmware: fielded units
+  update slowly. Workspace config: `.ffcode/workspace.toml`.
+- The app deploys through published images and OTA bundles; firmware releases
+  are independent.
+
+---
+
 ## Project Overview
 
 - **License:** Apache 2.0
