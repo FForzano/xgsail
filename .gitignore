@@ -50,6 +50,9 @@ Thumbs.db
 *.swo
 .VSCodeCounter
 
+# Per-developer agent hooks (point into the author's home)
+.github/hooks/
+
 # Logs
 *.log
 

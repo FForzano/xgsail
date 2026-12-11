@@ -26,6 +26,16 @@
   stroke-dasharray: 4.2 1.6;
   opacity: 0.9;
 }
+.track,
+.arc {
+  fill: none;
+  stroke: var(--sf-border);
+  stroke-width: 3.5;
+}
+.arc {
+  stroke: var(--sf-primary);
+  stroke-linecap: round;
+}
 .inner {
   fill: none;
   stroke: currentColor;

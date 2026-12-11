@@ -1,7 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/hooks/useAuth";
-import { Avatar } from "@/components/ui/Avatar";
+import { GradeAvatar } from "@/components/game/GradeAvatar";
 import { Popover } from "@/components/ui/Popover";
 import { canShowSupportLinks } from "@/config/platform";
 import type { ImageRef } from "@/types";
@@ -37,7 +37,12 @@ export function ProfileMenu({
           onClick={toggle}
           data-tour="nav-profilo-desktop"
         >
-          <Avatar size="sm" profileImage={profileImage} firstName={firstName} lastName={lastName} />
+          <GradeAvatar
+            size={36}
+            profileImage={profileImage}
+            firstName={firstName}
+            lastName={lastName}
+          />
         </button>
       )}
     >

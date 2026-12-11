@@ -25,7 +25,8 @@ const MAX_PULL_PX = 100;
 // scrollable tables/tabs, form controls, modals) — a gesture starting on one
 // of these must not also drive page-navigation or pull-to-refresh.
 const BAIL_SELECTOR =
-  ".leaflet-container, .recharts-wrapper, .sf-tablewrap, .sf-tabs, .sf-modal__backdrop, input, textarea, select";
+  ".leaflet-container, .recharts-wrapper, .sf-tablewrap, .sf-tabs, .sf-swipe, " +
+  ".sf-modal__backdrop, input, textarea, select";
 
 // document.scrollingElement.scrollTop is the authoritative "how far from the
 // top" value — window.scrollY can lag or read stale during a native WebView's

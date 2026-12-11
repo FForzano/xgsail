@@ -9,7 +9,7 @@ import { Spinner } from "@/components/ui/Spinner";
 import { useGamification } from "@/hooks/useGamification";
 import { CourseTrack } from "./CourseTrack";
 import { GradeEmblem } from "./Emblem";
-import { MedalShelf } from "./MedalShelf";
+import { MedalBoard } from "./MedalBoard";
 import { SkillList } from "./SkillList";
 import { goalText, gradeName } from "./labels";
 import styles from "./GamePanel.module.css";
@@ -94,7 +94,7 @@ function Milestones({ medals }: { medals: Gamification["medals"] }) {
         <span className="sf-muted">{t("game.medalCount", { done, total: medals.length })}</span>
       }
     >
-      <MedalShelf medals={medals} />
+      <MedalBoard medals={medals} />
     </Section>
   );
 }

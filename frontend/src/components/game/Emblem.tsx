@@ -74,18 +74,25 @@ export function unlockIcon(id: string, tier: number): LucideIcon {
   return MEDAL_ICONS[id.split(":")[0]!] ?? Award;
 }
 
+export function gradeIcon(index: number): LucideIcon {
+  return GRADE_ICONS[Math.min(Math.floor(index / 3), GRADE_ICONS.length - 1)]!;
+}
+
 /** A medallion inside a laid-rope ring: brass once earned, an outline before. */
 export function Emblem({
   icon: Icon,
   earned = true,
   size = 64,
   pips,
+  progress,
 }: {
   icon: LucideIcon;
   earned?: boolean;
   size?: number;
   /** 1-3 step marks under a grade. */
   pips?: number;
+  /** 0-1, drawn as an arc on a medallion not earned yet. */
+  progress?: number;
 }) {
   return (
     <span
@@ -95,7 +102,24 @@ export function Emblem({
     >
       <svg viewBox="0 0 64 64" className={styles.ring}>
         <circle cx="32" cy="32" r="29.5" className={styles.disc} />
-        <circle cx="32" cy="32" r="29.5" className={styles.rope} />
+        {earned || progress === undefined ? (
+          <circle cx="32" cy="32" r="29.5" className={styles.rope} />
+        ) : (
+          <>
+            <circle cx="32" cy="32" r="29.5" className={styles.track} />
+            {progress > 0 && (
+              <circle
+                cx="32"
+                cy="32"
+                r="29.5"
+                className={styles.arc}
+                pathLength={100}
+                strokeDasharray={`${Math.round(progress * 100)} 100`}
+                transform="rotate(-90 32 32)"
+              />
+            )}
+          </>
+        )}
         <circle cx="32" cy="32" r="25" className={styles.inner} />
       </svg>
       <Icon className={styles.icon} size={Math.round(size * 0.42)} strokeWidth={1.7} />

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { Disc, NotebookText, Settings, Users } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useShareTarget } from "@/hooks/useShareTarget";
@@ -14,12 +14,12 @@ import { useWatchContextSync } from "@/hooks/useWatchContextSync";
 import { useLiveRecordingPresence } from "@/hooks/useLiveRecordingPresence";
 import { CelebrationHost } from "@/components/game/CelebrationHost";
 import { ToastViewport } from "@/components/ui/ToastViewport";
-import { Avatar } from "@/components/ui/Avatar";
+import { GradeAvatar } from "@/components/game/GradeAvatar";
 import { ProfileMenu } from "@/components/layout/ProfileMenu";
 import { SupportPromptBanner } from "@/components/common/SupportPromptBanner";
 import { InstallAppBanner } from "@/components/common/InstallAppBanner";
 import { FeatureSuggestionBanner } from "@/components/common/FeatureSuggestionBanner";
-import { usersService, userKeys } from "@/services/users";
+import { useMe } from "@/hooks/useMe";
 import { unitsStore } from "@/stores/unitsStore";
 import { useNavMode } from "@/stores/navModeStore";
 import { canShowSupportLinks } from "@/config/platform";
@@ -99,14 +99,7 @@ function AppShellInner() {
   useEffect(() => {
     if (pendingFile) navigate("/diario/activities/import");
   }, [pendingFile, navigate]);
-  // Resolved profile_image URL isn't on the auth capabilities payload, only
-  // on /users/me — same query key as AnagraficaPage so it's cached, not
-  // re-fetched.
-  const me = useQuery({
-    queryKey: userKeys.me,
-    queryFn: usersService.me,
-    enabled: !!user,
-  });
+  const me = useMe();
 
   // The profile's unit_system is the source of truth; sync it into the
   // local store once loaded so it follows the account across devices.
@@ -198,13 +191,14 @@ function AppShellInner() {
         {sections.map((s) => (
           <NavLink key={s.to} to={s.to} data-tour={s.dataTour} className="sf-actionbar__item">
             {s.to === "/profilo" ? (
-              <Avatar
-                size="sm"
-                className="sf-actionbar__avatar"
+              <span className="sf-actionbar__icon">
+              <GradeAvatar
+                size={32}
                 profileImage={me.data?.profile_image ?? null}
                 firstName={user?.first_name}
                 lastName={user?.last_name}
               />
+              </span>
             ) : (
               <span className="sf-actionbar__icon" aria-hidden>
                 <s.Icon size={22} strokeWidth={1.75} />
