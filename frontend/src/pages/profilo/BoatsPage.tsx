@@ -2,17 +2,18 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { NotebookText } from "lucide-react";
+import { ChevronRight, Flag, NotebookPen, NotebookText, Plus } from "lucide-react";
 import { boatsService, boatKeys } from "@/services/boats";
 import type { Boat, BoatClass } from "@/types";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
-import { Button, ICON_BTN } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { InputField } from "@/components/ui/InputField";
 import { Spinner } from "@/components/ui/Spinner";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ClassPicker } from "@/components/common/ClassPicker";
+import { BoatSilhouette } from "@/components/race/BoatSilhouette";
 import styles from "./BoatsPage.module.css";
 
 export function BoatsPage() {
@@ -60,101 +61,43 @@ export function BoatsPage() {
 
   return (
     <>
-      <div className="sf-toolbar" style={{ justifyContent: "flex-end" }}>
-        <span style={{ display: "flex", gap: "0.5rem" }}>
-          <Link to="/profilo/barche/modelli" className="sf-btn sf-btn--ghost">
-            {t("noteTemplates.title")}
-          </Link>
-          <Link to="/profilo/barche/rivendica" className="sf-btn sf-btn--ghost">
-            {t("boats.claimTitle")}
-          </Link>
-          <Button data-tour="profilo-add-boat" onClick={() => setCreating(true)}>{t("boats.addBoat")}</Button>
-        </span>
-      </div>
+      <header className={styles.header}>
+        <h1 className="sf-page-title">{t("boats.title")}</h1>
+        <Button data-tour="profilo-add-boat" onClick={() => setCreating(true)}>
+          <Plus size={18} aria-hidden="true" />
+          {t("boats.addBoat")}
+        </Button>
+      </header>
       {!!claimSuggestions.data?.length && (
-        <p className={`sf-muted ${styles.claimHint}`}>
-          <Link to="/profilo/barche/rivendica">
-            {t("boats.claimSuggestionsHint", { count: claimSuggestions.data.length })}
-          </Link>
-        </p>
+        <Link to="/profilo/barche/rivendica" className={styles.claimHint}>
+          {t("boats.claimSuggestionsHint", { count: claimSuggestions.data.length })}
+          <ChevronRight size={18} aria-hidden="true" />
+        </Link>
       )}
       {boats.data?.length === 0 ? (
         <EmptyState>{t("boats.empty")}</EmptyState>
       ) : (
-        <>
-          <div className="sf-tablewrap sf-desktop-only">
-            <table className="sf-table">
-              <thead>
-                <tr>
-                  <th />
-                  <th>{t("common.name")}</th>
-                  <th>{t("boats.sailNumber")}</th>
-                  <th>{t("boats.boatClass")}</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {boats.data?.map((b, index) => {
-                  const cl = boatClass(b.boat_class_id);
-                  const photo = b.photos.find(Boolean);
-                  return (
-                    <tr key={b.id} data-tour={index === 0 ? "profilo-boat-card" : undefined}>
-                      <td>
-                        {photo ? (
-                          <img className="sf-avatar sf-avatar--sm" src={photo.url} alt="" />
-                        ) : (
-                          <span className="sf-muted">—</span>
-                        )}
-                      </td>
-                      <td>
-                        <Link to={`/profilo/barche/${b.id}`}>{b.name}</Link>
-                        {b.is_guest && (
-                          <span className="sf-badge sf-badge--sm" style={{ marginLeft: "0.4rem" }}>
-                            {t("boats.guestBadge")}
-                          </span>
-                        )}
-                      </td>
-                      <td>{b.sail_number ?? "—"}</td>
-                      <td>
-                        {cl ? (
-                          <span style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                            {cl.logo && (
-                              <img className="sf-avatar sf-avatar--sm" src={cl.logo.url} alt="" />
-                            )}
-                            {cl.name}
-                          </span>
-                        ) : (
-                          "—"
-                        )}
-                      </td>
-                      <td className={styles.rowNotebook}>
-                        <Link
-                          to={`/profilo/barche/${b.id}/quaderno`}
-                          className={ICON_BTN}
-                          aria-label={t("boatNotes.openFor", { name: b.name })}
-                          title={t("boatNotes.open")}
-                        >
-                          <NotebookText size={15} />
-                        </Link>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <div className={`${styles.cards} sf-mobile-only`}>
-            {boats.data?.map((b, index) => (
-              <BoatCard
-                key={b.id}
-                boat={b}
-                boatClass={boatClass(b.boat_class_id)}
-                dataTour={index === 0 ? "profilo-boat-card" : undefined}
-              />
-            ))}
-          </div>
-        </>
+        <ul className={styles.grid}>
+          {boats.data?.map((b, index) => (
+            <BoatCard
+              key={b.id}
+              boat={b}
+              boatClass={boatClass(b.boat_class_id)}
+              dataTour={index === 0 ? "profilo-boat-card" : undefined}
+            />
+          ))}
+        </ul>
       )}
+      <nav className={styles.more}>
+        <Link to="/profilo/barche/modelli">
+          <NotebookPen size={18} aria-hidden="true" />
+          {t("noteTemplates.title")}
+        </Link>
+        <Link to="/profilo/barche/rivendica">
+          <Flag size={18} aria-hidden="true" />
+          {t("boats.claimTitle")}
+        </Link>
+      </nav>
 
       {creating && (
         <Modal title={t("boats.addBoat")} onClose={() => setCreating(false)}>
@@ -191,6 +134,31 @@ export function BoatsPage() {
   );
 }
 
+/** The boat's photo; without one, its sail number over the hull in plan view. */
+function Hero({ boat, boatClass }: { boat: Boat; boatClass: BoatClass | null }) {
+  const photo = boat.photos.find(Boolean);
+  if (photo) {
+    return (
+      <div className={styles.photo}>
+        <img src={photo.url} alt="" />
+      </div>
+    );
+  }
+  return (
+    <div className={styles.marking}>
+      <span className={styles.drawing}>
+        <BoatSilhouette
+          silhouette={boatClass?.silhouette}
+          hullType={boatClass?.hull_type}
+          height={200}
+          color="var(--sf-surface-2)"
+        />
+      </span>
+      {boat.sail_number && <span className={styles.sail}>{boat.sail_number}</span>}
+    </div>
+  );
+}
+
 function BoatCard({
   boat,
   boatClass,
@@ -201,46 +169,34 @@ function BoatCard({
   dataTour?: string;
 }) {
   const { t } = useTranslation();
-  const photo = boat.photos.find(Boolean);
+  // Without a photo the sail number is already large in the hero.
+  const sail = boat.photos.find(Boolean) ? boat.sail_number : null;
+  const meta = [sail, boatClass?.name].filter(Boolean).join(" · ");
   return (
-    <div className={`sf-card ${styles.card}`} data-tour={dataTour}>
-      <div className={styles.cardPhoto}>
-        {photo ? (
-          <img src={photo.url} alt="" />
-        ) : (
-          <span className={styles.cardPhotoEmpty}>—</span>
-        )}
-      </div>
-      <div className={styles.cardMain}>
-        <Link to={`/profilo/barche/${boat.id}`} className={styles.cardName}>
-          {boat.name}
-        </Link>
-        {boat.is_guest && (
-          <span className="sf-badge sf-badge--sm" style={{ marginLeft: "0.4rem" }}>
-            {t("boats.guestBadge")}
+    <li className={styles.card} data-tour={dataTour}>
+      <Hero boat={boat} boatClass={boatClass} />
+      <div className={styles.info}>
+        <div className={styles.main}>
+          <Link to={`/profilo/barche/${boat.id}`} className={styles.name}>
+            {boat.name}
+          </Link>
+          <span className={styles.meta}>
+            {boatClass?.logo && <img src={boatClass.logo.url} alt="" />}
+            {meta}
+            {boat.is_guest && (
+              <span className="sf-badge sf-badge--sm">{t("boats.guestBadge")}</span>
+            )}
           </span>
-        )}
-        <div className={styles.cardMeta}>
-          <span>{boat.sail_number ?? "—"}</span>
-          {boatClass && (
-            <>
-              <span>·</span>
-              {boatClass.logo && <img className={styles.classLogo} src={boatClass.logo.url} alt="" />}
-              <span>{boatClass.name}</span>
-            </>
-          )}
         </div>
-      </div>
-      <div className={styles.cardNotebook}>
         <Link
           to={`/profilo/barche/${boat.id}/quaderno`}
-          className={ICON_BTN}
+          className={styles.notebook}
           aria-label={t("boatNotes.openFor", { name: boat.name })}
           title={t("boatNotes.open")}
         >
-          <NotebookText size={15} />
+          <NotebookText size={20} />
         </Link>
       </div>
-    </div>
+    </li>
   );
 }

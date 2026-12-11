@@ -223,6 +223,14 @@
         "title": "Il diario potrebbe non essere aggiornato",
         "body": "L'ultimo aggiornamento non è riuscito; qui sotto vedi le uscite caricate in precedenza."
       }
+    },
+    "regattaDay": {
+      "badge": "Regata",
+      "day": "Giornata {{number}}",
+      "race": "Prova {{numbers}}",
+      "races": "Prove {{numbers}}",
+      "other": "Altra traccia: {{time}}",
+      "open": "Tutta la regata"
     }
   },
   "profile": {
@@ -257,7 +265,8 @@
       "details": "Nome, foto, unità di misura",
       "password": "Accesso al tuo account",
       "info": "Il progetto XGSail"
-    }
+    },
+    "changePhoto": "Cambia foto profilo"
   },
   "noteTemplates": {
     "title": "Modelli di annotazione",
@@ -1271,7 +1280,14 @@
       "stale": "Ferma",
       "faulty": "Sensore guasto"
     },
-    "coordinates": "Coordinate"
+    "coordinates": "Coordinate",
+    "hub": {
+      "users": "Account e ruoli",
+      "windStations": "Fonti dei dati meteo",
+      "boatClasses": "Catalogo e sagome",
+      "deviceTypes": "Strumenti supportati",
+      "appSettings": "Versioni minime delle app"
+    }
   },
   "updateRequired": {
     "title": "Aggiornamento richiesto",
@@ -1780,6 +1796,45 @@
       "craft": "Manovre",
       "distance": "Miglia",
       "experience": "Esperienze"
+    },
+    "medalEarned": "Raggiunto il {{date}}",
+    "medalOuting": "Vai all'uscita",
+    "unlockCount_one": "{{count}} nuovo traguardo",
+    "unlockCount_other": "{{count}} nuovi traguardi",
+    "medalHow": {
+      "first_outing": "La tua prima uscita di almeno 20 minuti. Più sessioni nello stesso giorno contano come una.",
+      "outings_10": "10 uscite: giornate con almeno 20 minuti in acqua.",
+      "outings_50": "50 uscite: giornate con almeno 20 minuti in acqua.",
+      "outings_100": "100 uscite: giornate con almeno 20 minuti in acqua.",
+      "outings_250": "250 uscite: giornate con almeno 20 minuti in acqua.",
+      "streak_4": "4 settimane di fila con almeno un'uscita. Fino a 2 settimane vuote non spezzano la serie.",
+      "streak_8": "8 settimane di fila con almeno un'uscita. Fino a 2 settimane vuote non spezzano la serie.",
+      "streak_12": "12 settimane di fila con almeno un'uscita. Fino a 2 settimane vuote non spezzano la serie.",
+      "seasons_3": "Almeno un'uscita in 3 anni diversi.",
+      "tacks_50": "50 virate rilevate nelle tue tracce. Contano quelle iniziate ad almeno 2 nodi, fino a 30 per sessione.",
+      "tacks_500": "500 virate rilevate nelle tue tracce. Contano quelle iniziate ad almeno 2 nodi, fino a 30 per sessione.",
+      "tacks_2000": "2000 virate rilevate nelle tue tracce. Contano quelle iniziate ad almeno 2 nodi, fino a 30 per sessione.",
+      "gybes_50": "50 abbattute rilevate nelle tue tracce. Contano quelle iniziate ad almeno 2 nodi, fino a 30 per sessione.",
+      "gybes_500": "500 abbattute rilevate nelle tue tracce. Contano quelle iniziate ad almeno 2 nodi, fino a 30 per sessione.",
+      "clean_series": "5 virate di fila nello stesso giorno, ognuna con punteggio di almeno 50. Serve la classe della barca impostata.",
+      "clean_series_10": "La serie di 5 virate pulite in 10 giorni diversi.",
+      "goals_10": "Raggiungi 10 volte l'obiettivo proposto per l'uscita.",
+      "goals_50": "Raggiungi 50 volte l'obiettivo proposto per l'uscita.",
+      "first_record": "Batti un tuo record: miglior punteggio in virata o abbattuta (con almeno 5 manovre), oppure l'uscita con più miglia (dalla quarta in poi).",
+      "records_10": "10 uscite in cui batti un tuo record, di manovra o di distanza.",
+      "miles_100": "100 miglia nautiche in totale.",
+      "miles_500": "500 miglia nautiche in totale.",
+      "miles_1000": "1000 miglia nautiche in totale.",
+      "big_day": "20 miglia nautiche in un solo giorno.",
+      "long_day": "4 ore in acqua in un solo giorno.",
+      "strong_wind": "Un'uscita con più di 14 nodi di vento.",
+      "all_winds": "Esci almeno una volta con poco vento (sotto 8 nodi), con vento medio (8–14) e con vento forte (oltre 14).",
+      "first_regatta": "Il tuo primo giorno di regata: la traccia di una barca iscritta, registrata il giorno della regata, o collegata a una prova.",
+      "regattas_10": "10 giorni di regata.",
+      "boats_3": "Naviga su 3 barche diverse.",
+      "boats_10": "Naviga su 10 barche diverse.",
+      "crew_5": "Naviga con 5 compagni diversi, presenti nell'equipaggio delle sessioni.",
+      "both_hulls": "Esci su un monoscafo e su un multiscafo. Serve la classe delle barche impostata."
     }
   }
 }

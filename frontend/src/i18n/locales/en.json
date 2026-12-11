@@ -223,6 +223,14 @@
         "title": "Your logbook may be out of date",
         "body": "The last refresh failed; below are the outings loaded earlier."
       }
+    },
+    "regattaDay": {
+      "badge": "Regatta",
+      "day": "Day {{number}}",
+      "race": "Race {{numbers}}",
+      "races": "Races {{numbers}}",
+      "other": "Other track: {{time}}",
+      "open": "Whole regatta"
     }
   },
   "profile": {
@@ -257,7 +265,8 @@
       "details": "Name, photo, units",
       "password": "Access to your account",
       "info": "The XGSail project"
-    }
+    },
+    "changePhoto": "Change profile photo"
   },
   "noteTemplates": {
     "title": "Note templates",
@@ -1271,7 +1280,14 @@
       "stale": "Stale",
       "faulty": "Faulty sensor"
     },
-    "coordinates": "Coordinates"
+    "coordinates": "Coordinates",
+    "hub": {
+      "users": "Accounts and roles",
+      "windStations": "Weather data sources",
+      "boatClasses": "Catalogue and drawings",
+      "deviceTypes": "Supported instruments",
+      "appSettings": "Minimum app versions"
+    }
   },
   "updateRequired": {
     "title": "Update required",
@@ -1780,6 +1796,45 @@
       "craft": "Handling",
       "distance": "Miles",
       "experience": "Moments"
+    },
+    "medalEarned": "Earned on {{date}}",
+    "medalOuting": "Go to the outing",
+    "unlockCount_one": "{{count}} new achievement",
+    "unlockCount_other": "{{count}} new achievements",
+    "medalHow": {
+      "first_outing": "Your first outing of at least 20 minutes. Several sessions on one day count once.",
+      "outings_10": "10 outings: days with at least 20 minutes on the water.",
+      "outings_50": "50 outings: days with at least 20 minutes on the water.",
+      "outings_100": "100 outings: days with at least 20 minutes on the water.",
+      "outings_250": "250 outings: days with at least 20 minutes on the water.",
+      "streak_4": "4 weeks in a row with an outing. Up to 2 empty weeks don't break the streak.",
+      "streak_8": "8 weeks in a row with an outing. Up to 2 empty weeks don't break the streak.",
+      "streak_12": "12 weeks in a row with an outing. Up to 2 empty weeks don't break the streak.",
+      "seasons_3": "At least one outing in 3 different years.",
+      "tacks_50": "50 tacks detected in your tracks. Those started at 2 knots or more count, up to 30 per session.",
+      "tacks_500": "500 tacks detected in your tracks. Those started at 2 knots or more count, up to 30 per session.",
+      "tacks_2000": "2000 tacks detected in your tracks. Those started at 2 knots or more count, up to 30 per session.",
+      "gybes_50": "50 gybes detected in your tracks. Those started at 2 knots or more count, up to 30 per session.",
+      "gybes_500": "500 gybes detected in your tracks. Those started at 2 knots or more count, up to 30 per session.",
+      "clean_series": "5 tacks in a row on the same day, each scoring 50 or more. The boat needs a class set.",
+      "clean_series_10": "The series of 5 clean tacks on 10 different days.",
+      "goals_10": "Meet the goal proposed for an outing 10 times.",
+      "goals_50": "Meet the goal proposed for an outing 50 times.",
+      "first_record": "Beat your own record: best tack or gybe score (with at least 5 maneuvers), or your longest distance (from the fourth outing on).",
+      "records_10": "10 outings in which you beat a maneuver or distance record.",
+      "miles_100": "100 nautical miles in total.",
+      "miles_500": "500 nautical miles in total.",
+      "miles_1000": "1000 nautical miles in total.",
+      "big_day": "20 nautical miles in a single day.",
+      "long_day": "4 hours on the water in a single day.",
+      "strong_wind": "An outing in more than 14 knots of wind.",
+      "all_winds": "Sail at least once in light wind (under 8 knots), medium (8–14) and strong (over 14).",
+      "first_regatta": "Your first race day: the track of an entered boat recorded on the day of the regatta, or attached to a race.",
+      "regattas_10": "10 race days.",
+      "boats_3": "Sail 3 different boats.",
+      "boats_10": "Sail 10 different boats.",
+      "crew_5": "Sail with 5 different crewmates, listed in the sessions' crew.",
+      "both_hulls": "Sail both a monohull and a multihull. The boats need a class set."
     }
   }
 }

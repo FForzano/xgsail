@@ -1,3 +1,66 @@
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  background: var(--sf-surface);
+  color: var(--sf-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.counted {
+  border-color: color-mix(in srgb, var(--sf-brass) 45%, var(--sf-border));
+  background: color-mix(in srgb, var(--sf-brass) 8%, var(--sf-surface));
+}
+.strip:hover,
+.strip:focus-visible {
+  border-color: var(--sf-brass);
+}
+.strip > svg {
+  flex: none;
+  color: var(--sf-muted);
+}
+.summary {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-weight: 600;
+}
+.hint {
+  color: var(--sf-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.medals {
+  display: flex;
+}
+.medals > * {
+  animation: land 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.medals > * + * {
+  margin-left: -12px;
+  animation-delay: 0.09s;
+}
+.medals > * + * + * {
+  animation-delay: 0.18s;
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(1.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .medals > * {
+    animation: none;
+  }
+}
 .debrief {
   display: flex;
   flex-direction: column;

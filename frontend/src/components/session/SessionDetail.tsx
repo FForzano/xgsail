@@ -37,7 +37,8 @@ import { SessionAnalysis } from "@/components/session/SessionAnalysis";
 import { SessionSummary } from "@/components/session/SessionSummary";
 import { ShareImageModal } from "@/components/session/ShareImageModal";
 import { HealthCard } from "@/components/session/HealthCard";
-import { OutingDebrief } from "@/components/game/OutingDebrief";
+import { OutingReward } from "@/components/game/OutingReward";
+import { RegattaLink } from "@/components/session/RegattaLink";
 import { NavSourceModal } from "@/components/session/NavSourceModal";
 import { useMediaUpload } from "@/hooks/useMediaUpload";
 import { fmtDateTime, fmtDateTimeLong, userLabel } from "@/utils/format";
@@ -945,6 +946,8 @@ export function SessionDetail({
         </div>
       )}
 
+      <RegattaLink sessionId={sessionId} />
+
       {streams.isLoading || gps === null ? (
         <Spinner />
       ) : tracks.length === 0 ? (
@@ -1008,6 +1011,8 @@ export function SessionDetail({
               <SessionSummary stats={stats.data} trueWind={analysis.data?.true_wind} />
             </div>
           )}
+          {/* Private to the viewer: nothing unless they were aboard. */}
+          <OutingReward sessionId={sessionId} />
           <div className="sf-section__body">
             <div data-tour="activity-speed-chart">
               <SpeedChart
@@ -1038,9 +1043,6 @@ export function SessionDetail({
           onReanalyze={manager ? () => reanalyze.mutate() : undefined}
         />
       </div>
-
-      {/* Private to the viewer: nothing unless they were aboard. */}
-      <OutingDebrief sessionId={sessionId} />
 
       {/* Renders nothing unless this viewer may see someone's health data —
           see HealthCard, which also handles the multi-crew case. */}

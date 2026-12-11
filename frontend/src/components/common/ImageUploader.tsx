@@ -18,6 +18,7 @@ export function ImageUploader({
   accept = "image/*",
   crop = false,
   icon,
+  trigger,
 }: {
   create: () => Promise<{ image_id: UUID; upload_url: string }>;
   confirm: (id: UUID) => Promise<unknown>;
@@ -26,6 +27,8 @@ export function ImageUploader({
   accept?: string;
   crop?: boolean;
   icon?: ReactNode;
+  /** Replaces the button altogether, e.g. a tappable avatar. */
+  trigger?: (open: () => void, busy: boolean) => ReactNode;
 }) {
   const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -56,7 +59,9 @@ export function ImageUploader({
           e.target.value = "";
         }}
       />
-      {icon ? (
+      {trigger ? (
+        trigger(() => inputRef.current?.click(), busy)
+      ) : icon ? (
         <Button
           type="button"
           variant="ghost"

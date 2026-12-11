@@ -5,6 +5,8 @@ import { useDiaryFeed } from "@/hooks/useDiaryFeed";
 import { LiveRecordingBanner } from "@/components/diario/LiveRecordingBanner";
 import { UpcomingEventsBanner } from "@/components/diario/UpcomingEventsBanner";
 import { EventRow } from "@/components/diario/EventRow";
+import { RegattaDayRow } from "@/components/diario/RegattaDayRow";
+import { useRegattaDayFeed } from "@/hooks/useRegattaDayFeed";
 import { DiaryToolbar } from "@/components/diario/DiaryToolbar";
 import feedStyles from "@/components/diario/EventRow.module.css";
 import { Spinner } from "@/components/ui/Spinner";
@@ -25,10 +27,8 @@ import { Button } from "@/components/ui/Button";
  * be another layer of nesting. */
 export function MyDiaryPage() {
   const { t } = useTranslation();
-  const { type, setType, items, isLoading, isError, refetch, hasNextPage, sentinelRef } = useDiaryFeed(
-    "personal",
-    t,
-  );
+  const { type, setType, items, isLoading, isError, refetch, hasNextPage, sentinelRef } =
+    useRegattaDayFeed(useDiaryFeed("personal", t));
   const [openRegattaId, setOpenRegattaId] = useState<UUID | null>(null);
   const { isDemoTarget } = useOnboarding();
   // One or the other above the feed, never both: the start checklist can
@@ -82,17 +82,25 @@ export function MyDiaryPage() {
             <div className={feedStyles.feed}>
               {items.map((i, index) => (
                 <Fragment key={`${i.kind}-${i.id}`}>
-                  <EventRow
-                    item={i}
-                    manage={false}
-                    open={openRegattaId === i.id}
-                    onToggle={() => setOpenRegattaId(openRegattaId === i.id ? null : i.id)}
-                    // Anchors the guided-tour "your activities" step to a
-                    // single card instead of the whole (potentially very
-                    // tall) feed — see onboarding/tours.ts.
-                    dataTour={index === 0 ? "diario-feed" : undefined}
-                    featured={index === 0 && i.kind === "activity" && !!i.activity.summary}
-                  />
+                  {i.kind === "regattaDay" ? (
+                    <RegattaDayRow
+                      day={i.day}
+                      dataTour={index === 0 ? "diario-feed" : undefined}
+                      featured={index === 0 && !!i.day.summary}
+                    />
+                  ) : (
+                    <EventRow
+                      item={i}
+                      manage={false}
+                      open={openRegattaId === i.id}
+                      onToggle={() => setOpenRegattaId(openRegattaId === i.id ? null : i.id)}
+                      // Anchors the guided-tour "your activities" step to a
+                      // single card instead of the whole (potentially very
+                      // tall) feed — see onboarding/tours.ts.
+                      dataTour={index === 0 ? "diario-feed" : undefined}
+                      featured={index === 0 && i.kind === "activity" && !!i.activity.summary}
+                    />
+                  )}
                   {index === 0 && checklistAfterHero && showChecklist && (
                     <StartChecklist hasRecordedSession sessionsLoading={false} />
                   )}

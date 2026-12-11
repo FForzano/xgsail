@@ -1,17 +1,34 @@
 import { useTranslation } from "react-i18next";
-import { Cpu, Sailboat, Settings, Users, Wind } from "lucide-react";
-import { SectionLayout } from "@/components/layout/SectionLayout";
+import { Cpu, Sailboat, Settings, Users, Wind, type LucideIcon } from "lucide-react";
+import { HubLayout, type HubEntry } from "@/components/layout/HubLayout";
+
+type Key = "appSettings" | "windStations" | "users" | "deviceTypes" | "boatClasses";
 
 export function AdminLayout() {
   const { t } = useTranslation();
+  const entry = (key: Key, path: string, icon: LucideIcon, tone: HubEntry["tone"]): HubEntry => ({
+    to: `/admin/${path}`,
+    label: t(`admin.${key}`),
+    hint: t(`admin.hub.${key}`),
+    icon,
+    tone,
+  });
+
   return (
-    <SectionLayout
-      tabs={[
-        { to: "/admin/settings", label: t("admin.appSettings"), icon: Settings },
-        { to: "/admin/wind", label: t("admin.windStations"), icon: Wind },
-        { to: "/admin/users", label: t("admin.users"), icon: Users },
-        { to: "/admin/device-types", label: t("admin.deviceTypes"), icon: Cpu },
-        { to: "/admin/boat-classes", label: t("admin.boatClasses"), icon: Sailboat },
+    <HubLayout
+      root="/admin"
+      title={t("admin.title")}
+      header={<h1 className="sf-page-title">{t("admin.title")}</h1>}
+      groups={[
+        [
+          entry("users", "users", Users, "success"),
+          entry("windStations", "wind", Wind, "primary"),
+        ],
+        [
+          entry("boatClasses", "boat-classes", Sailboat, "primary"),
+          entry("deviceTypes", "device-types", Cpu, "muted"),
+          entry("appSettings", "settings", Settings, "muted"),
+        ],
       ]}
     />
   );

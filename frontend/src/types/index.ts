@@ -1241,6 +1241,27 @@ export type EventItem =
       ownership?: Ownership;
     };
 
+/** A race day the viewer recorded: their own track first, the regatta around it. */
+export interface RegattaDayRef {
+  race_day_id: UUID;
+  date: string;
+  day_number: number;
+  race_numbers: number[];
+}
+
+export interface MyRegattaDay extends RegattaDayRef {
+  regatta: Regatta;
+  session: Pick<
+    Session,
+    "id" | "activity_id" | "started_at" | "thumbnail" | "cover_photo" | "photo_count"
+  >;
+  summary: ActivityOutingSummary | null;
+  /** Further recordings of the same day, shortest last. */
+  others: Array<Pick<Session, "id" | "activity_id" | "started_at">>;
+}
+
+export type SessionRegatta = RegattaDayRef & { id: UUID; name: string };
+
 // --- gamification (private to the viewer) ---------------------------------------------
 
 export type SkillKey = "tack" | "gybe" | "consistency";

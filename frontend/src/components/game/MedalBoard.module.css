@@ -83,12 +83,18 @@
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  padding-bottom: 1rem;
+  padding: 0 0 1rem;
+  border: 0;
   border-bottom: 1px solid var(--sf-border);
+  background: transparent;
+  color: var(--sf-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.next p,
-.nextName {
-  margin: 0;
+.next > span:last-child {
+  display: flex;
+  flex-direction: column;
 }
 .nextHint {
   color: var(--sf-muted);
@@ -96,6 +102,7 @@
 }
 .nextName {
   font-size: 1.05rem;
+  font-weight: 700;
 }
 .nextCount {
   color: var(--sf-primary);
@@ -122,16 +129,21 @@
   flex-direction: column;
   align-items: center;
   gap: 0.25rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
   border-radius: var(--sf-radius);
+  background: transparent;
   color: var(--sf-text);
+  font: inherit;
   text-align: center;
-  text-decoration: none;
+  cursor: pointer;
 }
-a.medal > :first-child {
+.medal > :first-child {
   transition: transform 0.15s ease;
 }
-a.medal:hover > :first-child,
-a.medal:focus-visible > :first-child {
+.medal:hover > :first-child,
+.medal:focus-visible > :first-child {
   transform: translateY(-2px);
 }
 .name,
@@ -162,7 +174,7 @@ a.medal:focus-visible > :first-child {
 
 @media (prefers-reduced-motion: reduce) {
   .pick,
-  a.medal > :first-child {
+  .medal > :first-child {
     transition: none;
   }
 }
