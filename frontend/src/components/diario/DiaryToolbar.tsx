@@ -17,10 +17,12 @@ export function DiaryToolbar({
   type,
   onTypeChange,
   importHref,
+  extra,
 }: {
   type: string;
   onTypeChange: (value: string) => void;
   importHref?: string;
+  extra?: React.ReactNode;
 }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -60,12 +62,15 @@ export function DiaryToolbar({
           ))
         }
       </Popover>
-      {importHref && (
-        <OptionsMenu
-          triggerDataTour="diario-import"
-          items={[{ label: t("sessions.import"), onClick: () => navigate(importHref) }]}
-        />
-      )}
+      <div className={styles.actions}>
+        {extra}
+        {importHref && (
+          <OptionsMenu
+            triggerDataTour="diario-import"
+            items={[{ label: t("sessions.import"), onClick: () => navigate(importHref) }]}
+          />
+        )}
+      </div>
     </div>
   );
 }

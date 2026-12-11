@@ -1,0 +1,16 @@
+.trigger {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--sf-primary);
+}
+.dot {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sf-primary);
+  box-shadow: 0 0 0 2px var(--sf-bg);
+}

@@ -16,7 +16,7 @@ import { useOnboarding } from "@/onboarding/OnboardingContext";
 import { StartChecklist } from "@/components/onboarding/StartChecklist";
 import { ProgressStrip } from "@/components/diario/ProgressStrip";
 import { useProgress } from "@/hooks/useProgress";
-import { DailyQuestion } from "@/components/quiz/DailyQuestion";
+import { DailyPrompt } from "@/components/quiz/DailyPrompt";
 import { QuizInvite } from "@/components/quiz/QuizInvite";
 import { Notice } from "@/components/ui/Notice";
 import { Button } from "@/components/ui/Button";
@@ -55,9 +55,12 @@ export function MyDiaryPage() {
             one thing on this page that stops being actionable if missed. */}
         <LiveRecordingBanner />
         <UpcomingEventsBanner />
-        <DiaryToolbar type={type} onTypeChange={setType} importHref="/diario/activities/import" />
-        {/* Open, it is the first thing the sailor can do; answered, a slim row. */}
-        <DailyQuestion />
+        <DiaryToolbar
+          type={type}
+          onTypeChange={setType}
+          importHref="/diario/activities/import"
+          extra={<DailyPrompt />}
+        />
         {showProgress ? (
           <ProgressStrip />
         ) : (

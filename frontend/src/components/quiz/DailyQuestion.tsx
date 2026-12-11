@@ -113,7 +113,7 @@ function Head({ done }: { done: boolean }) {
 }
 
 /** The question of the day, answered where it is shown: no page in between. */
-export function DailyQuestion() {
+export function DailyQuestion({ embedded = false }: { embedded?: boolean }) {
   const { t, i18n } = useTranslation();
   const { data } = useQuizDaily();
   const answer = useQuizDailyAnswer();
@@ -122,12 +122,15 @@ export function DailyQuestion() {
 
   if (!data?.question) return null;
   const { question, answer: given, week } = data;
-  if (given && !fresh) return <Done week={week} correct={given.correct} />;
+  if (given && !fresh && !embedded) return <Done week={week} correct={given.correct} />;
   const prompt = pickLang(i18n.language, question.content_it, question.content_en).prompt;
 
   return (
-    <section className={styles.card} aria-label={t("quiz.daily.title")}>
-      <Head done={!!given} />
+    <section
+      className={`${styles.card} ${embedded ? styles.embedded : ""}`}
+      aria-label={t("quiz.daily.title")}
+    >
+      {!embedded && <Head done={!!given} />}
       {question.figure && <TacticFigure figure={question.figure} />}
       <p className={styles.prompt}>{prompt}</p>
       <Options
