@@ -1936,7 +1936,9 @@
       "toQuiz": "Go to the quiz",
       "week": "Last seven days: {{count}} answered",
       "sub": "One question, thirty seconds.",
-      "doneShort": "Done for today"
+      "doneShort": "Done for today",
+      "rightAnswer": "Right answer",
+      "yourAnswer": "Your answer"
     },
     "figure": {
       "wind": "WIND"

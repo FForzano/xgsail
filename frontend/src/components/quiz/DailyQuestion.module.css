@@ -118,9 +118,18 @@
 .faded {
   opacity: 0.5;
 }
+.verdict {
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  background: var(--sf-bg);
+}
 .verdict p {
   margin: 0 0 0.4rem;
   max-width: 68ch;
+}
+.verdict p:last-child {
+  margin-bottom: 0;
 }
 .verdictRight,
 .verdictWrong {

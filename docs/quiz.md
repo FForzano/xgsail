@@ -65,7 +65,9 @@ sun button in the diary toolbar, dotted while unanswered. On Progress and the hu
 is a card inline (open) or one slim row linking to `/quiz` (answered). A round is offered by one row on
 Progress and by a dismissible row in the diary, after the second entry, hidden on a
 day already played and for a week once closed. The sheet is the quiz's only popup,
-once a day; no count badges, no notifications.
+once a day; no count badges, no notifications. Reopened after answering, the sheet and
+`/quiz/daily` show a recap (outcome, right answer, explanation, week), never the question
+and its options again.
 
 ## Managing questions
 
