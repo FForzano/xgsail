@@ -1699,14 +1699,37 @@
       "streak_4": "4 weeks in a row",
       "streak_12": "12 weeks in a row",
       "first_record": "First record",
-      "first_regatta": "First regatta"
+      "first_regatta": "First regatta",
+      "outings_100": "100 outings",
+      "outings_250": "250 outings",
+      "streak_8": "8 weeks in a row",
+      "seasons_3": "Outings in 3 years",
+      "gybes_50": "50 gybes",
+      "gybes_500": "500 gybes",
+      "tacks_2000": "2000 tacks",
+      "clean_series_10": "10 clean tack series",
+      "goals_10": "10 goals",
+      "goals_50": "50 goals",
+      "records_10": "10 records",
+      "miles_1000": "1000 miles",
+      "long_day": "4 hours in a day",
+      "big_day": "20 miles in a day",
+      "strong_wind": "Strong wind",
+      "all_winds": "Light, medium, strong",
+      "regattas_10": "10 race days",
+      "boats_3": "3 different boats",
+      "boats_10": "10 different boats",
+      "crew_5": "5 crewmates",
+      "both_hulls": "Monohull and multihull"
     },
     "celebrateTitle": "New milestone",
     "celebrateTitleMany": "New progress",
     "continue": "Continue",
     "unlock": {
       "grade": "Rank: {{grade}}",
-      "skill": "{{skill}}, level {{level}}"
+      "skill": "{{skill}}, level {{level}}",
+      "goal": "Goal met on {{date}}",
+      "record": "Personal record on {{date}}"
     },
     "debriefTitle": "Your outing",
     "tooShort": "Under 20 minutes earns no XP.",
@@ -1729,6 +1752,15 @@
     "needScore_other": "score {{target}} over the last {{count}} outings (now {{score}})",
     "sameGoal": "same goal, now confirm it.",
     "streakTitle": "Outing streak",
-    "courseLabel": "Course to the next rank"
+    "courseLabel": "Course to the next rank",
+    "xpStreak": "{{weeks}}-week streak",
+    "bonusThisWeek": "Go out this week: +{{xp}} streak XP.",
+    "bonusNextWeek": "Next week's first outing is worth +{{xp}} streak XP.",
+    "medalGroups": {
+      "habit": "Outings and consistency",
+      "craft": "Maneuvers and goals",
+      "distance": "Miles and long days",
+      "experience": "Experiences"
+    }
   }
 }

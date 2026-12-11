@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
 import type { GameGoal, GameUnlock } from "@/types";
+import { fmtDate } from "@/utils/format";
 
 export const GRADE_KEYS = [
   "mozzo",
@@ -34,5 +35,8 @@ export function unlockText(t: TFunction, { id, tier }: GameUnlock): string {
     const skill = t(`game.skills.${id.split(":")[1]}`);
     return t("game.unlock.skill", { skill, level: tier });
   }
+  // A met goal or a personal record, one per day: "goal:2026-08-01".
+  const [kind, day] = id.split(":");
+  if (day) return t(`game.unlock.${kind}`, { date: fmtDate(day) });
   return t(`game.medals.${id}`);
 }

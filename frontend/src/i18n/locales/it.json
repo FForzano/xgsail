@@ -1699,14 +1699,37 @@
       "streak_4": "4 settimane di fila",
       "streak_12": "12 settimane di fila",
       "first_record": "Primo record",
-      "first_regatta": "Prima regata"
+      "first_regatta": "Prima regata",
+      "outings_100": "100 uscite",
+      "outings_250": "250 uscite",
+      "streak_8": "8 settimane di fila",
+      "seasons_3": "Uscite in 3 anni",
+      "gybes_50": "50 abbattute",
+      "gybes_500": "500 abbattute",
+      "tacks_2000": "2000 virate",
+      "clean_series_10": "10 serie di virate pulite",
+      "goals_10": "10 obiettivi",
+      "goals_50": "50 obiettivi",
+      "records_10": "10 record",
+      "miles_1000": "1000 miglia",
+      "long_day": "4 ore in un giorno",
+      "big_day": "20 miglia in un giorno",
+      "strong_wind": "Vento forte",
+      "all_winds": "Poco, medio e forte",
+      "regattas_10": "10 giorni di regata",
+      "boats_3": "3 barche diverse",
+      "boats_10": "10 barche diverse",
+      "crew_5": "5 compagni a bordo",
+      "both_hulls": "Monoscafo e multiscafo"
     },
     "celebrateTitle": "Nuovo traguardo",
     "celebrateTitleMany": "Nuovi progressi",
     "continue": "Continua",
     "unlock": {
       "grade": "Grado {{grade}}",
-      "skill": "{{skill}}, livello {{level}}"
+      "skill": "{{skill}}, livello {{level}}",
+      "goal": "Obiettivo raggiunto il {{date}}",
+      "record": "Record personale il {{date}}"
     },
     "debriefTitle": "La tua uscita",
     "tooShort": "Sotto i 20 minuti non assegna XP.",
@@ -1729,6 +1752,15 @@
     "needScore_other": "punteggio {{target}} sulle ultime {{count}} uscite (ora {{score}})",
     "sameGoal": "stesso obiettivo, da confermare.",
     "streakTitle": "Serie di uscite",
-    "courseLabel": "Percorso verso il prossimo grado"
+    "courseLabel": "Percorso verso il prossimo grado",
+    "xpStreak": "Serie di {{weeks}} settimane",
+    "bonusThisWeek": "Esci questa settimana: +{{xp}} XP di serie.",
+    "bonusNextWeek": "La prima uscita della prossima settimana vale +{{xp}} XP di serie.",
+    "medalGroups": {
+      "habit": "Uscite e costanza",
+      "craft": "Manovre e obiettivi",
+      "distance": "Miglia e giornate",
+      "experience": "Esperienze"
+    }
   }
 }
