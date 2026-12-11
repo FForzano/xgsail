@@ -18,6 +18,7 @@ import {
 import type { ProgressBest } from "@/types";
 import { useProgress } from "@/hooks/useProgress";
 import { GamePanel } from "@/components/game/GamePanel";
+import { DailyQuestion } from "@/components/quiz/DailyQuestion";
 import { QuizInvite } from "@/components/quiz/QuizInvite";
 import { Section } from "@/components/ui/Section";
 import { Spinner } from "@/components/ui/Spinner";
@@ -140,6 +141,7 @@ export function ProgressPage() {
     return (
       <div className={styles.page}>
         <GamePanel>
+          <DailyQuestion />
           <QuizInvite />
         </GamePanel>
         {yearPicker}
@@ -160,6 +162,7 @@ export function ProgressPage() {
   return (
     <div className={styles.page}>
       <GamePanel>
+        <DailyQuestion />
         <QuizInvite />
       </GamePanel>
       {yearPicker}

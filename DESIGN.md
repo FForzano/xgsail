@@ -352,7 +352,7 @@ Progress is a course sailed toward the next mark. The marks are drawn (rope ring
 - **Round counter:** "n in a row" is Earned Brass. A topic's tier is an Emblem with step pips.
 - **Tactical figure:** a bordered plan on the surface gradient, wind arrow top right, marks in Warning amber, dashed guides in Muted, routes and hulls in the three tones (Starboard Green, Port Red, Chart Blue); labels are short and set with a Night Harbour halo.
 - **Invite:** one bordered row with a Chart Blue icon, never a popup or a badge.
-- **Question of the day:** a bordered card on the hub with a Chart Blue sun icon, and a seven-day strip of round dots (Starboard Green check, Port Red cross, empty outline for a blank day, Chart Blue outline today). The invite row takes the same sun while the question is open. No streak count anywhere.
+- **Question of the day:** a Chart Blue-bordered card, answered in place: sun badge and title, the tactical figure full width, the prompt, then option rows (lettered chip; Starboard Green check on the right one, Port Red cross on a wrong pick, the rest fade). Verdict, explanation and a seven-day strip of round dots follow (Starboard Green check, Port Red cross, empty outline for a blank day, Chart Blue outline today). Answered on an earlier visit, it is one slim row with a compact dot strip. Motion is short and state-bearing only, none under reduced motion. No streak count anywhere.
 
 ## Do's and Don'ts
 
