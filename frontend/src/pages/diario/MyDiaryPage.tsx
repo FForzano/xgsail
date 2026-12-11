@@ -16,6 +16,7 @@ import { useOnboarding } from "@/onboarding/OnboardingContext";
 import { StartChecklist } from "@/components/onboarding/StartChecklist";
 import { ProgressStrip } from "@/components/diario/ProgressStrip";
 import { useProgress } from "@/hooks/useProgress";
+import { QuizInvite } from "@/components/quiz/QuizInvite";
 import { Notice } from "@/components/ui/Notice";
 import { Button } from "@/components/ui/Button";
 
@@ -104,6 +105,8 @@ export function MyDiaryPage() {
                   {index === 0 && checklistAfterHero && showChecklist && (
                     <StartChecklist hasRecordedSession sessionsLoading={false} />
                   )}
+                  {/* Below the latest outings, never above the sailor's own data. */}
+                  {index === 1 && <QuizInvite dismissible />}
                 </Fragment>
               ))}
             </div>

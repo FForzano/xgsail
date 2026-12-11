@@ -18,6 +18,7 @@ import {
 import type { ProgressBest } from "@/types";
 import { useProgress } from "@/hooks/useProgress";
 import { GamePanel } from "@/components/game/GamePanel";
+import { QuizInvite } from "@/components/quiz/QuizInvite";
 import { Section } from "@/components/ui/Section";
 import { Spinner } from "@/components/ui/Spinner";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -138,7 +139,9 @@ export function ProgressPage() {
   if (totals.sessions === 0) {
     return (
       <div className={styles.page}>
-        <GamePanel />
+        <GamePanel>
+          <QuizInvite />
+        </GamePanel>
         {yearPicker}
         <div className={styles.first}>
           <Sailboat size={40} className={styles.firstIcon} aria-hidden="true" />
@@ -156,7 +159,9 @@ export function ProgressPage() {
 
   return (
     <div className={styles.page}>
-      <GamePanel />
+      <GamePanel>
+        <QuizInvite />
+      </GamePanel>
       {yearPicker}
 
       <div className={styles.hero}>

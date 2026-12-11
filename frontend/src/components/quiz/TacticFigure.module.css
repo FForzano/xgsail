@@ -1,0 +1,67 @@
+.figure {
+  margin: 0;
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  background: radial-gradient(circle at 50% 40%, var(--sf-surface), var(--sf-bg) 120%);
+  overflow: hidden;
+}
+.svg {
+  display: block;
+  width: 100%;
+  max-height: min(52vh, 380px);
+  margin: 0 auto;
+}
+.toneA {
+  stroke: var(--sf-success);
+  fill: var(--sf-success);
+}
+.toneB {
+  stroke: var(--sf-danger);
+  fill: var(--sf-danger);
+}
+.toneC {
+  stroke: var(--sf-primary);
+  fill: var(--sf-primary);
+}
+.path {
+  fill: none;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.guide {
+  stroke: var(--sf-muted);
+  stroke-width: 0.5;
+  opacity: 0.8;
+}
+.dashed {
+  stroke-dasharray: 2 1.6;
+}
+.hull {
+  stroke: var(--sf-bg);
+  stroke-width: 0.5;
+}
+.mark {
+  fill: var(--sf-warning);
+  stroke: var(--sf-bg);
+  stroke-width: 0.6;
+}
+.tag,
+.note {
+  font-weight: 600;
+  fill: var(--sf-text);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--sf-bg);
+  stroke-width: 1.2px;
+}
+.note {
+  fill: var(--sf-muted);
+}
+.wind {
+  fill: none;
+  stroke: var(--sf-text);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

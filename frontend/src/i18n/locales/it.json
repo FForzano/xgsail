@@ -1286,7 +1286,52 @@
       "windStations": "Fonti dei dati meteo",
       "boatClasses": "Catalogo e sagome",
       "deviceTypes": "Strumenti supportati",
-      "appSettings": "Versioni minime delle app"
+      "appSettings": "Versioni minime delle app",
+      "quiz": "Argomenti e domande"
+    },
+    "quiz": "Quiz",
+    "quizAdmin": {
+      "newTopic": "Nuovo argomento",
+      "editTopic": "Modifica argomento",
+      "newQuestion": "Nuova domanda",
+      "editQuestion": "Modifica domanda",
+      "back": "Tutti gli argomenti",
+      "draft": "Bozza",
+      "questions_one": "{{count}} domanda",
+      "questions_other": "{{count}} domande",
+      "noTopics": "Nessun argomento. Creane uno per iniziare.",
+      "noQuestions": "Nessuna domanda in questo argomento.",
+      "titleIt": "Titolo (italiano)",
+      "titleEn": "Titolo (inglese)",
+      "descIt": "Descrizione (italiano)",
+      "descEn": "Descrizione (inglese)",
+      "icon": "Icona",
+      "position": "Ordine",
+      "published": "Pubblicato",
+      "prompt": "Domanda",
+      "options": "Risposte (segna quella giusta)",
+      "option": "Risposta {{n}}",
+      "markRight": "La risposta {{n}} è quella giusta",
+      "explanation": "Spiegazione",
+      "english": "Versione inglese (facoltativa)",
+      "source": "Riferimento (es. RRS 10)",
+      "needOptions": "Servono almeno due risposte, e quella giusta non può essere vuota.",
+      "needEnglish": "Completa la versione inglese: domanda e una risposta per ogni risposta italiana, oppure lasciala vuota.",
+      "deleteTopic": "Eliminare l'argomento con tutte le sue domande e le risposte date?",
+      "deleteQuestion": "Eliminare la domanda e le risposte date?",
+      "icons": {
+        "wind": "Vento",
+        "maneuver": "Manovre",
+        "boat": "Barca",
+        "rules": "Regole",
+        "race": "Regata",
+        "safety": "Sicurezza"
+      },
+      "dailyHint_one": "{{count}} domanda nel mazzo",
+      "dailyHint_other": "{{count}} domande nel mazzo",
+      "figure": "Schema tattico",
+      "figureJson": "Schema (JSON)",
+      "badFigure": "Lo schema non è un JSON valido con un testo alternativo (alt_it)."
     }
   },
   "updateRequired": {
@@ -1835,6 +1880,64 @@
       "boats_10": "Naviga su 10 barche diverse.",
       "crew_5": "Naviga con 5 compagni diversi, presenti nell'equipaggio delle sessioni.",
       "both_hulls": "Esci su un monoscafo e su un multiscafo. Serve la classe delle barche impostata."
+    }
+  },
+  "quiz": {
+    "title": "Quiz di bordo",
+    "back": "Progressi",
+    "manage": "Gestisci",
+    "empty": "Non ci sono ancora domande.",
+    "learnedOf": "domande imparate su {{total}}",
+    "toReview_one": "{{count}} domanda da ripassare",
+    "toReview_other": "{{count}} domande da ripassare",
+    "mixedHint": "Una rotta di 8 domande da tutti gli argomenti.",
+    "start": "Salpa",
+    "topics": "Argomenti",
+    "topicProgress": "{{learned}} di {{total}} imparate",
+    "tier": {
+      "1": "Bronzo",
+      "2": "Argento",
+      "3": "Oro"
+    },
+    "course": "Avanzamento della rotta",
+    "leave": "Esci dal quiz",
+    "questionOf": "Domanda {{n}} di {{total}}",
+    "combo_one": "{{count}} di fila",
+    "combo_other": "{{count}} di fila",
+    "right": "Risposta giusta",
+    "wrong": "La tua risposta, sbagliata",
+    "correct": "Esatto!",
+    "incorrect": "Non questa volta",
+    "next": "Prossima boa",
+    "finish": "Taglia il traguardo",
+    "answerError": "Risposta non registrata. Tocca di nuovo un'opzione.",
+    "roundError": "Non riesco a caricare le domande. Controlla la connessione.",
+    "score": "{{correct}} su {{total}}",
+    "resultClean": "Percorso netto, nessuna boa toccata.",
+    "resultGood": "Buona rotta. Gli errori torneranno nelle prossime.",
+    "resultRetry": "Mare formato. Le domande sbagliate torneranno per prime.",
+    "tierGained": "{{topic}}: livello {{tier}}",
+    "again": "Un'altra rotta",
+    "toTopics": "Torna agli argomenti",
+    "invite": {
+      "title": "Quiz di bordo",
+      "hint": "Due minuti: regole, vento e manovre.",
+      "hide": "Nascondi per una settimana"
+    },
+    "daily": {
+      "title": "Domanda del giorno",
+      "hint": "Una domanda nuova ogni giorno, fuori dai percorsi.",
+      "done": "Fatto per oggi. Torna domani.",
+      "answer": "Rispondi",
+      "review": "Rivedi",
+      "invite": "Una sola domanda, fuori dai percorsi.",
+      "none": "Oggi non c'è nessuna domanda.",
+      "tomorrow": "Una sola risposta al giorno: la prossima arriva domani.",
+      "toQuiz": "Vai al quiz",
+      "week": "Ultimi sette giorni: {{count}} risposte"
+    },
+    "figure": {
+      "wind": "VENTO"
     }
   }
 }

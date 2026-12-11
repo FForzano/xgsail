@@ -67,12 +67,17 @@ from .imports import ImportCreateModel, ImportCompleteModel
 from .rbac import UserRoleGrantModel
 from .wind import WindStationWriteModel, WindFetchModel
 from .polar import PolarPointModel, PolarUpsertModel
+from .quiz import QuizAnswerModel, QuizDailyAnswerModel, QuizQuestionModel, QuizTopicModel
 from .post import PostCreateModel, PostUpdateModel
 from .note_template import NoteTemplateCreateModel, NoteTemplateUpdateModel
 from .live_recording import LiveRecordingUpsertModel
 
 __all__ = [
     "AppConfigUpdateModel",
+    "QuizAnswerModel",
+    "QuizDailyAnswerModel",
+    "QuizQuestionModel",
+    "QuizTopicModel",
     "RegisterModel",
     "LoginModel",
     "ChangePasswordModel",

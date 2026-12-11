@@ -33,6 +33,7 @@ from . import (
     racedays,
     races,
     polars,
+    quiz,
     wind,
     osm_poi,
     system,
@@ -65,6 +66,7 @@ ALL_ROUTERS = [
     sessions.router,
     live_recordings.router,
     polars.router,
+    quiz.router,
     # Race structure
     regattas.router,
     racedays.router,

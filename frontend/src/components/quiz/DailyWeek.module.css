@@ -1,0 +1,40 @@
+.week {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.week li {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+.dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--sf-border);
+  border-radius: 50%;
+  color: var(--sf-bg);
+}
+.right {
+  border-color: var(--sf-success);
+  background: var(--sf-success);
+}
+.wrong {
+  border-color: var(--sf-danger);
+  background: var(--sf-danger);
+}
+.today .dot:not(.right):not(.wrong) {
+  border-color: var(--sf-primary);
+}
+.day {
+  font-size: 0.75rem;
+  color: var(--sf-muted);
+  text-transform: uppercase;
+}

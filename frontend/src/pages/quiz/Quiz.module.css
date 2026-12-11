@@ -1,0 +1,189 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 2px solid var(--sf-primary);
+  outline-offset: 2px;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.head h1 {
+  flex-basis: 100%;
+  order: 1;
+  margin: 0;
+}
+
+/* The one surfaced block of the hub: the round about to be sailed. */
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem;
+  border: 1px solid var(--sf-border);
+  border-radius: calc(var(--sf-radius) * 1.6);
+  background: var(--sf-surface);
+}
+.nextCount,
+.nextNote {
+  margin: 0;
+}
+.nextCount strong {
+  font-size: 2.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.nextNote {
+  margin-bottom: 0.75rem;
+  color: var(--sf-muted);
+}
+.big {
+  min-height: 48px;
+  font-size: 1.05rem;
+}
+
+.topics,
+.resultTopics {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.topics li + li {
+  border-top: 1px solid var(--sf-border);
+}
+.topic {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  color: var(--sf-text);
+}
+.topicText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.topicName {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.topicHint {
+  font-size: 0.85rem;
+  color: var(--sf-muted);
+  font-variant-numeric: tabular-nums;
+}
+.chevron {
+  flex: none;
+  color: var(--sf-muted);
+}
+
+/* --- round --------------------------------------------------------------- */
+
+.play {
+  gap: 1.1rem;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.bar a {
+  justify-self: start;
+  min-width: 44px;
+  min-height: 44px;
+}
+.count {
+  font-size: 0.85rem;
+  color: var(--sf-muted);
+  font-variant-numeric: tabular-nums;
+}
+.combo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--sf-brass);
+}
+/* --- result -------------------------------------------------------------- */
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+  text-align: center;
+}
+.result p {
+  margin: 0;
+}
+.score {
+  margin: 0.5rem 0 0;
+  font-size: clamp(2rem, 10vw, 2.8rem);
+  font-variant-numeric: tabular-nums;
+}
+.gained {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+  animation: earn 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.resultTopics {
+  text-align: left;
+}
+.resultTopics li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 1rem;
+  padding: 0.6rem 0;
+}
+.meter {
+  grid-column: 1 / -1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sf-border);
+}
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--sf-primary);
+  transform-origin: left;
+}
+
+@keyframes earn {
+  from {
+    opacity: 0;
+    transform: scale(0.7) rotate(-25deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gained {
+    animation: none;
+  }
+}
+
+.dailyEnd {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.dailyEnd p {
+  margin: 0;
+}

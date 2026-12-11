@@ -346,6 +346,14 @@ Progress is a course sailed toward the next mark. The marks are drawn (rope ring
 - In the celebration the emblem drops in turning (0.6s), three Brass rings spread from it (1.5s, starting 0.3s, 0.5s and 0.7s) and the headline settles up (0.5s after 0.3s).
 - Under `prefers-reduced-motion: reduce` none of it animates: boat and wake are already in place, the emblem and headline are simply there, the rings do not appear and the medal does not lift.
 
+### Quiz (signature)
+- **Buoy course:** a round drawn as a leg, one buoy per question, the boat sailing to the current one. Answered buoys are Starboard Green with a check or Port Red with a cross, the current one Chart Blue.
+- **Answer option:** a full-width bordered row, at least 56px. After the answer the right one gets a green border, tint and check, a wrong pick the same in red, the others fade.
+- **Round counter:** "n in a row" is Earned Brass. A topic's tier is an Emblem with step pips.
+- **Tactical figure:** a bordered plan on the surface gradient, wind arrow top right, marks in Warning amber, dashed guides in Muted, routes and hulls in the three tones (Starboard Green, Port Red, Chart Blue); labels are short and set with a Night Harbour halo.
+- **Invite:** one bordered row with a Chart Blue icon, never a popup or a badge.
+- **Question of the day:** a bordered card on the hub with a Chart Blue sun icon, and a seven-day strip of round dots (Starboard Green check, Port Red cross, empty outline for a blank day, Chart Blue outline today). The invite row takes the same sun while the question is open. No streak count anywhere.
+
 ## Do's and Don'ts
 
 ### Do:

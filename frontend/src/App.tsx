@@ -47,6 +47,10 @@ import { UsersPage } from "@/pages/admin/UsersPage";
 import { UserDetailPage } from "@/pages/admin/UserDetailPage";
 import { DeviceTypesPage } from "@/pages/admin/DeviceTypesPage";
 import { BoatClassesPage } from "@/pages/admin/BoatClassesPage";
+import { QuizAdminPage } from "@/pages/admin/QuizAdminPage";
+import { QuizDailyPage } from "@/pages/quiz/QuizDailyPage";
+import { QuizHubPage } from "@/pages/quiz/QuizHubPage";
+import { QuizPlayPage } from "@/pages/quiz/QuizPlayPage";
 
 export default function App() {
   return (
@@ -78,6 +82,10 @@ export default function App() {
           <Route path="/diario/regate/regatta/:regattaId" element={<RegattaDetailPage />} />
           {/* Short path: this link gets pasted into the fleet's chat group. */}
           <Route path="/regate/:regattaId/join" element={<RegattaJoinPage />} />
+
+          <Route path="/quiz" element={<QuizHubPage />} />
+          <Route path="/quiz/daily" element={<QuizDailyPage />} />
+          <Route path="/quiz/:topicId" element={<QuizPlayPage />} />
 
           {/* Everywhere: the exploration map works on web too, only the
               recording controls are native-gated (see RegistraPage). */}
@@ -126,6 +134,7 @@ export default function App() {
               <Route path="users/:userId" element={<UserDetailPage />} />
               <Route path="device-types" element={<DeviceTypesPage />} />
               <Route path="boat-classes" element={<BoatClassesPage />} />
+              <Route path="quiz" element={<QuizAdminPage />} />
             </Route>
           </Route>
 

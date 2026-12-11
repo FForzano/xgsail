@@ -361,6 +361,7 @@ for the repo; per-developer files under `.impeccable/` are gitignored.
 │   ├── device-protocol.md      # Hardware-agnostic device integration protocol
 │   ├── estimation-pipeline.md  # Position/wind/maneuver estimation pipeline
 │   ├── gamification.md         # XP, grades, skills, goals: rules and model
+│   ├── quiz.md                 # Sailing quiz: rules, admin, starter bank
 │   ├── native-apps.md          # Capacitor iOS/Android shells, Bearer auth for native
 │   └── ota-updates.md          # ota-service architecture + manifest/bundle contract
 ├── backend/                    # FastAPI REST API (API-only, no static mount)
@@ -411,7 +412,7 @@ One module per resource, registered in `routers/__init__.py`
 (`ALL_ROUTERS`): `app_config`, `legal`, `auth`, `users`, `rbac`, `admin`,
 `boats`, `clubs`, `groups`, `posts`, `note_templates`, `devices`,
 `integrations`, `activities`, `sessions`, `live_recordings`, `polars`,
-`regattas`, `racedays`, `races`, `device_api`, `imports`, `ingest`,
+`regattas`, `racedays`, `races`, `quiz`, `device_api`, `imports`, `ingest`,
 `uploads`, `download`, `wind`, `osm_poi`, `system`, `video`.
 
 Principals differ per router: cookie- or Bearer-authenticated users
@@ -1289,6 +1290,20 @@ Capacitor plugin changes, which still require a store release.
   also counts a solo session of a start-list boat dated on a race day (the
   viewer's local date, `tz_offset_minutes`). The diary, the session page and the
   race medals go through it; the race replay still shows only attached tracks.
+- **The starter quiz is a data migration, not a startup seed.** `0072` inserted
+  `backend/alembic/data/0072_quiz_bank.json` once; editing that file changes
+  nothing on a database already past it (`docs/quiz.md`). The bank lists the
+  right answer first: a client that shows options in stored order gives it away.
+- **A quiz question with `topic_id` NULL is a question of the day, not an orphan.**
+  `list_questions` filters `topic_id IS NOT NULL` on purpose, so the pool never
+  reaches a round or a tier; it is read through `list_daily`. A daily answer
+  carries `quiz_answers.day` and `repo.answers()` skips those rows, otherwise it
+  would count as learned and move `last_answered_at`. Today's question is fixed
+  lazily in `quiz_daily`: don't recompute it on read (`docs/quiz.md`).
+- **A quiz figure is stored as the author wrote it, so the client fills in the
+  defaults.** The starter bank omits empty lists, and a migration cannot import
+  the schema, so `TacticFigure`/`parseFigure` go through `withDefaults`
+  (`components/quiz/figure.ts`); drawing a raw figure crashed the page.
 
 If new gotchas turn up (a non-obvious break, a silent trap), add them
 here — this is the highest-value section for avoiding a wrong change.
