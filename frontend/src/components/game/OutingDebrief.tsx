@@ -8,18 +8,18 @@ import { useAuth } from "@/hooks/useAuth";
 import { useOutingDebrief } from "@/hooks/useGamification";
 import { isDemoId } from "@/demo";
 import { unlockIcon } from "./Emblem";
-import { fmtMetres, goalText, unlockText } from "./labels";
+import { goalText, unlockText } from "./labels";
 import styles from "./OutingDebrief.module.css";
 
 function trend(t: TFunction, skill: GameOuting["skills"][number]) {
-  if (skill.previous_lost_m === null) return null;
-  const diff = skill.previous_lost_m - skill.lost_m;
-  const metres = fmtMetres(Math.abs(diff));
-  if (Math.abs(diff) < 0.1) return <span className="sf-muted">{t("game.same")}</span>;
+  if (skill.previous_score === null) return null;
+  const diff = skill.score - skill.previous_score;
+  const points = Math.abs(diff);
+  if (!diff) return <span className="sf-muted">{t("game.same")}</span>;
   return diff > 0 ? (
-    <span className={styles.better}>{t("game.better", { metres })}</span>
+    <span className={styles.better}>{t("game.better", { points })}</span>
   ) : (
-    <span className={styles.worse}>{t("game.worse", { metres })}</span>
+    <span className={styles.worse}>{t("game.worse", { points })}</span>
   );
 }
 
@@ -90,7 +90,7 @@ function SkillResults({ skills }: { skills: GameOuting["skills"] }) {
         <li key={`${skill.key}:${skill.hull}`}>
           <span className={styles.skillName}>{t(`game.skills.${skill.key}`)}</span>
           <span className={styles.lost}>
-            {t("game.median", { metres: fmtMetres(skill.lost_m) })}
+            {t("game.median", { kept: skill.kept_pct, seconds: skill.seconds })}
           </span>
           <span className={styles.detail}>
             <span className="sf-muted">{t("game.maneuvers", { count: skill.maneuvers })}</span>

@@ -1,11 +1,17 @@
 {
-  "version": 1,
+  "version": 2,
   "excluded_class_words": ["wing", "kite", "iqfoil", "windsurf", "techno", "rs:x", "moth"],
   "sport_cat_words": ["f18", "formula 18", "tornado", "nacra", "a class", "a-class", "flying phantom"],
   "families": {
-    "dinghy": {"loa_m": 4.4, "tack": [0.5, 1, 2], "gybe": [0.5, 1, 2]},
-    "sport_cat": {"loa_m": 5.5, "tack": [3, 4.5, 6], "gybe": [1, 2, 3.5]},
-    "beach_cat": {"loa_m": 5.0, "tack": [3.5, 5, 7], "gybe": [1, 2, 3.5]}
+    "dinghy": {
+      "tack": {"speed_lost": [0.2, 0.35, 0.5, 0.75], "seconds": [10, 15, 20, 40]},
+      "gybe": {"speed_lost": [0.2, 0.35, 0.5, 0.75], "seconds": [10, 15, 20, 40]}},
+    "sport_cat": {
+      "tack": {"speed_lost": [0.3, 0.45, 0.6, 0.85], "seconds": [15, 20, 30, 60]},
+      "gybe": {"speed_lost": [0.15, 0.25, 0.4, 0.7], "seconds": [10, 15, 20, 40]}},
+    "beach_cat": {
+      "tack": {"speed_lost": [0.3, 0.45, 0.6, 0.85], "seconds": [15, 20, 30, 60]},
+      "gybe": {"speed_lost": [0.15, 0.25, 0.4, 0.7], "seconds": [10, 15, 20, 40]}}
   },
   "wind": {"light_below_kts": 8, "strong_above_kts": 14, "off_medium_factor": 1.3}
 }

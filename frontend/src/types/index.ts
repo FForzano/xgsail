@@ -1259,7 +1259,8 @@ export interface GameGoal {
   skill: "tack" | "gybe";
   hull: HullType;
   target: number;
-  target_lost_m: number | null;
+  target_kept_pct: number | null;
+  target_seconds: number | null;
 }
 
 export interface GameUnlock {
@@ -1273,7 +1274,8 @@ export interface GameSkill {
   level: number;
   max_level: number;
   form: number | null;
-  lost_m: number | null;
+  kept_pct: number | null;
+  seconds: number | null;
   resting: boolean;
   next: {
     level: number;
@@ -1326,9 +1328,10 @@ export interface GameOuting {
     key: "tack" | "gybe";
     hull: HullType;
     maneuvers: number;
-    lost_m: number;
+    kept_pct: number;
+    seconds: number;
     score: number;
-    previous_lost_m: number | null;
+    previous_score: number | null;
     level: number;
     level_up: boolean;
   }[];

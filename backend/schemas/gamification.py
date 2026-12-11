@@ -41,7 +41,8 @@ class SkillModel(BaseModel):
     level: int
     max_level: int = 8
     form: Optional[int] = None
-    lost_m: Optional[float] = None
+    kept_pct: Optional[int] = None
+    seconds: Optional[int] = None
     resting: bool = False
     next: Optional[SkillNextModel] = None
 
@@ -60,7 +61,8 @@ class GoalModel(BaseModel):
     skill: str
     hull: str
     target: int
-    target_lost_m: Optional[float] = None
+    target_kept_pct: Optional[int] = None
+    target_seconds: Optional[int] = None
 
 
 class UnlockModel(BaseModel):
@@ -84,9 +86,10 @@ class OutingSkillModel(BaseModel):
     key: str
     hull: str
     maneuvers: int
-    lost_m: float
+    kept_pct: int
+    seconds: int
     score: int
-    previous_lost_m: Optional[float] = None
+    previous_score: Optional[int] = None
     level: int
     level_up: bool
 

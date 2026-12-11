@@ -17,8 +17,17 @@ from backend.services import gamification as service
 LOA = 4.7
 
 
-def _tacks(n, lost_m, speed=4.0, gap=60):
-    return tuple(game.Maneuver("tack", i * gap, speed, lost_m) for i in range(n))
+# (speed kept, seconds): each pair scores the same on both measures.
+GOOD, PERFECT, BAD = (0.65, 15), (1.0, 0), (0.1, 90)
+
+
+def _maneuver(time, quality=GOOD, speed=4.0, kind="tack"):
+    kept, seconds = quality
+    return game.Maneuver(kind, time, speed, kept * speed, seconds)
+
+
+def _tacks(n, quality, speed=4.0, gap=60):
+    return tuple(_maneuver(i * gap, quality, speed) for i in range(n))
 
 
 def _session(day, maneuvers=(), **overrides):
@@ -26,7 +35,7 @@ def _session(day, maneuvers=(), **overrides):
               "duration_s": 3600, "distance_m": 3 * game.MILE_M, "is_race": False,
               **overrides}
     return game.SessionRecord(
-        session_id=uuid.uuid4(), started_at=day, loa_m=LOA,
+        session_id=uuid.uuid4(), started_at=day,
         maneuvers=maneuvers, **fields)
 
 
@@ -42,27 +51,30 @@ def test_families():
     assert game.family_of("470", None) is None
 
 
-def test_score_follows_reference_thresholds():
-    assert game.score(0, "dinghy", "tack", LOA) == 100
-    assert game.score(0.5 * LOA, "dinghy", "tack", LOA, "medium") == 90
-    assert game.score(2 * LOA, "dinghy", "tack", LOA, "medium") == 50
-    assert game.score(10 * LOA, "dinghy", "tack", LOA, "medium") == 0
-    assert game.score(2 * LOA, "dinghy", "tack", LOA, "light") > 50
-    assert game.loss_for_score(70, "dinghy", "tack", LOA) == pytest.approx(LOA)
+def test_score_weighs_speed_and_time_equally():
+    assert game.score(1.0, 0, "dinghy", "tack") == 100
+    assert game.score(0.8, 10, "dinghy", "tack", "medium") == 90
+    assert game.score(0.5, 20, "dinghy", "tack", "medium") == 50
+    assert game.score(0.1, 90, "dinghy", "tack", "medium") == 0
+    # Fast but slow to rebuild speed is only half a good tack.
+    assert game.score(1.0, 90, "dinghy", "tack") == 50
+    assert game.score(0.5, 20, "dinghy", "tack", "light") > 50
+    kept, seconds = game.limits_for_score(70, "dinghy", "tack")
+    assert kept == pytest.approx(0.65) and seconds == pytest.approx(15)
 
 
 def test_only_real_maneuvers_count():
     session = _session(_day(0), (
-        game.Maneuver("tack", 0, 4.0, 2.0),
-        game.Maneuver("tack", 5, 4.0, 2.0),
-        game.Maneuver("tack", 60, 0.5, 2.0),
-        game.Maneuver("course_change", 120, 4.0, 2.0),
+        _maneuver(0),
+        _maneuver(5),
+        _maneuver(60, speed=0.5),
+        _maneuver(120, kind="course_change"),
     ))
     assert len(game.valid_maneuvers(session)) == 1
 
 
 def test_first_outings_unlock_the_skill_and_medals():
-    replay = game.replay_history([_session(_day(i), _tacks(5, LOA)) for i in range(3)])
+    replay = game.replay_history([_session(_day(i), _tacks(5, GOOD)) for i in range(3)])
     state = replay.skills[("tack", "monohull")]
     assert state.level == 2  # median 70, but level 3 asks for five outings
     assert state.form == pytest.approx(70)
@@ -82,20 +94,20 @@ def test_a_split_day_is_one_outing_and_short_trips_give_nothing():
 
 
 def test_level_survives_a_pause_and_comeback_outings_do_not_count():
-    history = [_session(_day(i), _tacks(5, LOA)) for i in range(5)]
-    history += [_session(_day(200 + i), _tacks(5, 20 * LOA)) for i in range(3)]
+    history = [_session(_day(i), _tacks(5, GOOD)) for i in range(5)]
+    history += [_session(_day(200 + i), _tacks(5, BAD)) for i in range(3)]
     state = game.replay_history(history).skills[("tack", "monohull")]
     assert state.level == 3
     assert len(state.history) == 6
 
 
 def test_high_levels_need_wind_variety_and_two_years():
-    one_wind = [_session(_day(i), _tacks(5, 0.0)) for i in range(25)]
+    one_wind = [_session(_day(i), _tacks(5, PERFECT)) for i in range(25)]
     assert game.replay_history(one_wind).skills[("tack", "monohull")].level == 4
     winds = (6.0, 11.0, 18.0)
-    varied = [_session(_day(i), _tacks(5, 0.0), tws_kts=winds[i % 3]) for i in range(25)]
+    varied = [_session(_day(i), _tacks(5, PERFECT), tws_kts=winds[i % 3]) for i in range(25)]
     assert game.replay_history(varied).skills[("tack", "monohull")].level == 6
-    varied += [_session(_day(i, 2027), _tacks(5, 0.0), tws_kts=winds[i % 3]) for i in range(25)]
+    varied += [_session(_day(i, 2027), _tacks(5, PERFECT), tws_kts=winds[i % 3]) for i in range(25)]
     assert game.replay_history(varied).skills[("tack", "monohull")].level == 8
 
 
@@ -115,7 +127,7 @@ def test_grades_have_three_steps_each():
 
 def test_unclassed_boat_earns_activity_only():
     replay = game.replay_history(
-        [_session(_day(0), _tacks(6, LOA), hull=None, class_name=None)])
+        [_session(_day(0), _tacks(6, GOOD), hull=None, class_name=None)])
     assert replay.skills == {} and game.next_goal(replay) is None
     assert ("first_outing", 1) in replay.outings[0].unlocked
 
@@ -124,8 +136,8 @@ def test_goal_is_never_easier_than_current_form():
     replay = game.Replay(last_hull="monohull")
     for skill in game.SKILLS:
         replay.skills[(skill, "monohull")] = game.SkillState(
-            level=4, history=[game.SkillEntry(_day(0).date(), 79, 3.9, "medium")],
-            family="dinghy", loa_m=LOA)
+            level=4, history=[game.SkillEntry(_day(0).date(), 79, 0.72, 13, "medium")],
+            family="dinghy")
     assert game.next_goal(replay).target == 79
 
 
@@ -195,7 +207,7 @@ def sailor(monkeypatch):
                     session_id=sid, maneuver_type="tack", source="detected",
                     original_maneuver_type="tack",
                     start_time=n * 60.0, end_time=n * 60.0 + 10, duration_sec=10,
-                    speed_before_kts=4.0, distance_lost_m=LOA, speed_loss_kts=1, speed_min_kts=3,
+                    speed_before_kts=4.0, speed_loss_kts=1.4, speed_min_kts=2.6,
                     speed_after_kts=4, recovery_time_sec=5, heading_change_deg=90))
         s.commit()
     return user_id, sessions
@@ -242,3 +254,10 @@ def test_unlocked_level_is_never_taken_back(sailor, monkeypatch):
     assert next(m for m in after.medals if m.id == "first_outing").unlocked_at
     assert (after.grade.key, after.grade.step) == ("mozzo", 2)
     assert next(s for s in after.skills if s.key == "consistency").level == 0
+
+
+def test_old_maneuver_levels_come_back_without_a_celebration(sailor):
+    user_id, _ = sailor
+    later = service.summary(user_id, now=datetime(2026, 9, 1, tzinfo=timezone.utc))
+    assert next(s for s in later.skills if s.key == "tack").level == 2
+    assert not [u for u in later.unseen if u.id.startswith("skill:tack")]

@@ -41,7 +41,7 @@ from .gamification_rules import (
     XP_STREAK_MAX,
     LAST_GRADE_STEP_XP,
 )
-from .gamification_scoring import family_of, loss_for_score, score, wind_band
+from .gamification_scoring import family_of, limits_for_score, score, wind_band
 
 
 def skill_id(skill: str, hull: Optional[str] = None) -> str:
@@ -55,7 +55,9 @@ class Maneuver:
     kind: str
     time: float
     speed_before_kts: Optional[float]
-    lost_m: Optional[float]
+    speed_min_kts: Optional[float]
+    # From the start of the maneuver until the boat is back at speed.
+    seconds: Optional[float]
 
 
 @dataclass(frozen=True)
@@ -67,7 +69,6 @@ class SessionRecord:
     tws_kts: Optional[float] = None
     class_name: Optional[str] = None
     hull: Optional[str] = None
-    loa_m: Optional[float] = None
     is_race: bool = False
     maneuvers: "tuple[Maneuver, ...]" = ()
     activity_id: Optional[object] = None
@@ -81,14 +82,16 @@ class Goal:
     skill: str
     hull: str
     target: int
-    target_lost_m: Optional[float] = None
+    target_kept_pct: Optional[int] = None
+    target_seconds: Optional[int] = None
 
 
 @dataclass(frozen=True)
 class SkillEntry:
     day: date
     score: float
-    lost_m: float
+    kept: float
+    seconds: float
     band: Optional[str]
 
 
@@ -100,7 +103,6 @@ class SkillState:
     comeback_left: int = 0
     last_day: Optional[date] = None
     family: Optional[str] = None
-    loa_m: Optional[float] = None
 
     @property
     def form(self) -> Optional[float]:
@@ -113,9 +115,10 @@ class SkillResult:
     skill: str
     hull: str
     maneuvers: int
-    lost_m: float
+    kept_pct: int
+    seconds: int
     score: float
-    previous_lost_m: Optional[float]
+    previous_score: Optional[int]
     level: int
     level_up: bool
 
@@ -240,8 +243,8 @@ def next_goal(replay: Replay, hull: Optional[str] = None) -> Optional[Goal]:
         target = max(form, min(wanted, max(SKILL_LEVELS[2][0], form + 5)))
     else:
         target = SKILL_LEVELS[state.level][0]
-    return Goal("score", skill, hull, target,
-                round(loss_for_score(target, state.family, skill, state.loa_m), 1))
+    kept, seconds = limits_for_score(target, state.family, skill)
+    return Goal("score", skill, hull, target, round(100 * kept), round(seconds))
 
 
 # --- replay --------------------------------------------------------------------
@@ -263,11 +266,11 @@ def valid_maneuvers(session: SessionRecord) -> "list[Maneuver]":
 class _Pool:
     """One skill's measured maneuvers over a whole outing."""
 
-    losses: "list[float]" = field(default_factory=list)
+    kept: "list[float]" = field(default_factory=list)
+    seconds: "list[float]" = field(default_factory=list)
     scores: "list[float]" = field(default_factory=list)
     bands: "list[str]" = field(default_factory=list)
     family: Optional[str] = None
-    loa_m: Optional[float] = None
 
 
 def _pool(sessions: "list[SessionRecord]") -> "tuple[dict, Counter, bool]":
@@ -280,16 +283,18 @@ def _pool(sessions: "list[SessionRecord]") -> "tuple[dict, Counter, bool]":
         band = wind_band(session.tws_kts)
         for m in valid_maneuvers(session)[:MAX_PER_OUTING]:
             made[m.kind] += 1
-            if family is None or m.lost_m is None:
+            if family is None or m.speed_min_kts is None or m.seconds is None:
                 continue
-            points = score(m.lost_m, family, m.kind, session.loa_m, band)
+            kept = m.speed_min_kts / m.speed_before_kts
+            points = score(kept, m.seconds, family, m.kind, band)
             if m.kind == "tack":
                 series = series + 1 if points >= CLEAN_SCORE else 0
                 clean = clean or series >= SERIES_LEN
             pool = pools.setdefault((m.kind, session.hull), _Pool())
-            pool.losses.append(m.lost_m)
+            pool.kept.append(kept)
+            pool.seconds.append(m.seconds)
             pool.scores.append(points)
-            pool.family, pool.loa_m = family, session.loa_m
+            pool.family = family
             if band:
                 pool.bands.append(band)
     return pools, made, clean
@@ -303,10 +308,10 @@ def _advance_skill(state: SkillState, pool: _Pool, skill: str, hull: str,
     if state.last_day and day - state.last_day > RESTING_AFTER:
         state.comeback_left = COMEBACK_OUTINGS
     state.last_day = day
-    entry = SkillEntry(day, median(pool.scores), median(pool.losses),
+    entry = SkillEntry(day, median(pool.scores), median(pool.kept), median(pool.seconds),
                        max(set(pool.bands), key=pool.bands.count) if pool.bands else None)
-    previous = state.history[-1].lost_m if state.history else None
-    state.family, state.loa_m = pool.family, pool.loa_m
+    previous = state.history[-1].score if state.history else None
+    state.family = pool.family
     record = state.best is not None and entry.score > state.best
     state.best = entry.score if state.best is None else max(state.best, entry.score)
     before = state.level
@@ -317,8 +322,9 @@ def _advance_skill(state: SkillState, pool: _Pool, skill: str, hull: str,
         state.level = max([state.level] + [
             level for level in SKILL_LEVELS if level > state.level
             and _meets(requirement(state.history, level))])
-    result = SkillResult(skill, hull, len(pool.losses), round(entry.lost_m, 1),
-                         round(entry.score), round(previous, 1) if previous is not None else None,
+    result = SkillResult(skill, hull, len(pool.scores), round(100 * entry.kept),
+                         round(entry.seconds), round(entry.score),
+                         round(previous) if previous is not None else None,
                          state.level, state.level > before)
     return result, record
 
@@ -340,7 +346,7 @@ def _play_skills(replay: Replay, outing: OutingResult, pools: dict) -> bool:
     """Advance every skill with enough maneuvers; True if one beat its best."""
     beaten = False
     for (skill, hull), pool in sorted(pools.items()):
-        if len(pool.losses) < SERIES_LEN:
+        if len(pool.scores) < SERIES_LEN:
             continue
         state = replay.skills.setdefault((skill, hull), SkillState())
         result, record = _advance_skill(state, pool, skill, hull, outing.day)

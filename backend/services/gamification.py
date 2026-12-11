@@ -32,12 +32,19 @@ PERCENTILE_MIN_USERS = 20
 RECENT_EVENT = timedelta(days=14)
 
 
+def _maneuver(row: dict) -> game.Maneuver:
+    seconds = None
+    if row["duration_sec"] is not None and row["recovery_time_sec"] is not None:
+        seconds = row["duration_sec"] + row["recovery_time_sec"]
+    return game.Maneuver(row["maneuver_type"], row["start_time"], row["speed_before_kts"],
+                         row["speed_min_kts"], seconds)
+
+
 def _records(user_id: uuid.UUID, tz_offset_minutes: int) -> "list[game.SessionRecord]":
     repo = get_repos().gamification
     maneuvers: "dict[uuid.UUID, list]" = {}
     for m in repo.maneuvers(user_id):
-        maneuvers.setdefault(m["session_id"], []).append(game.Maneuver(
-            m["maneuver_type"], m["start_time"], m["speed_before_kts"], m["distance_lost_m"]))
+        maneuvers.setdefault(m["session_id"], []).append(_maneuver(m))
     winds = repo.session_winds(user_id)
     crew = repo.crewmates(user_id)
     return [game.SessionRecord(
@@ -51,7 +58,6 @@ def _records(user_id: uuid.UUID, tz_offset_minutes: int) -> "list[game.SessionRe
         tws_kts=winds.get(row["id"]),
         class_name=row["class_name"],
         hull=row["hull_type"],
-        loa_m=row["loa_m"],
         is_race=row["activity_type"] == "race",
         maneuvers=tuple(maneuvers.get(row["id"], ())),
     ) for row in repo.history(user_id)]
@@ -63,6 +69,14 @@ def _events(outing: game.OutingResult, today: date) -> "list[tuple[str, int]]":
         return []
     hits = (("goal", outing.goal_met), ("record", outing.xp_record))
     return [(f"{kind}:{outing.day.isoformat()}", 1) for kind, hit in hits if hit]
+
+
+def _stale_level(achievement_id: str, outing: game.OutingResult, today: date) -> bool:
+    """A maneuver level earned long ago is stored as already seen: after a
+    recalibration it is a correction, not news."""
+    maneuver_level = achievement_id.startswith(
+        tuple(game.skill_id(skill) + ":" for skill in game.SKILLS))
+    return maneuver_level and today - outing.day > RECENT_EVENT
 
 
 class _State:
@@ -81,7 +95,8 @@ class _State:
             {"achievement_id": achievement_id, "tier": tier,
              "session_id": outing.session_ids[0],
              "unlocked_at": (started[outing.session_ids[0]] - offset)
-             .replace(tzinfo=timezone.utc)}
+             .replace(tzinfo=timezone.utc),
+             "seen_at": now if _stale_level(achievement_id, outing, self.today) else None}
             for outing in self.replay.outings
             for achievement_id, tier in outing.unlocked + _events(outing, self.today)
             if (achievement_id, tier) not in have
@@ -118,7 +133,8 @@ def _quality_skill(state: _State, skill: str, hull: Optional[str]) -> SkillModel
     return SkillModel(
         key=skill, hull=hull, level=level,
         form=None if tracked.form is None else round(tracked.form),
-        lost_m=None if last is None else round(last.lost_m, 1),
+        kept_pct=None if last is None else round(100 * last.kept),
+        seconds=None if last is None else round(last.seconds),
         resting=tracked.last_day is not None
         and state.today - tracked.last_day > game.RESTING_AFTER,
         next=upcoming)

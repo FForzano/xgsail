@@ -19,14 +19,13 @@ export function gradeName(t: TFunction, index: number): string {
   return `${t(`game.grades.${key}`)} ${ROMAN[index % 3]}`;
 }
 
-export function fmtMetres(metres: number): string {
-  return metres.toLocaleString(undefined, { maximumFractionDigits: 1 });
-}
-
 export function goalText(t: TFunction, goal: GameGoal): string {
   return goal.kind === "count"
     ? t(`game.goal.count.${goal.skill}`, { count: goal.target })
-    : t(`game.goal.score.${goal.skill}`, { metres: fmtMetres(goal.target_lost_m ?? 0) });
+    : t(`game.goal.score.${goal.skill}`, {
+        kept: goal.target_kept_pct ?? 0,
+        seconds: goal.target_seconds ?? 0,
+      });
 }
 
 export function unlockText(t: TFunction, { id, tier }: GameUnlock): string {
