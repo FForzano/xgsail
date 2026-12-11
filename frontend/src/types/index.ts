@@ -1240,3 +1240,96 @@ export type EventItem =
       activity: Activity;
       ownership?: Ownership;
     };
+
+// --- gamification (private to the viewer) ---------------------------------------------
+
+export type SkillKey = "tack" | "gybe" | "consistency";
+
+export interface GameGrade {
+  key: string;
+  step: number;
+  index: number;
+  xp: number;
+  xp_floor: number;
+  xp_next: number | null;
+}
+
+export interface GameGoal {
+  kind: "count" | "score";
+  skill: "tack" | "gybe";
+  hull: HullType;
+  target: number;
+  target_lost_m: number | null;
+}
+
+export interface GameUnlock {
+  id: string;
+  tier: number;
+}
+
+export interface GameSkill {
+  key: SkillKey;
+  hull: HullType | null;
+  level: number;
+  max_level: number;
+  form: number | null;
+  lost_m: number | null;
+  resting: boolean;
+  next: {
+    level: number;
+    min_score: number | null;
+    score: number | null;
+    outings: number;
+    outings_needed: number;
+    wind_bands: number;
+    wind_bands_needed: number;
+    years: number;
+    years_needed: number;
+  } | null;
+}
+
+export interface GameMedal {
+  id: string;
+  unlocked_at: string | null;
+  session_id: UUID | null;
+  activity_id: UUID | null;
+  current: number;
+  target: number;
+}
+
+export interface Gamification {
+  grade: GameGrade;
+  streak: { weeks: number; pauses_left: number; out_this_week: boolean };
+  outings: number;
+  more_active_than_pct: number | null;
+  scorable: boolean;
+  goal: GameGoal | null;
+  skills: GameSkill[];
+  medals: GameMedal[];
+  unseen: GameUnlock[];
+}
+
+export interface GameOuting {
+  day: string;
+  sessions: number;
+  counted: boolean;
+  goal: GameGoal | null;
+  goal_met: boolean;
+  xp_presence: number;
+  xp_goal: number;
+  xp_record: number;
+  xp: number;
+  grade: GameGrade;
+  skills: {
+    key: "tack" | "gybe";
+    hull: HullType;
+    maneuvers: number;
+    lost_m: number;
+    score: number;
+    previous_lost_m: number | null;
+    level: number;
+    level_up: boolean;
+  }[];
+  unlocked: GameUnlock[];
+  next_goal: GameGoal | null;
+}

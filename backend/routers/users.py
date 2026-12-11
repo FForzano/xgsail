@@ -12,7 +12,8 @@ from fastapi import APIRouter, HTTPException, Query, Request
 
 from ..auth import hash_password, require_superadmin, require_user, verify_csrf
 from ..schemas import UserUpdateModel
-from ..services import media, progress
+from ..schemas.gamification import GamificationModel, OutingModel
+from ..services import gamification, media, progress
 from ._common import repos, user_summary
 
 router = APIRouter(prefix="/api/users", tags=["users"])
@@ -64,6 +65,34 @@ def my_progress(
     user = require_user(request)
     return progress.user_progress(user.id, year=year,
                                   tz_offset_minutes=tz_offset_minutes)
+
+
+@router.get("/me/gamification", response_model=GamificationModel)
+def my_gamification(
+    request: Request,
+    tz_offset_minutes: int = Query(0, ge=-840, le=840),
+):
+    """My grade, skills and medals. Strictly the caller's own."""
+    user = require_user(request)
+    return gamification.summary(user.id, tz_offset_minutes=tz_offset_minutes)
+
+
+@router.get("/me/gamification/outings/{session_id}", response_model=Optional[OutingModel])
+def my_outing(
+    session_id: uuid.UUID,
+    request: Request,
+    tz_offset_minutes: int = Query(0, ge=-840, le=840),
+):
+    """The debrief of one of my outings; ``null`` when I was not aboard."""
+    user = require_user(request)
+    return gamification.outing(user.id, session_id, tz_offset_minutes=tz_offset_minutes)
+
+
+@router.post("/me/gamification/seen", status_code=204)
+def mark_gamification_seen(request: Request):
+    user = require_user(request)
+    verify_csrf(request)
+    gamification.mark_seen(user.id)
 
 
 @router.get("/lookup")

@@ -1,0 +1,60 @@
+.emblem {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--sf-muted);
+}
+.earned {
+  color: var(--sf-brass);
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.disc {
+  fill: color-mix(in srgb, currentColor 10%, var(--sf-bg-2));
+  stroke: none;
+}
+.rope {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-dasharray: 4.2 1.6;
+  opacity: 0.9;
+}
+.inner {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.35;
+}
+.emblem:not(.earned) .rope {
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+.icon {
+  position: relative;
+}
+.pips {
+  position: absolute;
+  bottom: -5px;
+  display: flex;
+  gap: 3px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: var(--sf-bg);
+}
+.pip,
+.pipOn {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--sf-muted) 35%, transparent);
+}
+.pipOn {
+  background: var(--sf-brass);
+}

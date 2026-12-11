@@ -524,6 +524,21 @@ needs wiring on the way in.
   the old flat fields (`twd_deg`/`tws_kts`/`gust_kts`/...) and
   `provider: "fusion"` so an older OTA bundle still parses the response.
 
+### Distance lost in a tack or gybe
+
+`processing/maneuver_loss.py` fills `session_maneuvers.distance_lost_m`. The
+axis is the bisector of the settled courses before and after the turn, so no
+wind source enters the number. Over a fixed 30 s window starting 3 s before the
+detected turn, it integrates (settled rate − actual rate) of progress along that
+axis, from speed and course; the settled rate averages the 10 s before the
+window and its last 8 s, which largely cancels a puff or a lull. Negative means
+ground gained. It stays NULL for course changes, and when the track has gaps
+over 3 s, either side isn't on a settled course, the boat was barely moving, or
+the two courses are under 20° or over 150° apart. A single value is very noisy
+(on real dinghy tracks about one tack in five reads as a gain): compare medians
+over at least five manoeuvres. Sessions analysed earlier get it when
+reprocessed.
+
 ### Points of sail on legs
 
 `straight_lines.segment_legs` cuts the track at every maneuver, then splits

@@ -5,6 +5,7 @@ One module per aggregate. Importing this package registers every table on
 """
 
 from .app_config import AppConfigORM
+from .gamification import UserAchievementORM
 from .media import ImageORM, FileORM
 from .user import UserORM, AuthRefreshTokenORM
 from .rbac import RoleORM, PermissionORM, RolePermissionORM, UserRoleORM
@@ -97,4 +98,5 @@ __all__ = [
     "OsmPoiORM",
     "OsmPoiCellORM",
     "AdminAccessLogORM",
+    "UserAchievementORM",
 ]

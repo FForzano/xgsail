@@ -42,7 +42,7 @@ def _as_utc(dt: datetime) -> datetime:
     return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
 
 
-def _to_local(dt: datetime, tz_offset_minutes: int) -> datetime:
+def to_local(dt: datetime, tz_offset_minutes: int) -> datetime:
     """The caller's local wall clock for an instant, as a naive datetime."""
     return (_as_utc(dt) + timedelta(minutes=tz_offset_minutes)).replace(tzinfo=None)
 
@@ -118,14 +118,14 @@ def user_progress(user_id: uuid.UUID, *, year: Optional[int] = None,
     """
     repos = get_repos()
     if year is None:
-        year = _to_local(datetime.now(timezone.utc), tz_offset_minutes).year
+        year = to_local(datetime.now(timezone.utc), tz_offset_minutes).year
 
     rows = repos.sessions.list_crewed_for_progress(
         user_id,
         start=_local_year_start(year - 1, tz_offset_minutes),
         end=_local_year_start(year + 1, tz_offset_minutes),
     )
-    dated = [(r, _to_local(r["started_at"], tz_offset_minutes)) for r in rows]
+    dated = [(r, to_local(r["started_at"], tz_offset_minutes)) for r in rows]
     current = [(r, d) for r, d in dated if d.year == year]
     previous = [(r, d) for r, d in dated if d.year == year - 1]
 
@@ -136,7 +136,7 @@ def user_progress(user_id: uuid.UUID, *, year: Optional[int] = None,
     )
     kcal_by_year: "dict[int, float]" = {}
     for p in physio:
-        local_year = _to_local(p["started_at"], tz_offset_minutes).year
+        local_year = to_local(p["started_at"], tz_offset_minutes).year
         kcal_by_year[local_year] = kcal_by_year.get(local_year, 0.0) + (p["total_kcal"] or 0.0)
 
     names: "dict[uuid.UUID, Optional[str]]" = {}
@@ -147,7 +147,7 @@ def user_progress(user_id: uuid.UUID, *, year: Optional[int] = None,
             names[boat_id] = boat.name if boat is not None else None
         return names[boat_id]
 
-    years = sorted({_to_local(t, tz_offset_minutes).year
+    years = sorted({to_local(t, tz_offset_minutes).year
                     for t in repos.sessions.list_crewed_start_times(user_id)})
 
     return UserProgressModel(

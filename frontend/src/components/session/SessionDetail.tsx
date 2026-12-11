@@ -37,6 +37,7 @@ import { SessionAnalysis } from "@/components/session/SessionAnalysis";
 import { SessionSummary } from "@/components/session/SessionSummary";
 import { ShareImageModal } from "@/components/session/ShareImageModal";
 import { HealthCard } from "@/components/session/HealthCard";
+import { OutingDebrief } from "@/components/game/OutingDebrief";
 import { NavSourceModal } from "@/components/session/NavSourceModal";
 import { useMediaUpload } from "@/hooks/useMediaUpload";
 import { fmtDateTime, fmtDateTimeLong, userLabel } from "@/utils/format";
@@ -1037,6 +1038,9 @@ export function SessionDetail({
           onReanalyze={manager ? () => reanalyze.mutate() : undefined}
         />
       </div>
+
+      {/* Private to the viewer: nothing unless they were aboard. */}
+      <OutingDebrief sessionId={sessionId} />
 
       {/* Renders nothing unless this viewer may see someone's health data —
           see HealthCard, which also handles the multi-crew case. */}

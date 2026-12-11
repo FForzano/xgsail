@@ -8,7 +8,7 @@ import math
 
 import numpy as np
 
-from .angles import angular_diff
+from .angles import angular_diff, circular_std as _circular_std
 from .maneuvers import _smooth_heading
 from .models import GpsPoint, ImuReading, LegType, Maneuver, ManeuverType, StraightLineLeg
 
@@ -198,19 +198,6 @@ def _build_leg(
         end_lat=seg_gps[-1].lat,
         end_lon=seg_gps[-1].lon,
     )
-
-
-def _circular_std(angles_deg: np.ndarray) -> float:
-    """Compute circular standard deviation of angles in degrees."""
-    angles_rad = np.radians(angles_deg)
-    sin_mean = np.mean(np.sin(angles_rad))
-    cos_mean = np.mean(np.cos(angles_rad))
-    r = math.sqrt(sin_mean**2 + cos_mean**2)
-    if r > 1.0:
-        r = 1.0
-    if r < 1e-10:
-        return 180.0
-    return math.degrees(math.sqrt(-2 * math.log(r)))
 
 
 def _compute_distance_nm(points: list[GpsPoint]) -> float:

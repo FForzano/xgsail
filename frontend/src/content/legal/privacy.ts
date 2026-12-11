@@ -11,12 +11,10 @@ import type { LegalDocByLang } from "./types";
  * [square brackets] need real values.
  *
  * Keep PRIVACY_VERSION in sync with CURRENT_PRIVACY_VERSION in backend/legal.py.
- * The 2026-08-30 revision (nautical POIs moved from a direct browser call to
- * Overpass onto a server-side cached fetch) removes a recipient of personal
- * data and adds no processing, so it bumped only PRIVACY_EFFECTIVE_DATE there:
- * the version — and therefore every user's acceptance — stays 2026-08-05.
+ * The 2026-12-10 revision adds the service-improvement purpose, so it bumped the
+ * version and users must accept again.
  */
-export const PRIVACY_VERSION = "2026-08-05";
+export const PRIVACY_VERSION = "2026-12-10";
 
 const CONTROLLER = "Federico Forzano";
 const EMAIL = "f.forzano@ieee.org";
@@ -74,6 +72,11 @@ export const privacy: LegalDocByLang = {
             type: "ul",
             items: [
               "Fornire il Servizio e gestire l'account, incluse archiviazione ed elaborazione dei contenuti caricati e le funzioni di condivisione — base giuridica: esecuzione del contratto (art. 6.1.b GDPR).",
+              "Migliorare il Servizio, anche tarando gli algoritmi di analisi e i valori " +
+                "di riferimento a partire dalle tracce e dai dati delle sessioni, con " +
+                "risultati in forma aggregata che non identificano l'Utente — base " +
+                "giuridica: legittimo interesse del Titolare (art. 6.1.f GDPR); l'Utente può " +
+                "opporsi in qualsiasi momento.",
               "Garantire la sicurezza, prevenire abusi e usi impropri, e assicurare il corretto funzionamento tecnico — base giuridica: legittimo interesse del Titolare (art. 6.1.f GDPR).",
               "Adempiere a obblighi di legge e gestire eventuali contestazioni — base giuridica: obbligo legale (art. 6.1.c) e legittimo interesse (art. 6.1.f).",
               "Riscontrare le richieste di esercizio dei diritti dell'interessato — base giuridica: obbligo legale (art. 6.1.c).",
@@ -92,7 +95,12 @@ export const privacy: LegalDocByLang = {
           {
             type: "p",
             text:
-              "Le tracce GPS caricate o registrate dall'Utente costituiscono dati personali di geolocalizzazione. Sono trattate esclusivamente per fornire le funzioni di analisi, replay e condivisione della sessione, secondo le impostazioni di visibilità scelte dall'Utente. Il caricamento di tali dati è volontario e sotto il controllo dell'Utente.",
+              "Le tracce GPS caricate o registrate dall'Utente costituiscono dati " +
+                "personali di geolocalizzazione. Sono trattate per fornire le funzioni di " +
+                "analisi, replay e condivisione della sessione, secondo le impostazioni di " +
+                "visibilità scelte dall'Utente, e per migliorare il Servizio (v. punto 3). " +
+                "Non sono mai vendute a terzi. Il caricamento di tali dati è volontario e " +
+                "sotto il controllo dell'Utente.",
           },
         ],
       },
@@ -313,6 +321,10 @@ export const privacy: LegalDocByLang = {
             type: "ul",
             items: [
               "Providing the Service and managing the account, including storing and processing uploaded content and sharing features — legal basis: performance of a contract (art. 6.1.b GDPR).",
+              "Improving the Service, including tuning the analysis algorithms and " +
+                "reference values on session tracks and data, with aggregated results that " +
+                "do not identify the User — legal basis: the controller's legitimate " +
+                "interest (art. 6.1.f GDPR); the User may object at any time.",
               "Ensuring security, preventing abuse and misuse, and ensuring correct technical operation — legal basis: the controller's legitimate interest (art. 6.1.f GDPR).",
               "Complying with legal obligations and handling any disputes — legal basis: legal obligation (art. 6.1.c) and legitimate interest (art. 6.1.f).",
               "Responding to requests to exercise data-subject rights — legal basis: legal obligation (art. 6.1.c).",
@@ -330,7 +342,11 @@ export const privacy: LegalDocByLang = {
           {
             type: "p",
             text:
-              "GPS tracks uploaded or recorded by the User are geolocation personal data. They are processed solely to provide session analysis, replay and sharing features, according to the visibility settings chosen by the User. Uploading such data is voluntary and under the User's control.",
+              "GPS tracks uploaded or recorded by the User are geolocation personal data. " +
+                "They are processed to provide session analysis, replay and sharing " +
+                "features, according to the visibility settings chosen by the User, and to " +
+                "improve the Service (see section 3). They are never sold to third parties. " +
+                "Uploading such data is voluntary and under the User's control.",
           },
         ],
       },

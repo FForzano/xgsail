@@ -1,50 +1,262 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-12T00:00:00Z",
+  "generatedAt": "2026-12-10T00:00:00Z",
   "title": "Design System: XGSail",
   "extensions": {
     "colorMeta": {
-      "night-harbour": { "role": "neutral", "displayName": "Night Harbour", "canonical": "#0b1f33", "tonalRamp": ["#06121e", "#0b1f33", "#10283f", "#14324d", "#1b3e5e", "#26506f", "#5f86a5", "#9fb6c9"] },
-      "harbour-deck": { "role": "neutral", "displayName": "Harbour Deck", "canonical": "#10283f" },
-      "hull-surface": { "role": "neutral", "displayName": "Hull Surface", "canonical": "#14324d" },
-      "hull-surface-raised": { "role": "neutral", "displayName": "Hull Surface Raised", "canonical": "#1b3e5e" },
-      "rigging-line": { "role": "neutral", "displayName": "Rigging Line", "canonical": "#26506f" },
-      "sail-white": { "role": "neutral", "displayName": "Sail White", "canonical": "#eaf2f8" },
-      "sea-mist": { "role": "neutral", "displayName": "Sea Mist", "canonical": "#9fb6c9" },
-      "chart-blue": { "role": "primary", "displayName": "Chart Blue", "canonical": "#2f9be0", "tonalRamp": ["#04263c", "#0a3d61", "#125a8c", "#1f7bb8", "#2f9be0", "#47abec", "#86c8f2", "#cfe8f9"] },
-      "chart-blue-bright": { "role": "primary", "displayName": "Chart Blue Bright", "canonical": "#47abec" },
-      "chart-blue-ink": { "role": "primary", "displayName": "Chart Blue Ink", "canonical": "#04263c" },
-      "distress-red": { "role": "secondary", "displayName": "Distress Red", "canonical": "#e05a5a", "tonalRamp": ["#3d1010", "#6b1d1d", "#9c2c2c", "#c94444", "#e05a5a", "#ea8484", "#f3b4b4", "#fbe2e2"] },
-      "starboard-green": { "role": "secondary", "displayName": "Starboard Green", "canonical": "#3fbf7f", "tonalRamp": ["#0c3020", "#155238", "#1f7550", "#2c9a67", "#3fbf7f", "#6dd09f", "#a3e2c2", "#d9f4e6"] },
-      "signal-amber": { "role": "secondary", "displayName": "Signal Amber", "canonical": "#e0b24a", "tonalRamp": ["#3a2c0b", "#634a12", "#8f6b1a", "#ba8d29", "#e0b24a", "#e9c677", "#f2dca9", "#fbf2dd"] },
-      "gybe-coral": { "role": "tertiary", "displayName": "Gybe Coral", "canonical": "#e0654f" },
-      "leg-upwind-violet": { "role": "tertiary", "displayName": "Leg Upwind Violet", "canonical": "#9b6fe0" },
-      "leg-reach-teal": { "role": "tertiary", "displayName": "Leg Reach Teal", "canonical": "#0e93a8" },
-      "leg-downwind-ochre": { "role": "tertiary", "displayName": "Leg Downwind Ochre", "canonical": "#a5760a" }
+      "night-harbour": {
+        "role": "neutral",
+        "displayName": "Night Harbour",
+        "canonical": "#0b1f33",
+        "tonalRamp": [
+          "#06121e",
+          "#0b1f33",
+          "#10283f",
+          "#14324d",
+          "#1b3e5e",
+          "#26506f",
+          "#5f86a5",
+          "#9fb6c9"
+        ]
+      },
+      "harbour-deck": {
+        "role": "neutral",
+        "displayName": "Harbour Deck",
+        "canonical": "#10283f"
+      },
+      "hull-surface": {
+        "role": "neutral",
+        "displayName": "Hull Surface",
+        "canonical": "#14324d"
+      },
+      "hull-surface-raised": {
+        "role": "neutral",
+        "displayName": "Hull Surface Raised",
+        "canonical": "#1b3e5e"
+      },
+      "rigging-line": {
+        "role": "neutral",
+        "displayName": "Rigging Line",
+        "canonical": "#26506f"
+      },
+      "sail-white": {
+        "role": "neutral",
+        "displayName": "Sail White",
+        "canonical": "#eaf2f8"
+      },
+      "sea-mist": {
+        "role": "neutral",
+        "displayName": "Sea Mist",
+        "canonical": "#9fb6c9"
+      },
+      "chart-blue": {
+        "role": "primary",
+        "displayName": "Chart Blue",
+        "canonical": "#2f9be0",
+        "tonalRamp": [
+          "#04263c",
+          "#0a3d61",
+          "#125a8c",
+          "#1f7bb8",
+          "#2f9be0",
+          "#47abec",
+          "#86c8f2",
+          "#cfe8f9"
+        ]
+      },
+      "chart-blue-bright": {
+        "role": "primary",
+        "displayName": "Chart Blue Bright",
+        "canonical": "#47abec"
+      },
+      "chart-blue-ink": {
+        "role": "primary",
+        "displayName": "Chart Blue Ink",
+        "canonical": "#04263c"
+      },
+      "distress-red": {
+        "role": "secondary",
+        "displayName": "Distress Red",
+        "canonical": "#e05a5a",
+        "tonalRamp": [
+          "#3d1010",
+          "#6b1d1d",
+          "#9c2c2c",
+          "#c94444",
+          "#e05a5a",
+          "#ea8484",
+          "#f3b4b4",
+          "#fbe2e2"
+        ]
+      },
+      "starboard-green": {
+        "role": "secondary",
+        "displayName": "Starboard Green",
+        "canonical": "#3fbf7f",
+        "tonalRamp": [
+          "#0c3020",
+          "#155238",
+          "#1f7550",
+          "#2c9a67",
+          "#3fbf7f",
+          "#6dd09f",
+          "#a3e2c2",
+          "#d9f4e6"
+        ]
+      },
+      "signal-amber": {
+        "role": "secondary",
+        "displayName": "Signal Amber",
+        "canonical": "#e0b24a",
+        "tonalRamp": [
+          "#3a2c0b",
+          "#634a12",
+          "#8f6b1a",
+          "#ba8d29",
+          "#e0b24a",
+          "#e9c677",
+          "#f2dca9",
+          "#fbf2dd"
+        ]
+      },
+      "gybe-coral": {
+        "role": "tertiary",
+        "displayName": "Gybe Coral",
+        "canonical": "#e0654f"
+      },
+      "leg-upwind-violet": {
+        "role": "tertiary",
+        "displayName": "Leg Upwind Violet",
+        "canonical": "#9b6fe0"
+      },
+      "leg-reach-teal": {
+        "role": "tertiary",
+        "displayName": "Leg Reach Teal",
+        "canonical": "#0e93a8"
+      },
+      "leg-downwind-ochre": {
+        "role": "tertiary",
+        "displayName": "Leg Downwind Ochre",
+        "canonical": "#a5760a"
+      },
+      "earned-brass": {
+        "role": "tertiary",
+        "displayName": "Earned Brass",
+        "canonical": "#e3bd74",
+        "tonalRamp": [
+          "#33260c",
+          "#5a4418",
+          "#85662a",
+          "#b08c46",
+          "#e3bd74",
+          "#ebcf98",
+          "#f3e2bf",
+          "#fbf4e5"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Landing hero title only." },
-      "headline": { "displayName": "Headline", "purpose": "Page titles." },
-      "title": { "displayName": "Title", "purpose": "Card and panel titles." },
-      "body": { "displayName": "Body", "purpose": "Prose and rich-text notes." },
-      "body-dense": { "displayName": "Body Dense", "purpose": "Tables and strip rows." },
-      "label": { "displayName": "Label", "purpose": "Form labels, small buttons, metadata." },
-      "eyebrow": { "displayName": "Eyebrow", "purpose": "Uppercase Chart Blue Section titles." },
-      "readout": { "displayName": "Readout", "purpose": "Stat tile values; tabular figures." },
-      "caption": { "displayName": "Caption", "purpose": "Badges, action-bar labels, tab counts." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and panel titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose and rich-text notes."
+      },
+      "body-dense": {
+        "displayName": "Body Dense",
+        "purpose": "Tables and strip rows."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, small buttons, metadata."
+      },
+      "eyebrow": {
+        "displayName": "Eyebrow",
+        "purpose": "Uppercase Chart Blue Section titles."
+      },
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "Stat tile values; tabular figures."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Badges, action-bar labels, tab counts."
+      }
     },
     "shadows": [
-      { "name": "overlay-hairline", "value": "0 1px 4px rgba(0,0,0,0.4)", "purpose": "Controls and timeline floating over a map." },
-      { "name": "popover", "value": "0 4px 16px rgba(0,0,0,0.35)", "purpose": "Option panels and combobox lists." },
-      { "name": "dialog", "value": "0 8px 24px rgba(4,15,26,0.5)", "purpose": "Modals and bottom sheets." },
-      { "name": "accent-glow", "value": "0 2px 12px color-mix(in srgb, #2f9be0 45%, transparent)", "purpose": "A single emphasised primary element." }
+      {
+        "name": "overlay-hairline",
+        "value": "0 1px 4px rgba(0,0,0,0.4)",
+        "purpose": "Controls and timeline floating over a map."
+      },
+      {
+        "name": "popover",
+        "value": "0 4px 16px rgba(0,0,0,0.35)",
+        "purpose": "Option panels and combobox lists."
+      },
+      {
+        "name": "dialog",
+        "value": "0 8px 24px rgba(4,15,26,0.5)",
+        "purpose": "Modals and bottom sheets."
+      },
+      {
+        "name": "accent-glow",
+        "value": "0 2px 12px color-mix(in srgb, #2f9be0 45%, transparent)",
+        "purpose": "A single emphasised primary element."
+      }
     ],
     "motion": [
-      { "name": "state-fast", "value": "0.15s ease", "purpose": "Button, border and hover state transitions." },
-      { "name": "settle", "value": "0.15s ease-out", "purpose": "Progress fills and pull-to-refresh snap-back." }
+      {
+        "name": "state-fast",
+        "value": "0.15s ease",
+        "purpose": "Button, border and hover state transitions."
+      },
+      {
+        "name": "settle",
+        "value": "0.15s ease-out",
+        "purpose": "Progress fills and pull-to-refresh snap-back."
+      },
+      {
+        "name": "sail-in",
+        "value": "1.1s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Boat and wake sail once to the XP position; none under reduced motion."
+      },
+      {
+        "name": "heel",
+        "value": "1.6s ease-in-out",
+        "purpose": "Boat heels and rights once while sailing in."
+      },
+      {
+        "name": "emblem-drop",
+        "value": "0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Celebration emblem drops in, turning; none under reduced motion."
+      },
+      {
+        "name": "ripple",
+        "value": "1.5s cubic-bezier(0.16, 1, 0.3, 1), delays 0.3s/0.5s/0.7s",
+        "purpose": "Three Brass wake rings, once; absent under reduced motion."
+      },
+      {
+        "name": "headline-settle",
+        "value": "0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s",
+        "purpose": "Celebration headline rises into place."
+      }
     ],
     "breakpoints": [
-      { "name": "phone", "value": "700px" }
+      {
+        "name": "phone",
+        "value": "700px"
+      }
     ]
   },
   "components": [
@@ -111,6 +323,29 @@
       "description": "Section block heading: uppercase Chart Blue, no box.",
       "html": "<div class=\"ds-block\"><div class=\"ds-block-head\"><h2 class=\"ds-block-title\">Manovre</h2></div><p class=\"ds-block-body\">12 virate · 4 strambate</p></div>",
       "css": ".ds-block { display:flex; flex-direction:column; gap:0.75rem; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; } .ds-block-title { margin:0; font-size:0.8rem; font-weight:800; letter-spacing:0.07em; text-transform:uppercase; color:#2f9be0; } .ds-block-body { margin:0; color:#eaf2f8; }"
+    },
+    {
+      "name": "Grade Emblem",
+      "kind": "custom",
+      "refersTo": "emblem",
+      "description": "Rope-ring medallion: Brass once earned, a Sea Mist outline before.",
+      "html": "<span class=\"ds-emblem ds-emblem-earned\"><svg viewBox=\"0 0 64 64\" class=\"ds-emblem-ring\"><circle cx=\"32\" cy=\"32\" r=\"29.5\" class=\"ds-emblem-disc\"/><circle cx=\"32\" cy=\"32\" r=\"29.5\" class=\"ds-emblem-rope\"/><circle cx=\"32\" cy=\"32\" r=\"25\" class=\"ds-emblem-inner\"/></svg><svg class=\"ds-emblem-icon\" width=\"27\" height=\"27\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22V8\"/><path d=\"M5 12H2a10 10 0 0 0 20 0h-3\"/><circle cx=\"12\" cy=\"5\" r=\"3\"/></svg></span> <span class=\"ds-emblem\"><svg viewBox=\"0 0 64 64\" class=\"ds-emblem-ring\"><circle cx=\"32\" cy=\"32\" r=\"29.5\" class=\"ds-emblem-disc\"/><circle cx=\"32\" cy=\"32\" r=\"29.5\" class=\"ds-emblem-rope\"/><circle cx=\"32\" cy=\"32\" r=\"25\" class=\"ds-emblem-inner\"/></svg><svg class=\"ds-emblem-icon\" width=\"27\" height=\"27\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22V8\"/><path d=\"M5 12H2a10 10 0 0 0 20 0h-3\"/><circle cx=\"12\" cy=\"5\" r=\"3\"/></svg></span>",
+      "css": ".ds-emblem { position:relative; display:inline-flex; width:64px; height:64px; align-items:center; justify-content:center; color:#9fb6c9; } .ds-emblem-earned { color:#e3bd74; } .ds-emblem-ring { position:absolute; inset:0; width:100%; height:100%; } .ds-emblem-disc { fill:color-mix(in srgb,currentColor 10%,#10283f); } .ds-emblem-rope { fill:none; stroke:currentColor; stroke-width:1.5; stroke-dasharray:4.2 1.6; opacity:0.55; } .ds-emblem-earned .ds-emblem-rope { stroke-width:3.5; opacity:0.9; } .ds-emblem-inner { fill:none; stroke:currentColor; stroke-width:1; opacity:0.35; } .ds-emblem-icon { position:relative; }"
+    },
+    {
+      "name": "Course Track",
+      "kind": "custom",
+      "description": "The leg to the next grade step: boat, wake and buoy.",
+      "html": "<div class=\"ds-course\"><div class=\"ds-water\"><span class=\"ds-leg\"></span><span class=\"ds-wake\"></span><span class=\"ds-buoy\"></span><svg class=\"ds-boat\" viewBox=\"0 0 24 24\"><path d=\"M12.5 2v14h7z\"/><path d=\"M10.8 6 4.5 16h6.3z\" opacity=\"0.65\"/><path d=\"M2 18h20l-3.2 4H5.6z\"/></svg></div><p class=\"ds-course-caption\">1130 XP · ne mancano 237 per Gabbiere II</p></div>",
+      "css": ".ds-course { font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; } .ds-water { position:relative; height:44px; margin:0 12px; } .ds-leg,.ds-wake { position:absolute; left:0; bottom:4px; height:4px; border-radius:999px; } .ds-leg { right:0; background-image:linear-gradient(90deg,color-mix(in srgb,#9fb6c9 45%,transparent) 55%,transparent 0); background-size:11px 100%; } .ds-wake { width:58%; background:linear-gradient(90deg,color-mix(in srgb,#2f9be0 25%,transparent),#2f9be0); animation:ds-wake 1.1s cubic-bezier(0.16,1,0.3,1) backwards; } .ds-buoy { position:absolute; right:-6px; bottom:0; width:12px; height:12px; box-sizing:border-box; border-radius:50%; border:3px solid #2f9be0; background:#0b1f33; } .ds-boat { position:absolute; left:calc(58% - 17px); bottom:8px; width:34px; height:34px; fill:#eaf2f8; animation:ds-sail 1.1s cubic-bezier(0.16,1,0.3,1) backwards; } .ds-course-caption { margin:0.5rem 0 0; font-size:0.8rem; color:#9fb6c9; font-variant-numeric:tabular-nums; } @keyframes ds-wake { from { width:0; } } @keyframes ds-sail { from { left:-17px; } } @media (prefers-reduced-motion: reduce) { .ds-wake,.ds-boat { animation:none; } }"
+    },
+    {
+      "name": "Skill Level Marks",
+      "kind": "custom",
+      "refersTo": "level-mark",
+      "description": "One pill per level; Brass for the levels reached.",
+      "html": "<div class=\"ds-skill\"><div class=\"ds-skill-head\"><span class=\"ds-skill-name\">Virata</span><span class=\"ds-skill-level\">Livello 4 di 8</span></div><div class=\"ds-marks\"><span class=\"ds-mark ds-mark-on\"></span><span class=\"ds-mark ds-mark-on\"></span><span class=\"ds-mark ds-mark-on\"></span><span class=\"ds-mark ds-mark-on\"></span><span class=\"ds-mark\"></span><span class=\"ds-mark\"></span><span class=\"ds-mark\"></span><span class=\"ds-mark\"></span></div></div>",
+      "css": ".ds-skill { font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; color:#eaf2f8; } .ds-skill-head { display:flex; justify-content:space-between; align-items:baseline; gap:0.75rem; } .ds-skill-name { font-weight:700; } .ds-skill-level { font-size:0.8rem; color:#9fb6c9; font-variant-numeric:tabular-nums; } .ds-marks { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; margin-top:0.45rem; } .ds-mark { height:7px; border-radius:999px; background:color-mix(in srgb,#9fb6c9 18%,transparent); } .ds-mark-on { background:#e3bd74; }"
     }
   ],
   "narrative": {
@@ -122,16 +357,50 @@
       "Instrument density: compact type, tabular numbers on anything that ticks.",
       "Flat tonal layers + 1px rigging-line borders; shadows only on floating panels.",
       "One corner radius (10px) for nearly everything, pills for badges, circles for icon buttons.",
-      "Phone-first shell: top navbar on desktop, bottom action bar ≤700px."
+      "Phone-first shell: top navbar on desktop, bottom action bar ≤700px.",
+      "Brass is reserved for what the sailor has earned."
     ],
     "rules": [
-      { "name": "The One Signal Rule", "body": "Chart Blue is the only colour that means \"you can act here.\" Status hues report state; categorical hues name things on a map. Neither is used as a second accent for buttons or links.", "section": "colors" },
-      { "name": "The Tint, Not Fill Rule", "body": "Badges and highlighted rows use a 10–25% color-mix tint of their hue behind full-strength text of the same hue. Solid status fills are reserved for the destructive button.", "section": "colors" },
-      { "name": "The Token-Only Rule", "body": "Feature CSS Modules read var(--sf-*). The few raw values that remain (#47abec hover, #fff on danger, #1a1a1a on amber badges) are known debt, not precedent.", "section": "colors" },
-      { "name": "The Tabular Rule", "body": "Any figure that ticks with playback, sits in a column, or is compared against a neighbour uses font-variant-numeric: tabular-nums. A readout that jitters as its digits change is broken.", "section": "typography" },
-      { "name": "The Weight Carries It Rule", "body": "One family, so hierarchy is weight. Body is 400; anything that labels, navigates or acts is 600 or heavier. Avoid 500, which falls between them.", "section": "typography" },
-      { "name": "The Section-Not-Card Rule", "body": "A page-level region is a Section (heading, actions, content; no surface, no border). A Card is only an innermost discrete entity: one boat, one mark, one entry. Never a Card of Cards.", "section": "layout" },
-      { "name": "The Float-Only Rule", "body": "A shadow means \"this is above the page and will go away.\" Resting content does not cast one.", "section": "elevation" }
+      {
+        "name": "The One Signal Rule",
+        "body": "Chart Blue is the only colour that means \"you can act here.\" Status hues report state; categorical hues name things on a map. Neither is used as a second accent for buttons or links.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tint, Not Fill Rule",
+        "body": "Badges and highlighted rows use a 10–25% color-mix tint of their hue behind full-strength text of the same hue. Solid status fills are reserved for the destructive button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token-Only Rule",
+        "body": "Feature CSS Modules read var(--sf-*). The few raw values that remain (#47abec hover, #fff on danger, #1a1a1a on amber badges) are known debt, not precedent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Earned Brass Rule",
+        "body": "Brass means \"you earned this.\" It is only for things the sailor has earned: reached grade emblem, skill marks, unlocked medals, XP earned. Never decoration, never a warning colour (that is Signal Amber), never a control. Anything not yet earned stays Sea Mist.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Any figure that ticks with playback, sits in a column, or is compared against a neighbour uses font-variant-numeric: tabular-nums. A readout that jitters as its digits change is broken.",
+        "section": "typography"
+      },
+      {
+        "name": "The Weight Carries It Rule",
+        "body": "One family, so hierarchy is weight. Body is 400; anything that labels, navigates or acts is 600 or heavier. Avoid 500, which falls between them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Section-Not-Card Rule",
+        "body": "A page-level region is a Section (heading, actions, content; no surface, no border). A Card is only an innermost discrete entity: one boat, one mark, one entry. Never a Card of Cards.",
+        "section": "layout"
+      },
+      {
+        "name": "The Float-Only Rule",
+        "body": "A shadow means \"this is above the page and will go away.\" Resting content does not cast one.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do read colour only through var(--sf-*) tokens in CSS Modules.",
@@ -140,12 +409,15 @@
       "Do use the categorical leg/maneuver colours for anything drawn on a map or chart.",
       "Do use a Section for page regions and a Card only for one discrete entity.",
       "Do honour safe-area insets on anything fixed or sticky; native shells are the primary target.",
-      "Do check that Italian and English copy both fit; Italian labels run longer."
+      "Do check that Italian and English copy both fit; Italian labels run longer.",
+      "Do use Earned Brass only for what the sailor has earned (The Earned Brass Rule).",
+      "Do give every progress animation a still final state under prefers-reduced-motion."
     ],
     "donts": [
       "Don't nest a Card inside a Card, or box a page region that a Section should hold.",
       "Don't put a shadow on resting content (The Float-Only Rule).",
       "Don't introduce a second interactive accent, or use a status colour as decoration.",
+      "Don't use Brass as decoration, as a warning or on a control.",
       "Don't use solid status fills for badges; tint them.",
       "Don't add a second font family to create hierarchy; use weight.",
       "Don't treat this file's flat tonal look as the design goal. The owner wants a more modern, on-trend treatment of surfaces and depth. That is open and belongs in a dedicated redesign pass (/impeccable new-work), which will replace this file. Until then, extend the existing system consistently instead of inventing a one-off \"modern\" look per page."

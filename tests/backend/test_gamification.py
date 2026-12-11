@@ -1,0 +1,212 @@
+import uuid
+from datetime import datetime, timedelta, timezone
+
+import pytest
+from sqlalchemy import create_engine, event
+from sqlalchemy.orm import sessionmaker
+
+from backend import gamification as game
+from backend.db.base import Base
+from backend.db.models import (
+    ActivityORM, BoatClassORM, BoatORM, PolarPointORM, SessionCrewORM, SessionManeuverORM,
+    SessionORM, SessionStatsORM, UserAchievementORM,
+)
+from backend.repositories.sql.gamification_repo import SqlGamificationRepo
+from backend.services import gamification as service
+
+LOA = 4.7
+
+
+def _tacks(n, lost_m, speed=4.0, gap=60):
+    return tuple(game.Maneuver("tack", i * gap, speed, lost_m) for i in range(n))
+
+
+def _session(day, maneuvers=(), **overrides):
+    fields = {"tws_kts": 11.0, "hull": "monohull", "class_name": "470",
+              "duration_s": 3600, "distance_m": 3 * game.MILE_M, "is_race": False,
+              **overrides}
+    return game.SessionRecord(
+        session_id=uuid.uuid4(), started_at=day, loa_m=LOA,
+        maneuvers=maneuvers, **fields)
+
+
+def _day(n, year=2026):
+    return datetime(year, 6, 1, 14) + timedelta(days=n)
+
+
+def test_families():
+    assert game.family_of("470", "monohull") == "dinghy"
+    assert game.family_of("Hobie 16", "multihull") == "beach_cat"
+    assert game.family_of("F18", "multihull") == "sport_cat"
+    assert game.family_of("Wingfoil", "monohull") is None
+    assert game.family_of("470", None) is None
+
+
+def test_score_follows_reference_thresholds():
+    assert game.score(0, "dinghy", "tack", LOA) == 100
+    assert game.score(0.5 * LOA, "dinghy", "tack", LOA, "medium") == 90
+    assert game.score(2 * LOA, "dinghy", "tack", LOA, "medium") == 50
+    assert game.score(10 * LOA, "dinghy", "tack", LOA, "medium") == 0
+    assert game.score(2 * LOA, "dinghy", "tack", LOA, "light") > 50
+    assert game.loss_for_score(70, "dinghy", "tack", LOA) == pytest.approx(LOA)
+
+
+def test_only_real_maneuvers_count():
+    session = _session(_day(0), (
+        game.Maneuver("tack", 0, 4.0, 2.0),
+        game.Maneuver("tack", 5, 4.0, 2.0),
+        game.Maneuver("tack", 60, 0.5, 2.0),
+        game.Maneuver("course_change", 120, 4.0, 2.0),
+    ))
+    assert len(game.valid_maneuvers(session)) == 1
+
+
+def test_first_outings_unlock_the_skill_and_medals():
+    replay = game.replay_history([_session(_day(i), _tacks(5, LOA)) for i in range(3)])
+    state = replay.skills[("tack", "monohull")]
+    assert state.level == 2  # median 70, but level 3 asks for five outings
+    assert state.form == pytest.approx(70)
+    first, second = replay.outings[0], replay.outings[1]
+    assert ("first_outing", 1) in first.unlocked and ("clean_series", 1) in first.unlocked
+    assert first.goal.kind == "count" and first.goal_met
+    assert first.xp == game.XP_PRESENCE + game.XP_GOAL
+    assert second.goal.skill == "gybe"  # the skill still at zero
+    assert not second.goal_met
+
+
+def test_a_split_day_is_one_outing_and_short_trips_give_nothing():
+    split = game.replay_history([_session(_day(0)), _session(_day(0) + timedelta(hours=3))])
+    assert split.counters["outings"] == 1 and split.xp == game.XP_PRESENCE
+    short = game.replay_history([_session(_day(0), duration_s=600)])
+    assert short.counters["outings"] == 0 and short.xp == 0
+
+
+def test_level_survives_a_pause_and_comeback_outings_do_not_count():
+    history = [_session(_day(i), _tacks(5, LOA)) for i in range(5)]
+    history += [_session(_day(200 + i), _tacks(5, 20 * LOA)) for i in range(3)]
+    state = game.replay_history(history).skills[("tack", "monohull")]
+    assert state.level == 3
+    assert len(state.history) == 6
+
+
+def test_high_levels_need_wind_variety_and_two_years():
+    one_wind = [_session(_day(i), _tacks(5, 0.0)) for i in range(25)]
+    assert game.replay_history(one_wind).skills[("tack", "monohull")].level == 4
+    winds = (6.0, 11.0, 18.0)
+    varied = [_session(_day(i), _tacks(5, 0.0), tws_kts=winds[i % 3]) for i in range(25)]
+    assert game.replay_history(varied).skills[("tack", "monohull")].level == 6
+    varied += [_session(_day(i, 2027), _tacks(5, 0.0), tws_kts=winds[i % 3]) for i in range(25)]
+    assert game.replay_history(varied).skills[("tack", "monohull")].level == 8
+
+
+def test_streak_tolerates_two_empty_weeks():
+    replay = game.replay_history([_session(_day(0)), _session(_day(21))])
+    assert replay.streak == 2
+    assert game.current_streak(replay, _day(21 + 14).date()) == (2, 1, False)
+    assert game.current_streak(replay, _day(21 + 28).date()) == (0, 2, False)
+    assert game.replay_history([_session(_day(0)), _session(_day(28))]).streak == 1
+
+
+def test_grades_have_three_steps_each():
+    steps = game.grade_steps()
+    assert steps[0] == ("mozzo", 1, 0) and len(steps) == 18
+    assert steps[game.grade_index(800)][:2] == ("gabbiere", 1)
+
+
+def test_unclassed_boat_earns_activity_only():
+    replay = game.replay_history(
+        [_session(_day(0), _tacks(6, LOA), hull=None, class_name=None)])
+    assert replay.skills == {} and game.next_goal(replay) is None
+    assert ("first_outing", 1) in replay.outings[0].unlocked
+
+
+def test_goal_is_never_easier_than_current_form():
+    replay = game.Replay(last_hull="monohull")
+    for skill in game.SKILLS:
+        replay.skills[(skill, "monohull")] = game.SkillState(
+            level=4, history=[game.SkillEntry(_day(0).date(), 79, 3.9, "medium")],
+            family="dinghy", loa_m=LOA)
+    assert game.next_goal(replay).target == 79
+
+
+# --- service over a real repo --------------------------------------------------
+
+class _Repos:
+    def __init__(self, repo):
+        self.gamification = repo
+
+
+@pytest.fixture
+def sailor(monkeypatch):
+    engine = create_engine("sqlite://")
+    # A Postgres function used by a polar_points CHECK constraint.
+    event.listen(engine, "connect", lambda conn, _: conn.create_function(
+        "num_nonnulls", -1, lambda *args: sum(a is not None for a in args)))
+    tables = [m.__table__ for m in (
+        ActivityORM, BoatClassORM, BoatORM, PolarPointORM, SessionCrewORM,
+        SessionManeuverORM, SessionORM, SessionStatsORM, UserAchievementORM)]
+    Base.metadata.create_all(engine, tables=tables)
+    factory = sessionmaker(engine, expire_on_commit=False)
+    monkeypatch.setattr(service, "get_repos",
+                        lambda: _Repos(SqlGamificationRepo(factory)))
+    user_id, boat_id, class_id = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    sessions = []
+    with factory() as s:
+        s.add(BoatClassORM(id=class_id, name="470", loa_m=LOA, hull_type="monohull"))
+        s.add(BoatORM(id=boat_id, name="boat", boat_class_id=class_id))
+        for i in range(3):
+            sid = uuid.uuid4()
+            sessions.append(sid)
+            start = datetime(2026, 6, 1 + i, 12, tzinfo=timezone.utc)
+            activity_id = uuid.uuid4()
+            s.add(ActivityORM(id=activity_id, type="solo", started_at=start))
+            s.add(SessionORM(id=sid, boat_id=boat_id, activity_id=activity_id, started_at=start))
+            s.add(SessionCrewORM(session_id=sid, user_id=user_id))
+            s.add(SessionStatsORM(session_id=sid, duration_s=3600, distance_m=5000))
+            s.add(PolarPointORM(session_id=sid, source="empirical", twa_deg=45,
+                                tws_kts=10, speed_kts=4, sample_count=10))
+            for n in range(5):
+                s.add(SessionManeuverORM(
+                    session_id=sid, maneuver_type="tack", source="detected",
+                    original_maneuver_type="tack",
+                    start_time=n * 60.0, end_time=n * 60.0 + 10, duration_sec=10,
+                    speed_before_kts=4.0, distance_lost_m=LOA, speed_loss_kts=1, speed_min_kts=3,
+                    speed_after_kts=4, recovery_time_sec=5, heading_change_deg=90))
+        s.commit()
+    return user_id, sessions
+
+
+def test_summary_is_idempotent_and_celebrates_once(sailor):
+    user_id, sessions = sailor
+    now = datetime(2026, 6, 4, tzinfo=timezone.utc)
+    first = service.summary(user_id, now=now)
+    again = service.summary(user_id, now=now)
+    assert first == again
+    assert first.grade.xp > 0 and first.streak.weeks == 1
+    tack = next(s for s in first.skills if s.key == "tack")
+    assert (tack.hull, tack.level, tack.form) == ("monohull", 2, 70)
+    assert tack.next.level == 3 and tack.next.outings_needed == 5
+    medal = next(m for m in first.medals if m.id == "first_outing")
+    assert medal.session_id == sessions[0] and medal.activity_id
+    assert first.unseen
+    service.mark_seen(user_id, now=now)
+    assert service.summary(user_id, now=now).unseen == []
+
+
+def test_outing_debrief_and_privacy(sailor):
+    user_id, sessions = sailor
+    debrief = service.outing(user_id, sessions[0])
+    assert debrief.goal.kind == "count" and debrief.goal_met
+    assert debrief.xp == game.XP_PRESENCE + game.XP_GOAL
+    assert debrief.skills[0].score == 70
+    assert service.outing(uuid.uuid4(), sessions[1]) is None
+
+
+def test_unlocked_level_is_never_taken_back(sailor, monkeypatch):
+    user_id, _ = sailor
+    service.summary(user_id)
+    monkeypatch.setattr(service.game, "replay_history", lambda records: game.Replay())
+    after = service.summary(user_id)
+    assert next(m for m in after.medals if m.id == "first_outing").unlocked_at
+    assert (after.grade.key, after.grade.step) == ("mozzo", 2)
+    assert next(s for s in after.skills if s.key == "consistency").level == 0

@@ -19,6 +19,7 @@ colors:
   leg-upwind-violet: "#9b6fe0"
   leg-reach-teal: "#0e93a8"
   leg-downwind-ochre: "#a5760a"
+  earned-brass: "#e3bd74"
 typography:
   display:
     fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
@@ -66,6 +67,7 @@ rounded:
   xs: "4px"
   sm: "6px"
   md: "10px"
+  lg: "16px"
   pill: "999px"
   circle: "50%"
 spacing:
@@ -130,6 +132,21 @@ components:
     backgroundColor: "{colors.harbour-deck}"
     textColor: "{colors.sea-mist}"
     height: "60px"
+  course-block:
+    rounded: "{rounded.lg}"
+    padding: "1.25rem"
+  emblem:
+    textColor: "{colors.earned-brass}"
+    rounded: "{rounded.circle}"
+    size: "64px"
+  level-mark:
+    backgroundColor: "{colors.earned-brass}"
+    rounded: "{rounded.pill}"
+    height: "7px"
+  unlock-chip:
+    textColor: "{colors.sail-white}"
+    rounded: "{rounded.pill}"
+    padding: "0.3rem 0.65rem"
 ---
 
 # Design System: XGSail
@@ -151,6 +168,7 @@ The flat, tonal surface treatment is what exists today, not a stated preference.
 - Flat tonal layers + 1px rigging-line borders; shadows only on floating panels.
 - One corner radius (10px) for nearly everything, pills for badges, circles for icon buttons.
 - Phone-first shell: top navbar on desktop, bottom action bar ≤700px.
+- Brass is reserved for what the sailor has earned.
 
 ## Colors
 
@@ -174,6 +192,9 @@ Validated for colour-vision safety against a light map-tile surface. They exist 
 - **Leg Downwind Ochre** (`leg-downwind-ochre`): downwind legs; the group badge.
 - Tacks reuse Chart Blue; course changes reuse Starboard Green.
 
+### Earned
+- **Earned Brass** (`earned-brass`, `--sf-brass`): the colour of what the sailor has earned: the reached grade emblem and its step pips, filled skill marks, unlocked medals, XP earned on an outing, unlock chips and the celebration's rings and icons.
+
 ### Neutral
 - **Night Harbour** (`night-harbour`): page background, and the sticky tab bar's backing on phones.
 - **Harbour Deck** (`harbour-deck`): app chrome (navbar, action bar), input wells, thumbnail backings.
@@ -189,6 +210,8 @@ Validated for colour-vision safety against a light map-tile surface. They exist 
 **The Tint, Not Fill Rule.** Badges and highlighted rows use a 10–25% `color-mix` tint of their hue behind full-strength text of the same hue. Solid status fills are reserved for the destructive button.
 
 **The Token-Only Rule.** Feature CSS Modules read `var(--sf-*)`. The few raw values that remain (`#47abec` hover, `#fff` on danger, `#1a1a1a` on amber badges) are known debt, not precedent.
+
+**The Earned Brass Rule.** Brass means "you earned this." It is only for things the sailor has earned: reached grade emblem, skill marks, unlocked medals, XP earned. Never decoration, never a warning colour (that is Signal Amber), never a control. Anything not yet earned stays Sea Mist.
 
 ## Typography
 
@@ -239,7 +262,7 @@ Depth is tonal today. Four navy steps (Night Harbour → Harbour Deck → Hull S
 
 ## Shapes
 
-One corner language: a gently rounded **10px** (`--sf-radius`) on buttons, cards, inputs, tiles, strips, menus and nav pills. Selects round slightly more (×1.2). Smaller nested elements use 6px (inline edit inputs) or 4px (session thumbnails). Badges and progress bars are full pills; icon buttons and avatars are circles. Map overlay chips are square-ish rather than pill-shaped so they read as controls, not tags. Dashed borders mean "empty" or "not yet": a missing thumbnail, a coming-soon badge.
+One corner language: a gently rounded **10px** (`--sf-radius`) on buttons, cards, inputs, tiles, strips, menus and nav pills. Selects round slightly more (×1.2). Smaller nested elements use 6px (inline edit inputs) or 4px (session thumbnails). Badges and progress bars are full pills; icon buttons and avatars are circles. Map overlay chips are square-ish rather than pill-shaped so they read as controls, not tags. Dashed borders mean "empty" or "not yet": a missing thumbnail, a coming-soon badge. The showcase blocks on Progressi (the course block and the yearly volume hero) round further, at 16px. The one recurring silhouette outside the map is the **laid-rope ring**: a thick dashed circle around a thin inner one, used for emblems and nothing else.
 
 ## Components
 
@@ -300,6 +323,22 @@ The wrist is the one surface used on the water, so it is built for a glance in s
 - **Ultra Action button:** it does the most time-critical tap of the moment, blind: start a sequence, then Sync, then Finish (pressing again replaces the finish). It never pauses or ends a recording.
 - **Haptics carry the start**, so the screen is not needed: a strong cue on each minute and at 30s, ticks at 20s and 15s, then every second of the last ten.
 
+### Progress and earned marks (signature)
+Progress is a course sailed toward the next mark. The marks are drawn (rope ring, boat, wake, buoy), with no mascots, ray bursts or leaderboards. On Progressi they are flat Sections above the yearly volume; on a session page, one Section. Code is in `components/game/`.
+
+- **Course block:** the one surfaced block of the panel, answering "where am I now": a 16px-rounded, Rigging Line-bordered surface with a diagonal gradient from Hull Surface Raised to Harbour Deck, `1.25rem` padding. Inside: a 76px grade emblem beside the grade name (`clamp(1.6rem, 7vw, 2.1rem)`), the course track, and the next outing's goal under a hairline with a Chart Blue target icon.
+- **Emblem:** a medallion inside the laid-rope ring, holding a line icon. Earned is Brass over a 10% tint of itself; not yet earned is Sea Mist with a thinner, fainter ring. Grades add three step pips underneath, filled in Brass up to the current step.
+- **Course track:** a dashed Sea Mist leg 4px tall, a Chart Blue wake filling it to the XP fraction, a Sail White boat sitting where the wake ends and a Chart Blue ring buoy at the far end. A tabular caption states XP and what is missing. It is a `progressbar` with the same text as its value.
+- **Skill list:** hairline-separated rows: name and "level n of max", one equal 7px pill per level (Brass if reached, 18% Sea Mist if not), then current form and only the requirements still missing.
+- **Medal shelf:** an auto-fill grid (`minmax(96px, 1fr)`) of 60px emblems, earned first and then the closest. Earned medals show their date, others `current/target`. A medal tied to an outing is a link and lifts 2px on hover or focus.
+- **Outing debrief:** XP total in Brass (1.6rem, tabular) with neutral badges for its parts; the goal outcome (check in Starboard Green when met, plain circle in Sea Mist when not, always with words); distance lost per manoeuvre, "better" in Starboard Green and "worse" in Sea Mist, never red; Brass-outlined unlock chips on a 12% Brass tint; the next goal.
+- **Unlock celebration:** a modal shown once per batch of unlocks. The top one (the grade, if it moved) gets a 112px emblem and a headline; the rest are a hairline list with Brass icons. One primary button closes it.
+
+**Motion.** It plays once and ends on the real state.
+- The boat sails to its position and the wake grows with it (1.1s, `cubic-bezier(0.16, 1, 0.3, 1)`), heeling and righting once (1.6s). The course block replays this after the celebration closes, so it happens in view.
+- In the celebration the emblem drops in turning (0.6s), three Brass rings spread from it (1.5s, starting 0.3s, 0.5s and 0.7s) and the headline settles up (0.5s after 0.3s).
+- Under `prefers-reduced-motion: reduce` none of it animates: boat and wake are already in place, the emblem and headline are simply there, the rings do not appear and the medal does not lift.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -310,11 +349,14 @@ The wrist is the one surface used on the water, so it is built for a glance in s
 - **Do** use a `Section` for page regions and a `Card` only for one discrete entity.
 - **Do** honour safe-area insets on anything fixed or sticky; native shells are the primary target.
 - **Do** check that Italian and English copy both fit; Italian labels run longer.
+- **Do** use Earned Brass only for what the sailor has earned (The Earned Brass Rule).
+- **Do** give every progress animation a still final state under `prefers-reduced-motion`.
 
 ### Don't:
 - **Don't** nest a Card inside a Card, or box a page region that a `Section` should hold.
 - **Don't** put a shadow on resting content (The Float-Only Rule).
 - **Don't** introduce a second interactive accent, or use a status colour as decoration.
+- **Don't** use Brass as decoration, as a warning or on a control.
 - **Don't** use solid status fills for badges; tint them.
 - **Don't** add a second font family to create hierarchy; use weight.
 - **Don't** treat this file's flat tonal look as the design goal. The owner wants a more modern, on-trend treatment of surfaces and depth. That is open and belongs in a dedicated redesign pass (`/impeccable` new-work), which will replace this file. Until then, extend the existing system consistently instead of inventing a one-off "modern" look per page.

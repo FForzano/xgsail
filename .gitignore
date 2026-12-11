@@ -82,3 +82,6 @@ secrets.json
 .impeccable/mocks/
 .impeccable/build/
 .impeccable/live/sessions/
+
+# Local sample tracks (personal sailing data)
+examples/
