@@ -1650,8 +1650,8 @@
         "gybe": "Completa almeno {{count}} abbattute in un'uscita."
       },
       "score": {
-        "tack": "In virata perdi al massimo {{metres}} m a manovra.",
-        "gybe": "In abbattuta perdi al massimo {{metres}} m a manovra."
+        "tack": "In virata conserva almeno il {{kept}}% della velocità e torna a regime in {{seconds}} s.",
+        "gybe": "In abbattuta conserva almeno il {{kept}}% della velocità e torna a regime in {{seconds}} s."
       }
     },
     "firstOuting": "Esci per almeno 20 minuti: la prima uscita vale 20 XP.",
@@ -1677,7 +1677,7 @@
     },
     "level": "Livello {{level}} di {{max}}",
     "form": "Forma {{form}}/100 (ultime 5 uscite)",
-    "lost": "{{metres}} m persi a manovra nell'ultima uscita",
+    "lastOuting": "ultima uscita: {{kept}}% di velocità conservata, {{seconds}} s per tornare a regime",
     "resting": "A riposo: le prime due uscite del rientro non contano per il livello.",
     "next": "Per il livello {{level}}: {{needs}}",
     "needScoreFirst": "punteggio almeno {{target}}",
@@ -1742,9 +1742,9 @@
     "xpRecord": "Record personale",
     "maneuvers_one": "{{count}} manovra misurata",
     "maneuvers_other": "{{count}} manovre misurate",
-    "median": "{{metres}} m persi a manovra",
-    "better": "{{metres}} m meglio dell'ultima volta",
-    "worse": "{{metres}} m in più dell'ultima volta",
+    "median": "{{kept}}% di velocità conservata · {{seconds}} s a regime",
+    "better": "{{points}} punti in più della volta scorsa",
+    "worse": "{{points}} punti in meno della volta scorsa",
     "same": "come l'ultima volta",
     "nextTitle": "La prossima volta",
     "openProgress": "Vedi il tuo percorso",

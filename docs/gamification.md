@@ -10,7 +10,9 @@ engine in `backend/gamification.py`; this file says what they mean. Design inten
   the caller crewed (`session_crew`, never mere boat membership) through a pure
   engine. A reprocessed session cannot count twice and nothing is backfilled.
 - **Only unlocks are stored** (`user_achievements`): they are never revoked, even
-  if a later reanalysis or a new threshold would no longer grant them. A row with
+  if a later reanalysis or a new threshold would no longer grant them (a change of
+  scoring may reset them with a migration, as `0070` did). A maneuver level from an
+  outing older than 14 days is stored as already seen. A row with
   `seen_at` NULL still owes the sailor its celebration (`POST .../seen`), shown
   on whatever page the app opens on, except during the navigation display or a
   guided tour. A met goal and a personal record are stored the same way
@@ -31,9 +33,24 @@ Capitano 6000, Ammiraglio 12000, each in three steps.
 
 ## Skills
 
-**Virata** and **Abbattuta** are judged on metres lost per maneuver
-(`distance_lost_m`), against a reference expressed in boat lengths per family
-(dinghy, beach cat, sport cat), relaxed in light and strong wind. Boards, wings
+**Virata** and **Abbattuta** get a score per maneuver, half for each of:
+
+- **speed kept**: the slowest speed during the maneuver over the entry speed;
+- **time**: from the start of the maneuver until the boat is back at 90% of the
+  entry speed (`duration_sec + recovery_time_sec`).
+
+Dinghy reference in medium wind:
+
+| Score | Speed kept | Seconds |
+|---|---|---|
+| 90 | 80% | 10 |
+| 70 | 65% | 15 |
+| 50 | 50% | 20 |
+| 0 | 25% | 40 |
+
+Catamarans have their own thresholds, and all are relaxed in light and strong
+wind. They are a first calibration on few tracks. Metres lost
+(`distance_lost_m`) does not count: GPS noise swamps it. Boards, wings
 and kites are not judged; a boat with no class or hull type is not either.
 Only maneuvers with some way on (2 kn) and at least 20 s apart count, at most 30
 per session, and a day needs 5 measured ones. Each skill is tracked per hull
@@ -61,8 +78,9 @@ frontend; no migration, and whoever already earned it gets it on the next read.
 
 ## Goal and debrief
 
-One goal per outing, on the weakest skill: first complete 5 maneuvers, then lose
-at most N metres (a score slightly above current form, never below it). The session page shows
+One goal per outing, on the weakest skill: first complete 5 maneuvers, then reach
+a score slightly above current form (never below it), shown as the speed to keep
+and the seconds to recover. The session page shows
 the debrief of that day (`GET .../gamification/outings/{session_id}`).
 
 ## Percentile

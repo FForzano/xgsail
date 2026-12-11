@@ -32,7 +32,6 @@ class SqlGamificationRepo:
                        SessionORM.started_at,
                        SessionStatsORM.distance_m, SessionStatsORM.duration_s,
                        BoatClassORM.name.label("class_name"), BoatClassORM.hull_type,
-                       func.coalesce(BoatORM.loa_m, BoatClassORM.loa_m).label("loa_m"),
                        ActivityORM.type.label("activity_type"))
                 .join(SessionCrewORM, SessionCrewORM.session_id == SessionORM.id)
                 .join(BoatORM, BoatORM.id == SessionORM.boat_id)
@@ -62,7 +61,8 @@ class SqlGamificationRepo:
                 select(SessionManeuverORM.session_id,
                        SessionManeuverORM.maneuver_type, SessionManeuverORM.start_time,
                        SessionManeuverORM.speed_before_kts,
-                       SessionManeuverORM.distance_lost_m)
+                       SessionManeuverORM.speed_min_kts, SessionManeuverORM.duration_sec,
+                       SessionManeuverORM.recovery_time_sec)
                 .join(SessionCrewORM,
                       SessionCrewORM.session_id == SessionManeuverORM.session_id)
                 .where(SessionCrewORM.user_id == user_id,

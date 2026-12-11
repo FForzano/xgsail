@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import type { GameSkill } from "@/types";
-import { fmtMetres } from "./labels";
 import styles from "./SkillList.module.css";
 
 function needs(t: TFunction, skill: GameSkill): string {
@@ -58,8 +57,8 @@ export function SkillList({ skills }: { skills: GameSkill[] }) {
             {skill.form !== null && (
               <p className={styles.now}>
                 {t("game.form", { form: skill.form })}
-                {skill.lost_m !== null &&
-                  ` · ${t("game.lost", { metres: fmtMetres(skill.lost_m) })}`}
+                {skill.kept_pct !== null &&
+                  ` · ${t("game.lastOuting", { kept: skill.kept_pct, seconds: skill.seconds })}`}
               </p>
             )}
             {skill.next && needs(t, skill) && (

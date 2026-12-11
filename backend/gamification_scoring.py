@@ -1,4 +1,5 @@
-"""How good a maneuver was: metres lost, against the reference of its boat family."""
+"""How good a maneuver was: speed kept through it and time to get it back,
+each against the reference of its boat family."""
 
 import json
 import re
@@ -34,33 +35,41 @@ def wind_band(tws_kts: Optional[float]) -> Optional[str]:
     return "strong" if tws_kts > wind["strong_above_kts"] else "medium"
 
 
-def _curve(family: str, skill: str, loa_m: Optional[float],
+def _curve(family: str, skill: str, measure: str,
            band: Optional[str]) -> "list[tuple[float, float]]":
-    """(metres lost, score) points, loss ascending."""
-    ref = REFERENCE["families"][family]
-    unit = loa_m or ref["loa_m"]
-    if band in ("light", "strong"):
-        unit *= REFERENCE["wind"]["off_medium_factor"]
-    great, good, base = (v * unit for v in ref[skill])
-    return [(0.0, 100.0), (great, 90.0), (good, 70.0), (base, 50.0), (2 * base, 0.0)]
+    """(value, score) points, value ascending: less speed lost or time is better."""
+    factor = (REFERENCE["wind"]["off_medium_factor"]
+              if band in ("light", "strong") else 1.0)
+    great, good, base, zero = (
+        v * factor for v in REFERENCE["families"][family][skill][measure])
+    return [(0.0, 100.0), (great, 90.0), (good, 70.0), (base, 50.0), (zero, 0.0)]
 
 
-def score(lost_m: float, family: str, skill: str, loa_m: Optional[float] = None,
-          band: Optional[str] = None) -> float:
-    points = _curve(family, skill, loa_m, band)
-    if lost_m <= 0:
+def _score_on(points: "list[tuple[float, float]]", value: float) -> float:
+    if value <= 0:
         return 100.0
     for (x0, y0), (x1, y1) in zip(points, points[1:]):
-        if lost_m <= x1:
-            return y0 + (y1 - y0) * (lost_m - x0) / (x1 - x0)
+        if value <= x1:
+            return y0 + (y1 - y0) * (value - x0) / (x1 - x0)
     return 0.0
 
 
-def loss_for_score(target: float, family: str, skill: str,
-                   loa_m: Optional[float] = None) -> float:
-    """Inverse of :func:`score` in medium wind: the metres a goal allows."""
-    points = _curve(family, skill, loa_m, None)
+def _value_for(points: "list[tuple[float, float]]", target: float) -> float:
     for (x0, y0), (x1, y1) in zip(points, points[1:]):
         if target >= y1:
             return x0 + (x1 - x0) * (y0 - target) / (y0 - y1)
     return points[-1][0]
+
+
+def score(kept: float, seconds: float, family: str, skill: str,
+          band: Optional[str] = None) -> float:
+    """``kept`` is the slowest speed over the entry speed, ``seconds`` the time
+    from the start of the maneuver until the boat is back at speed. Half each."""
+    return (_score_on(_curve(family, skill, "speed_lost", band), 1 - kept)
+            + _score_on(_curve(family, skill, "seconds", band), seconds)) / 2
+
+
+def limits_for_score(target: float, family: str, skill: str) -> "tuple[float, float]":
+    """Speed kept and seconds that each earn ``target`` in medium wind."""
+    return (1 - _value_for(_curve(family, skill, "speed_lost", None), target),
+            _value_for(_curve(family, skill, "seconds", None), target))

@@ -1650,8 +1650,8 @@
         "gybe": "Complete at least {{count}} gybes in one outing."
       },
       "score": {
-        "tack": "Lose no more than {{metres}} m per tack.",
-        "gybe": "Lose no more than {{metres}} m per gybe."
+        "tack": "Keep at least {{kept}}% of your speed when tacking and be back up to speed in {{seconds}} s.",
+        "gybe": "Keep at least {{kept}}% of your speed when gybing and be back up to speed in {{seconds}} s."
       }
     },
     "firstOuting": "Sail for at least 20 minutes: your first outing is worth 20 XP.",
@@ -1677,7 +1677,7 @@
     },
     "level": "Level {{level}} of {{max}}",
     "form": "Form {{form}}/100 (last 5 outings)",
-    "lost": "{{metres}} m lost per maneuver last outing",
+    "lastOuting": "last outing: {{kept}}% of speed kept, {{seconds}} s to get back up to speed",
     "resting": "Resting: your first two outings back don't count towards the level.",
     "next": "For level {{level}}: {{needs}}",
     "needScoreFirst": "score at least {{target}}",
@@ -1742,9 +1742,9 @@
     "xpRecord": "Personal record",
     "maneuvers_one": "{{count}} maneuver measured",
     "maneuvers_other": "{{count}} maneuvers measured",
-    "median": "{{metres}} m lost per maneuver",
-    "better": "{{metres}} m better than last time",
-    "worse": "{{metres}} m more than last time",
+    "median": "{{kept}}% speed kept · {{seconds}} s to recover",
+    "better": "{{points}} points better than last time",
+    "worse": "{{points}} points down on last time",
     "same": "same as last time",
     "nextTitle": "Next time",
     "openProgress": "See your course",
