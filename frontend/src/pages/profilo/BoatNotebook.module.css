@@ -1,6 +1,5 @@
-/* Pill-shaped segmented control rather than the app's underlined `.sf-tabs`:
-   ProfiloLayout already renders a sticky `.sf-tabs` row directly above this
-   page, and two near-identical tab strips are unreadable. */
+/* Pill-shaped segmented control rather than the app's `.sf-tabs`: this
+   switches views of one page, not sections. */
 .switch {
   position: relative;
   display: grid;

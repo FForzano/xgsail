@@ -288,9 +288,9 @@
       "name": "Section Tabs",
       "kind": "nav",
       "refersTo": "tab",
-      "description": "Underlined tabs; Chart Blue marks the active one.",
-      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab ds-tab-active\">Analisi</a><a class=\"ds-tab\">Vento</a><a class=\"ds-tab\">Equipaggio</a><a class=\"ds-tab\">Foto</a></nav>",
-      "css": ".ds-tabs { display:flex; gap:0.25rem; border-bottom:1px solid #26506f; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; } .ds-tab { padding:0.55rem 1rem; color:#9fb6c9; font-weight:600; border-bottom:2px solid transparent; cursor:pointer; } .ds-tab:hover { color:#eaf2f8; } .ds-tab-active { color:#eaf2f8; border-bottom-color:#2f9be0; }"
+      "description": "Segmented control for two or three sections; a Chart Blue thumb marks the current one. Four or more become a strip of icon tiles.",
+      "html": "<nav class=\"ds-seg\"><a class=\"ds-seg-item ds-seg-active\">Analisi</a><a class=\"ds-seg-item\">Vento</a><a class=\"ds-seg-item\">Foto</a></nav>",
+      "css": ".ds-seg { display:grid; grid-template-columns:repeat(3,1fr); padding:5px; background:#10283f; border:1px solid #26506f; border-radius:18px; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; } .ds-seg-item { padding:0.7rem 0.25rem; border-radius:13px; text-align:center; color:#9fb6c9; font-weight:700; cursor:pointer; } .ds-seg-active { background:#2f9be0; color:#04263c; }"
     },
     {
       "name": "Badges",

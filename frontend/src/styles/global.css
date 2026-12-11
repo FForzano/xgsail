@@ -296,6 +296,7 @@ body.sf-nav-mode .sf-shell {
        once pinned to the real viewport top — env(...) alone would put them
        flush against the very top edge once stuck. */
     padding-top: calc(0.5rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 0.5rem;
     background: var(--sf-bg);
     /* Full viewport width once stuck, or its background (same color as the
        page, but a solid box) reads as a narrower bar floating over whatever
@@ -358,14 +359,6 @@ body.sf-nav-mode .sf-shell {
     font-size: 1.6rem;
     line-height: 1;
   }
-  /* Extra specificity (over .sf-avatar--sm's single class) so this reliably
-     wins regardless of stylesheet order — same fixed height as
-     .sf-actionbar__icon's box, so every item's label sits at the same
-     baseline whether it's a lucide-react icon or the profile avatar. */
-  .sf-actionbar__item .sf-avatar.sf-actionbar__avatar {
-    width: 28px;
-    height: 28px;
-  }
   /* Keep content clear of the fixed bar. */
   .sf-main {
     padding-bottom: calc(var(--sf-actionbar-h) + 2rem);
@@ -405,48 +398,159 @@ body.sf-nav-mode .sf-shell {
   flex-direction: column;
   gap: 1rem;
 }
+/* Section tabs sit in a .sf-tabs__track (segmented control or icon strip,
+   see SectionLayout); in-page switchers put .sf-tab straight in .sf-tabs and
+   read as pills. */
 .sf-tabs {
   display: flex;
-  gap: 0.25rem;
-  border-bottom: 1px solid var(--sf-border);
+  gap: 0.4rem;
   overflow-x: auto;
-  /* Horizontally-scrollable tab strip (more tabs than fit, e.g. Profilo on
-     mobile) — hide the native scrollbar track, which used to be masked by
-     a Card starting right underneath and now reads as a stray gray line. */
   scrollbar-width: none;
 }
-.sf-tabs::-webkit-scrollbar {
+.sf-tabs::-webkit-scrollbar,
+.sf-tabs__track::-webkit-scrollbar {
   display: none;
 }
 .sf-tab {
-  padding: 0.55rem 1rem;
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1rem;
   color: var(--sf-muted);
-  font-weight: 600;
-  border-bottom: 2px solid transparent;
-  white-space: nowrap;
-  /* .sf-tab is usually a NavLink, which browsers render unstyled by default.
-     Reset button chrome too, so an in-page tab switcher (no route of its
-     own, e.g. regatta division tabs) looks identical to a routed one. */
-  background: none;
-  border-top: none;
-  border-left: none;
-  border-right: none;
-  border-radius: 0;
   font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  background: var(--sf-bg-2);
+  border: 1px solid var(--sf-border);
+  border-radius: 999px;
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 .sf-tab:hover {
   color: var(--sf-text);
+  text-decoration: none;
 }
 .sf-tab:focus-visible {
   outline: 2px solid var(--sf-primary);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
-.sf-tab.active {
+.sf-tabs > .sf-tab.active {
+  color: #04263c;
+  background: var(--sf-primary);
+  border-color: var(--sf-primary);
+}
+
+.sf-tabs--segmented,
+.sf-tabs--strip {
+  display: block;
+  overflow: visible;
+}
+.sf-tabs__track {
+  position: relative;
+  display: flex;
+}
+.sf-tabs--segmented .sf-tabs__track {
+  display: grid;
+  grid-template-columns: repeat(var(--sf-tab-count), minmax(0, 1fr));
+  max-width: 32rem;
+  padding: 5px;
+  background: var(--sf-bg-2);
+  border: 1px solid var(--sf-border);
+  border-radius: 18px;
+}
+.sf-tabs__thumb {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / var(--sf-tab-count));
+  border-radius: 13px;
+  background: var(--sf-primary);
+  transform: translateX(calc(var(--sf-tab-active) * 100%));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sf-tabs--segmented .sf-tab {
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  background: transparent;
+  border: 0;
+  border-radius: 13px;
+}
+.sf-tabs--segmented .sf-tab.active {
+  color: #04263c;
+}
+.sf-tab__icon {
+  display: flex;
+}
+
+/* Bleeds to the screen edges and fades there, to say there is more. */
+.sf-tabs--strip .sf-tabs__track {
+  gap: 0.4rem;
+  margin-inline: calc(-1 * var(--sf-page-pad));
+  padding: 2px var(--sf-page-pad);
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--sf-page-pad),
+    #000 calc(100% - var(--sf-page-pad)),
+    transparent
+  );
+}
+.sf-tabs--strip .sf-tab {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+  min-width: 4.5rem;
+  padding: 0 0.25rem;
+  font-size: 0.74rem;
+  background: transparent;
+  border: 0;
+  border-radius: 18px;
+}
+.sf-tabs--strip .sf-tab__icon {
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: var(--sf-bg-2);
+  border: 1px solid var(--sf-border);
+  border-radius: 18px;
+  transition: background-color 0.25s ease;
+}
+.sf-tabs--strip .sf-tab.active {
   color: var(--sf-text);
-  border-bottom-color: var(--sf-primary);
+}
+.sf-tabs--strip .sf-tab.active .sf-tab__icon {
+  color: #04263c;
+  background: var(--sf-primary);
+  border-color: var(--sf-primary);
+}
+.sf-tabs--segmented .sf-tab__badge,
+.sf-tabs--strip .sf-tab__badge {
+  position: absolute;
+  top: 0;
+  right: 0.25rem;
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-tabs__thumb,
+  .sf-tab,
+  .sf-tab__icon {
+    transition: none;
+  }
 }
 .sf-tab__badge {
   display: inline-flex;
@@ -468,11 +572,6 @@ body.sf-nav-mode .sf-shell {
   flex-direction: column;
   gap: 1rem;
 }
-.sf-profilo__logout {
-  justify-content: center;
-  padding-top: 0.5rem;
-}
-
 /* ---------- Buttons ---------- */
 .sf-btn {
   display: inline-flex;

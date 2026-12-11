@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ImagePlus, Trash2 } from "lucide-react";
+import { ImagePlus, Trash2, Activity, Info, Newspaper, Users } from "lucide-react";
 import { groupsService, groupKeys } from "@/services/groups";
 import { useAuth } from "@/hooks/useAuth";
 import { SectionLayout } from "@/components/layout/SectionLayout";
@@ -122,13 +122,27 @@ export function GroupDetailLayout() {
 
       <SectionLayout
         tabs={[
-          ...(isMember ? [{ to: `/gruppi/gruppi/${groupId}`, label: t("gruppi.news"), end: true }] : []),
-          { to: `/gruppi/gruppi/${groupId}/informazioni`, label: t("gruppi.overview") },
-          { to: `/gruppi/gruppi/${groupId}/attivita`, label: t("gruppi.groupActivities") },
+          ...(isMember
+            ? [
+                {
+                  to: `/gruppi/gruppi/${groupId}`,
+                  label: t("gruppi.news"),
+                  icon: Newspaper,
+                  end: true,
+                },
+              ]
+            : []),
+          { to: `/gruppi/gruppi/${groupId}/informazioni`, label: t("gruppi.overview"), icon: Info },
+          {
+            to: `/gruppi/gruppi/${groupId}/attivita`,
+            label: t("gruppi.groupActivities"),
+            icon: Activity,
+          },
           ...(isMember
             ? [{
                 to: `/gruppi/gruppi/${groupId}/membri`,
                 label: t("gruppi.members"),
+                icon: Users,
                 badge: manages ? pendingRequests : 0,
               }]
             : []),

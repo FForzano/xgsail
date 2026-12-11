@@ -249,7 +249,15 @@
     "unitsMetric": "Metrico (km/h, km)",
     "hrHint": "Opzionali, servono solo a mostrare le zone cardio delle tue uscite. Non vengono condivisi: gli altri vedono al massimo i limiti delle zone, e solo se condividi i dati di salute di una sessione.",
     "restingHr": "Battito a riposo (bpm)",
-    "maxHr": "Battito massimo, se misurato (bpm)"
+    "maxHr": "Battito massimo, se misurato (bpm)",
+    "hub": {
+      "toNext": "{{left}} XP al prossimo grado",
+      "boats": "Le tue barche e il loro quaderno",
+      "devices": "Strumenti collegati",
+      "details": "Nome, foto, unità di misura",
+      "password": "Accesso al tuo account",
+      "info": "Il progetto XGSail"
+    }
   },
   "noteTemplates": {
     "title": "Modelli di annotazione",
@@ -1760,6 +1768,17 @@
       "habit": "Uscite e costanza",
       "craft": "Manovre e obiettivi",
       "distance": "Miglia e giornate",
+      "experience": "Esperienze"
+    },
+    "medalNext": "Il più vicino",
+    "medalProgress": "{{current}} di {{target}}",
+    "medalGroupDone": "Categoria completata",
+    "medalMore_one": "Mostra ancora {{count}}",
+    "medalMore_other": "Mostra altri {{count}}",
+    "medalGroupsShort": {
+      "habit": "Uscite",
+      "craft": "Manovre",
+      "distance": "Miglia",
       "experience": "Esperienze"
     }
   }

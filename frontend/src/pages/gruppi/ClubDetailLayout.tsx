@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ImagePlus, Pencil } from "lucide-react";
+import { ImagePlus, Pencil, CalendarDays, Info, Newspaper, Radio, Users } from "lucide-react";
 import { clubsService, clubKeys } from "@/services/clubs";
 import { boatsService, boatKeys } from "@/services/boats";
 import { useCapabilities } from "@/hooks/useCapabilities";
@@ -183,17 +183,40 @@ export function ClubDetailLayout() {
 
       <SectionLayout
         tabs={[
-          ...(isMember ? [{ to: `/gruppi/clubs/${clubId}`, label: t("gruppi.news"), end: true }] : []),
-          { to: `/gruppi/clubs/${clubId}/informazioni`, label: t("gruppi.overview"), dataTour: "club-tabs" },
-          { to: `/gruppi/clubs/${clubId}/eventi`, label: t("gruppi.events") },
+          ...(isMember
+            ? [
+                {
+                  to: `/gruppi/clubs/${clubId}`,
+                  label: t("gruppi.news"),
+                  icon: Newspaper,
+                  end: true,
+                },
+              ]
+            : []),
+          {
+            to: `/gruppi/clubs/${clubId}/informazioni`,
+            label: t("gruppi.overview"),
+            icon: Info,
+            dataTour: "club-tabs",
+          },
+          { to: `/gruppi/clubs/${clubId}/eventi`, label: t("gruppi.events"), icon: CalendarDays },
           ...(isMember
             ? [{
                 to: `/gruppi/clubs/${clubId}/membri`,
                 label: t("gruppi.clubMembers"),
+                icon: Users,
                 badge: managesMembers ? pendingRequests : 0,
               }]
             : []),
-          ...(manages ? [{ to: `/gruppi/clubs/${clubId}/flotta`, label: t("gruppi.fleetHealth") }] : []),
+          ...(manages
+            ? [
+                {
+                  to: `/gruppi/clubs/${clubId}/flotta`,
+                  label: t("gruppi.fleetHealth"),
+                  icon: Radio,
+                },
+              ]
+            : []),
         ]}
         context={context}
         sticky={false}

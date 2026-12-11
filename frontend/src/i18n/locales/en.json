@@ -249,7 +249,15 @@
     "unitsMetric": "Metric (km/h, km)",
     "hrHint": "Optional, only used to show heart-rate zones for your outings. Never shared: others only ever see the zone boundaries, and only if you share a session's health data.",
     "restingHr": "Resting heart rate (bpm)",
-    "maxHr": "Max heart rate, if measured (bpm)"
+    "maxHr": "Max heart rate, if measured (bpm)",
+    "hub": {
+      "toNext": "{{left}} XP to the next grade",
+      "boats": "Your boats and their notebook",
+      "devices": "Connected instruments",
+      "details": "Name, photo, units",
+      "password": "Access to your account",
+      "info": "The XGSail project"
+    }
   },
   "noteTemplates": {
     "title": "Note templates",
@@ -1761,6 +1769,17 @@
       "craft": "Maneuvers and goals",
       "distance": "Miles and long days",
       "experience": "Experiences"
+    },
+    "medalNext": "Closest",
+    "medalProgress": "{{current}} of {{target}}",
+    "medalGroupDone": "Category complete",
+    "medalMore_one": "Show {{count}} more",
+    "medalMore_other": "Show {{count}} more",
+    "medalGroupsShort": {
+      "habit": "Outings",
+      "craft": "Handling",
+      "distance": "Miles",
+      "experience": "Moments"
     }
   }
 }
