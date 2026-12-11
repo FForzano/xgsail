@@ -2,6 +2,8 @@
 data/
 train-data/
 !scripts/data/
+# The starter quiz bank is read by migration 0072, so it ships with the code.
+!backend/alembic/data/
 
 # Python
 __pycache__/
