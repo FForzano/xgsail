@@ -1934,7 +1934,9 @@
       "none": "Oggi non c'è nessuna domanda.",
       "tomorrow": "Una sola risposta al giorno: la prossima arriva domani.",
       "toQuiz": "Vai al quiz",
-      "week": "Ultimi sette giorni: {{count}} risposte"
+      "week": "Ultimi sette giorni: {{count}} risposte",
+      "sub": "Una domanda, trenta secondi.",
+      "doneShort": "Fatta per oggi"
     },
     "figure": {
       "wind": "VENTO"

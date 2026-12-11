@@ -5,12 +5,21 @@ import styles from "./DailyWeek.module.css";
 
 /** The last seven days of the question of the day. A day left blank is just
  * blank: there is no streak to lose. */
-export function DailyWeek({ week }: { week: QuizDaily["week"] }) {
+export function DailyWeek({
+  week,
+  compact = false,
+}: {
+  week: QuizDaily["week"];
+  compact?: boolean;
+}) {
   const { t, i18n } = useTranslation();
   const answered = week.filter((d) => d.correct !== null).length;
 
   return (
-    <ol className={styles.week} aria-label={t("quiz.daily.week", { count: answered })}>
+    <ol
+      className={`${styles.week} ${compact ? styles.compact : ""}`}
+      aria-label={t("quiz.daily.week", { count: answered })}
+    >
       {week.map((d, i) => {
         const name = new Date(`${d.day}T12:00:00`).toLocaleDateString(i18n.language, {
           weekday: "narrow",

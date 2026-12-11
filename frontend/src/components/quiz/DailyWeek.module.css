@@ -38,3 +38,19 @@
   color: var(--sf-muted);
   text-transform: uppercase;
 }
+
+.compact {
+  gap: 0.3rem;
+}
+.compact li {
+  flex: none;
+}
+.compact .dot {
+  width: 14px;
+  height: 14px;
+  border-width: 2px;
+}
+.compact .dot svg,
+.compact .day {
+  display: none;
+}

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ChevronRight } from "lucide-react";
 import { useQuizOverview } from "@/hooks/useQuiz";
 import { useCapabilities } from "@/hooks/useCapabilities";
-import { DailyCard } from "@/components/quiz/DailyCard";
+import { DailyQuestion } from "@/components/quiz/DailyQuestion";
 import { Emblem } from "@/components/game/Emblem";
 import { QUIZ_ICONS, pickLang } from "@/components/quiz/labels";
 import { BackLink } from "@/components/ui/BackLink";
@@ -52,7 +52,7 @@ export function QuizHubPage() {
     <div className={styles.page}>
       <HubHead />
 
-      <DailyCard />
+      <DailyQuestion />
 
       {topics.length === 0 ? (
         <EmptyState>{t("quiz.empty")}</EmptyState>

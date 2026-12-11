@@ -57,10 +57,14 @@ tacks, the favoured end of the start line, an early layline).
 ## Where it shows
 
 `/quiz` (topics and the question of the day), `/quiz/daily` and `/quiz/:topicId`
-(a round, `all` for mixed). It is offered by one row on Progress and by a
-dismissible row in the diary, after the second entry, hidden on a day already
-played and for a week once closed. While the question of the day is unanswered,
-that row offers it instead of a round. No popups, no badges, no notifications.
+(a round, `all` for mixed). The question of the day (`DailyQuestion`) is answered
+in place, with no page in between: open, it is a card above the diary feed (and on
+Progress and the hub) with the figure, the options and, once answered, the verdict
+and the week strip; on a day already answered it shrinks to one slim row linking to
+`/quiz`, so the quiz keeps a permanent door. A round is offered by one row on
+Progress and by a dismissible row in the diary, after the second entry, hidden on a
+day already played and for a week once closed. No popups, no badges, no
+notifications.
 
 ## Managing questions
 

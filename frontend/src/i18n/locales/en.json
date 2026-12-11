@@ -1934,7 +1934,9 @@
       "none": "There is no question today.",
       "tomorrow": "One answer a day: the next one arrives tomorrow.",
       "toQuiz": "Go to the quiz",
-      "week": "Last seven days: {{count}} answered"
+      "week": "Last seven days: {{count}} answered",
+      "sub": "One question, thirty seconds.",
+      "doneShort": "Done for today"
     },
     "figure": {
       "wind": "WIND"

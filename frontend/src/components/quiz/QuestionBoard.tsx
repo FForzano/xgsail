@@ -8,7 +8,7 @@ import styles from "./QuestionBoard.module.css";
 
 /** A shuffled display order of the options, holding their original indexes:
  * the bank lists the right answer first. */
-function shuffled(length: number): number[] {
+export function shuffled(length: number): number[] {
   const order = Array.from({ length }, (_, i) => i);
   for (let i = length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
