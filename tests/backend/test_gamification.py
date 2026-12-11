@@ -129,6 +129,31 @@ def test_goal_is_never_easier_than_current_form():
     assert game.next_goal(replay).target == 79
 
 
+def test_streak_pays_from_the_second_week_up_to_a_ceiling():
+    weekly = game.replay_history([_session(_day(7 * i)) for i in range(7)])
+    assert [o.xp_streak for o in weekly.outings] == [0, 5, 10, 15, 20, 20, 20]
+    assert weekly.xp == 7 * game.XP_PRESENCE + 90
+    same_week = game.replay_history([_session(_day(0)), _session(_day(7)), _session(_day(8))])
+    assert [o.xp_streak for o in same_week.outings] == [0, 5, 0]
+    broken = game.replay_history([_session(_day(0)), _session(_day(60))])
+    assert broken.outings[1].xp_streak == 0
+
+
+def test_experience_medals():
+    mates = frozenset(range(5))
+    sessions = [
+        _session(_day(0), tws_kts=18.0, duration_s=4 * 3600, boat_id="a", crewmates=mates),
+        _session(_day(1), tws_kts=11.0, distance_m=21 * game.MILE_M, boat_id="b"),
+        _session(_day(2), tws_kts=6.0, boat_id="c", hull="multihull", class_name="F18"),
+        _session(_day(3), duration_s=60, boat_id="d"),
+    ]
+    replay = game.replay_history(sessions)
+    unlocked = {medal for o in replay.outings for medal, _ in o.unlocked}
+    assert {"strong_wind", "long_day", "big_day", "all_winds", "boats_3", "crew_5",
+            "both_hulls"} <= unlocked
+    assert replay.counters["boats"] == 3  # a trip too short to count adds nothing
+
+
 # --- service over a real repo --------------------------------------------------
 
 class _Repos:
@@ -188,7 +213,7 @@ def test_summary_is_idempotent_and_celebrates_once(sailor):
     assert tack.next.level == 3 and tack.next.outings_needed == 5
     medal = next(m for m in first.medals if m.id == "first_outing")
     assert medal.session_id == sessions[0] and medal.activity_id
-    assert first.unseen
+    assert "goal:2026-06-01" in {u.id for u in first.unseen}
     service.mark_seen(user_id, now=now)
     assert service.summary(user_id, now=now).unseen == []
 
@@ -200,6 +225,13 @@ def test_outing_debrief_and_privacy(sailor):
     assert debrief.xp == game.XP_PRESENCE + game.XP_GOAL
     assert debrief.skills[0].score == 70
     assert service.outing(uuid.uuid4(), sessions[1]) is None
+
+
+def test_old_goals_are_not_celebrated(sailor):
+    user_id, _ = sailor
+    summary = service.summary(user_id, now=datetime(2026, 9, 1, tzinfo=timezone.utc))
+    assert summary.unseen
+    assert not [u for u in summary.unseen if u.id.startswith(("goal:", "record:"))]
 
 
 def test_unlocked_level_is_never_taken_back(sailor, monkeypatch):

@@ -6,129 +6,46 @@ never count twice. Only what was unlocked is persisted, by the caller. Texts
 live in the frontend; this module speaks in ids.
 """
 
-import json
-import re
 import uuid
+from collections import Counter
 from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta
-from pathlib import Path
+from datetime import date, datetime
 from statistics import median
 from typing import Optional
 
-REFERENCE = json.loads(
-    Path(__file__).with_name("gamification_reference.json").read_text())
-
-SKILLS = ("tack", "gybe")
-CONSISTENCY = "consistency"
-HULLS = ("monohull", "multihull")
-
-OUTING_MIN_S = 20 * 60
-MIN_SPEED_BEFORE_KTS = 2.0
-MIN_GAP_S = 20
-MAX_PER_OUTING = 30
-SERIES_LEN = 5
-CLEAN_SCORE = 50
-FORM_OUTINGS = 5
-RESTING_AFTER = timedelta(days=90)
-COMEBACK_OUTINGS = 2
-STREAK_PAUSE_WEEKS = 2
-MILE_M = 1852.0
-
-XP_PRESENCE, XP_GOAL, XP_RECORD, XP_CAP = 20, 30, 20, 70
-GRADES = (("mozzo", 0), ("marinaio", 150), ("gabbiere", 800),
-          ("nostromo", 2500), ("capitano", 6000), ("ammiraglio", 12000))
-_LAST_GRADE_STEP_XP = 4000
-
-# level: (minimum median score, outings, wind bands, calendar years)
-SKILL_LEVELS = {
-    1: (None, 3, 0, 1),
-    2: (30, 3, 0, 1),
-    3: (45, 5, 0, 1),
-    4: (60, 8, 0, 1),
-    5: (70, 10, 2, 1),
-    6: (75, 12, 3, 1),
-    7: (85, 20, 3, 2),
-    8: (90, 30, 3, 2),
-}
-CONSISTENCY_WEEKS = (2, 4, 8, 15, 25, 40, 60, 90)
-
-# id: (counter, target)
-MEDALS = {
-    "first_outing": ("outings", 1),
-    "outings_10": ("outings", 10),
-    "outings_50": ("outings", 50),
-    "clean_series": ("clean_series", 1),
-    "tacks_50": ("tacks", 50),
-    "tacks_500": ("tacks", 500),
-    "miles_100": ("miles", 100),
-    "miles_500": ("miles", 500),
-    "streak_4": ("best_streak", 4),
-    "streak_12": ("best_streak", 12),
-    "first_record": ("records", 1),
-    "first_regatta": ("regattas", 1),
-}
-GRADE_ID = "grade"
+from .gamification_rules import (
+    CLEAN_SCORE,
+    COMEBACK_OUTINGS,
+    CONSISTENCY,
+    CONSISTENCY_WEEKS,
+    FORM_OUTINGS,
+    GRADES,
+    GRADE_ID,
+    HULLS,
+    MAX_PER_OUTING,
+    MEDALS,
+    MILE_M,
+    MIN_GAP_S,
+    MIN_SPEED_BEFORE_KTS,
+    OUTING_MIN_S,
+    RESTING_AFTER,
+    SERIES_LEN,
+    SKILLS,
+    SKILL_LEVELS,
+    STREAK_PAUSE_WEEKS,
+    XP_CAP,
+    XP_GOAL,
+    XP_PRESENCE,
+    XP_RECORD,
+    XP_STREAK,
+    XP_STREAK_MAX,
+    LAST_GRADE_STEP_XP,
+)
+from .gamification_scoring import family_of, loss_for_score, score, wind_band
 
 
 def skill_id(skill: str, hull: Optional[str] = None) -> str:
     return f"skill:{skill}:{hull}" if hull else f"skill:{skill}"
-
-
-# --- scoring ------------------------------------------------------------------
-
-def _has_word(name: str, words: "list[str]") -> bool:
-    return any(re.search(rf"\b{re.escape(w)}", name) for w in words)
-
-
-def family_of(class_name: Optional[str], hull_type: Optional[str]) -> Optional[str]:
-    """The reference family, or ``None`` when the craft cannot be judged."""
-    name = (class_name or "").lower()
-    if hull_type not in HULLS or _has_word(name, REFERENCE["excluded_class_words"]):
-        return None
-    if hull_type == "monohull":
-        return "dinghy"
-    return "sport_cat" if _has_word(name, REFERENCE["sport_cat_words"]) else "beach_cat"
-
-
-def wind_band(tws_kts: Optional[float]) -> Optional[str]:
-    if tws_kts is None:
-        return None
-    wind = REFERENCE["wind"]
-    if tws_kts < wind["light_below_kts"]:
-        return "light"
-    return "strong" if tws_kts > wind["strong_above_kts"] else "medium"
-
-
-def _curve(family: str, skill: str, loa_m: Optional[float],
-           band: Optional[str]) -> "list[tuple[float, float]]":
-    """(metres lost, score) points, loss ascending."""
-    ref = REFERENCE["families"][family]
-    unit = loa_m or ref["loa_m"]
-    if band in ("light", "strong"):
-        unit *= REFERENCE["wind"]["off_medium_factor"]
-    great, good, base = (v * unit for v in ref[skill])
-    return [(0.0, 100.0), (great, 90.0), (good, 70.0), (base, 50.0), (2 * base, 0.0)]
-
-
-def score(lost_m: float, family: str, skill: str, loa_m: Optional[float] = None,
-          band: Optional[str] = None) -> float:
-    points = _curve(family, skill, loa_m, band)
-    if lost_m <= 0:
-        return 100.0
-    for (x0, y0), (x1, y1) in zip(points, points[1:]):
-        if lost_m <= x1:
-            return y0 + (y1 - y0) * (lost_m - x0) / (x1 - x0)
-    return 0.0
-
-
-def loss_for_score(target: float, family: str, skill: str,
-                   loa_m: Optional[float] = None) -> float:
-    """Inverse of :func:`score` in medium wind: the metres a goal allows."""
-    points = _curve(family, skill, loa_m, None)
-    for (x0, y0), (x1, y1) in zip(points, points[1:]):
-        if target >= y1:
-            return x0 + (x1 - x0) * (y0 - target) / (y0 - y1)
-    return points[-1][0]
 
 
 # --- history ------------------------------------------------------------------
@@ -154,6 +71,8 @@ class SessionRecord:
     is_race: bool = False
     maneuvers: "tuple[Maneuver, ...]" = ()
     activity_id: Optional[object] = None
+    boat_id: Optional[object] = None
+    crewmates: "frozenset" = frozenset()
 
 
 @dataclass(frozen=True)
@@ -211,13 +130,15 @@ class OutingResult:
     xp_presence: int = 0
     xp_goal: int = 0
     xp_record: int = 0
+    xp_streak: int = 0
+    streak_weeks: int = 0
     skills: "list[SkillResult]" = field(default_factory=list)
     unlocked: "list[tuple[str, int]]" = field(default_factory=list)
     xp_total: int = 0
 
     @property
     def xp(self) -> int:
-        return min(XP_CAP, self.xp_presence + self.xp_goal + self.xp_record)
+        return min(XP_CAP, self.xp_presence + self.xp_goal + self.xp_record) + self.xp_streak
 
 
 @dataclass
@@ -225,8 +146,12 @@ class Replay:
     xp: int = 0
     skills: "dict[tuple[str, str], SkillState]" = field(default_factory=dict)
     counters: "dict[str, float]" = field(default_factory=lambda: dict.fromkeys(
-        ("outings", "tacks", "miles", "clean_series", "records", "regattas",
-         "best_streak", "weeks"), 0))
+        ("outings", "tacks", "gybes", "miles", "clean_series", "records", "regattas",
+         "best_streak", "weeks", "goals", "longest_hours", "longest_miles",
+         "strong_outings", "wind_bands", "boats", "crewmates", "years", "hulls"), 0))
+    # Distinct things met in counting outings, by counter name.
+    seen: "dict[str, set]" = field(default_factory=lambda: {
+        key: set() for key in ("wind_bands", "boats", "crewmates", "years", "hulls")})
     streak: int = 0
     last_week: Optional[int] = None
     last_hull: Optional[str] = None
@@ -267,7 +192,7 @@ def grade_steps() -> "list[tuple[str, int, int]]":
     """Every (grade, step 1-3, XP floor), lowest first."""
     steps = []
     for i, (key, floor) in enumerate(GRADES):
-        span = (GRADES[i + 1][1] - floor) / 3 if i + 1 < len(GRADES) else _LAST_GRADE_STEP_XP
+        span = (GRADES[i + 1][1] - floor) / 3 if i + 1 < len(GRADES) else LAST_GRADE_STEP_XP
         steps += [(key, n + 1, round(floor + span * n)) for n in range(3)]
     return steps
 
@@ -289,6 +214,11 @@ def current_streak(replay: Replay, today: date) -> "tuple[int, int, bool]":
     if empty > STREAK_PAUSE_WEEKS:
         return 0, STREAK_PAUSE_WEEKS, False
     return replay.streak, STREAK_PAUSE_WEEKS - empty, week == replay.last_week
+
+
+def streak_bonus(weeks_before: int) -> int:
+    """XP for extending a streak that already counts ``weeks_before`` weeks."""
+    return min(XP_STREAK_MAX, XP_STREAK * weeks_before)
 
 
 # --- goals ---------------------------------------------------------------------
@@ -340,16 +270,16 @@ class _Pool:
     loa_m: Optional[float] = None
 
 
-def _pool(sessions: "list[SessionRecord]") -> "tuple[dict, int, bool]":
-    """Maneuvers of a day by (skill, hull), plus tacks made and whether a clean
-    series happened."""
+def _pool(sessions: "list[SessionRecord]") -> "tuple[dict, Counter, bool]":
+    """Maneuvers of a day by (skill, hull), plus how many of each kind were made
+    and whether a clean series happened."""
     pools: "dict[tuple[str, str], _Pool]" = {}
-    tacks, series, clean = 0, 0, False
+    made, series, clean = Counter(), 0, False
     for session in sessions:
         family = family_of(session.class_name, session.hull)
         band = wind_band(session.tws_kts)
         for m in valid_maneuvers(session)[:MAX_PER_OUTING]:
-            tacks += m.kind == "tack"
+            made[m.kind] += 1
             if family is None or m.lost_m is None:
                 continue
             points = score(m.lost_m, family, m.kind, session.loa_m, band)
@@ -362,7 +292,7 @@ def _pool(sessions: "list[SessionRecord]") -> "tuple[dict, int, bool]":
             pool.family, pool.loa_m = family, session.loa_m
             if band:
                 pool.bands.append(band)
-    return pools, tacks, clean
+    return pools, made, clean
 
 
 def _advance_skill(state: SkillState, pool: _Pool, skill: str, hull: str,
@@ -421,19 +351,43 @@ def _play_skills(replay: Replay, outing: OutingResult, pools: dict) -> bool:
     return beaten
 
 
-def _count_outing(replay: Replay, day: date, is_race: bool, record: bool) -> None:
+def _count_outing(replay: Replay, outing: OutingResult, is_race: bool,
+                  record: bool) -> None:
     counters = replay.counters
-    week = week_index(day)
+    week = week_index(outing.day)
     if replay.last_week != week:
         alive = (replay.last_week is not None
                  and week - replay.last_week - 1 <= STREAK_PAUSE_WEEKS)
         replay.streak = replay.streak + 1 if alive else 1
         replay.last_week = week
         counters["weeks"] += 1
+        outing.xp_streak = streak_bonus(replay.streak - 1)
+        outing.streak_weeks = replay.streak
     counters["outings"] += 1
     counters["best_streak"] = max(counters["best_streak"], replay.streak)
     counters["regattas"] += is_race
     counters["records"] += record
+
+
+def _count_experience(replay: Replay, day: date,
+                      sessions: "list[SessionRecord]") -> None:
+    """What a counting outing adds beyond volume: conditions, boats, people."""
+    bands = {wind_band(s.tws_kts) for s in sessions} - {None}
+    met = {
+        "wind_bands": bands,
+        "boats": {s.boat_id for s in sessions} - {None},
+        "crewmates": {mate for s in sessions for mate in s.crewmates},
+        "years": {day.year},
+        "hulls": {s.hull for s in sessions} & set(HULLS),
+    }
+    counters = replay.counters
+    for key, values in met.items():
+        replay.seen[key] |= values
+        counters[key] = len(replay.seen[key])
+    counters["strong_outings"] += "strong" in bands
+    for key, value in (("longest_hours", sum(s.duration_s for s in sessions) / 3600),
+                       ("longest_miles", sum(s.distance_m for s in sessions) / MILE_M)):
+        counters[key] = max(counters[key], value)
 
 
 def _reward(replay: Replay, outing: OutingResult, record: bool) -> None:
@@ -441,6 +395,7 @@ def _reward(replay: Replay, outing: OutingResult, record: bool) -> None:
     outing.xp_presence = XP_PRESENCE
     outing.xp_goal = XP_GOAL if outing.goal_met else 0
     outing.xp_record = XP_RECORD if record else 0
+    replay.counters["goals"] += outing.goal_met
     replay.xp += outing.xp
 
 
@@ -458,7 +413,7 @@ def _reach_milestones(replay: Replay, outing: OutingResult) -> None:
 def _play_outing(replay: Replay, day: date, sessions: "list[SessionRecord]") -> None:
     distance = sum(s.distance_m for s in sessions)
     counted = sum(s.duration_s for s in sessions) >= OUTING_MIN_S
-    pools, tacks, clean = _pool(sessions)
+    pools, made, clean = _pool(sessions)
     hull = next((s.hull for s in sessions if family_of(s.class_name, s.hull)), None)
     outing = OutingResult(day, [s.session_id for s in sessions], counted)
     outing.goal = next_goal(replay, hull) if hull else None
@@ -467,13 +422,15 @@ def _play_outing(replay: Replay, day: date, sessions: "list[SessionRecord]") -> 
     record = counted and replay.counters["outings"] >= 3 and distance > replay.best_distance_m
     record = _play_skills(replay, outing, pools) or record
 
-    replay.counters["tacks"] += tacks
+    replay.counters["tacks"] += made["tack"]
+    replay.counters["gybes"] += made["gybe"]
     replay.counters["miles"] += distance / MILE_M
     replay.counters["clean_series"] += clean
     replay.last_day = day
     replay.last_hull = hull or replay.last_hull
     if counted:
-        _count_outing(replay, day, any(s.is_race for s in sessions), record)
+        _count_outing(replay, outing, any(s.is_race for s in sessions), record)
+        _count_experience(replay, day, sessions)
         replay.best_distance_m = max(replay.best_distance_m, distance)
         _reward(replay, outing, record)
 

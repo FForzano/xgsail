@@ -20,6 +20,7 @@ class StreakModel(BaseModel):
     weeks: int
     pauses_left: int
     out_this_week: bool
+    next_bonus: int
 
 
 class SkillNextModel(BaseModel):
@@ -99,6 +100,8 @@ class OutingModel(BaseModel):
     xp_presence: int
     xp_goal: int
     xp_record: int
+    xp_streak: int
+    streak_weeks: int
     xp: int
     grade: GradeModel
     skills: "list[OutingSkillModel]"

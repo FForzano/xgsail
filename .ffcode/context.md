@@ -1280,7 +1280,7 @@ Capacitor plugin changes, which still require a store release.
   The replay payload carries it next to `hull_type` (`_common._class_shape`).
 - **Gamification is replayed on every read, and only unlocks are stored.**
   `backend/gamification.py` is a pure function of the sailor's crewed sessions,
-  so changing a threshold or reanalysing a session rewrites XP, levels and goals
+  so changing a threshold in `gamification_rules.py` or reanalysing a session rewrites XP, levels and goals
   retroactively; `user_achievements` is the high-water mark that is never taken
   back. Don't persist derived counters, and don't put any of it in a public
   payload (`docs/gamification.md`).
