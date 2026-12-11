@@ -2,6 +2,7 @@ import { api } from "@/api/client";
 import type {
   ImageUploadTicket,
   Mark,
+  MyRegattaDay,
   Race,
   RaceData,
   RaceDay,
@@ -22,9 +23,13 @@ export interface OfficialStandingInput {
   division_id?: UUID | null;
 }
 
+/** Minutes east of UTC, so the server can tell which local day a track was recorded. */
+export const tzQuery = () => `tz_offset_minutes=${-new Date().getTimezoneOffset()}`;
+
 export const raceKeys = {
   regattas: ["regattas"] as const,
   upcoming: ["regattas", "upcoming"] as const,
+  myDays: ["regattas", "my-days"] as const,
   regatta: (id: UUID) => ["regattas", id] as const,
   entries: (id: UUID) => ["regattas", id, "entries"] as const,
   divisions: (id: UUID) => ["regattas", id, "divisions"] as const,
@@ -45,6 +50,7 @@ export const regattasService = {
     return api.get<Regatta[]>(`/regattas${qs ? `?${qs}` : ""}`);
   },
   get: (id: UUID) => api.get<Regatta>(`/regattas/${id}`), // embeds race_days, each with its races
+  myDays: () => api.get<MyRegattaDay[]>(`/regattas/my-days?${tzQuery()}`),
   upcoming: (limit?: number) =>
     api.get<Regatta[]>(`/regattas/upcoming${limit ? `?limit=${limit}` : ""}`),
   create: (body: Partial<Regatta>) => api.post<Regatta>("/regattas", body),

@@ -292,11 +292,11 @@ def activity_payload(activity, *, covers: dict | None = None,
     d["cover_photo"] = media.image_ref(cover_image)
     d["photo_count"] = count
     if summaries is not None:
-        d["summary"] = _outing_summary_payload(summaries.get(activity.id))
+        d["summary"] = outing_summary_payload(summaries.get(activity.id))
     return d
 
 
-def _outing_summary_payload(summary: dict | None) -> dict | None:
+def outing_summary_payload(summary: dict | None) -> dict | None:
     if summary is None:
         return None
     return summary | {"crew": [

@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
 import type { CSSProperties, UIEvent } from "react";
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Footprints, Repeat2, Route, Sparkle, type LucideIcon } from "lucide-react";
 import type { GameMedal } from "@/types";
 import { fmtDate } from "@/utils/format";
 import { Emblem, unlockIcon } from "./Emblem";
+import { MedalDetail } from "./MedalDetail";
 import styles from "./MedalBoard.module.css";
 
 const GROUPS: Record<string, { icon: LucideIcon; ids: string[] }> = {
@@ -69,27 +69,6 @@ function grouped(medals: GameMedal[]) {
 
 type Group = ReturnType<typeof grouped>[number];
 
-function MedalLink({
-  medal,
-  className,
-  children,
-}: {
-  medal: GameMedal;
-  className: string | undefined;
-  children: React.ReactNode;
-}) {
-  return medal.session_id && medal.activity_id ? (
-    <Link
-      to={`/diario/activities/${medal.activity_id}/barche/${medal.session_id}`}
-      className={className}
-    >
-      {children}
-    </Link>
-  ) : (
-    <span className={className}>{children}</span>
-  );
-}
-
 function MedalEmblem({ medal, size }: { medal: GameMedal; size: number }) {
   return (
     <Emblem
@@ -105,10 +84,12 @@ function Panel({
   group,
   expanded,
   onExpand,
+  onOpen,
 }: {
   group: Group;
   expanded: boolean;
   onExpand: () => void;
+  onOpen: (medal: GameMedal) => void;
 }) {
   const { t } = useTranslation();
   const { next } = group;
@@ -118,23 +99,23 @@ function Panel({
   return (
     <section className={styles.panel} aria-label={t(`game.medalGroups.${group.name}`)}>
       {next ? (
-        <div className={styles.next}>
+        <button type="button" className={styles.next} onClick={() => onOpen(next)}>
           <MedalEmblem medal={next} size={72} />
-          <div>
-            <p className={styles.nextHint}>{t("game.medalNext")}</p>
-            <h3 className={styles.nextName}>{t(`game.medals.${next.id}`)}</h3>
-            <p className={styles.nextCount}>
+          <span>
+            <span className={styles.nextHint}>{t("game.medalNext")}</span>
+            <span className={styles.nextName}>{t(`game.medals.${next.id}`)}</span>
+            <span className={styles.nextCount}>
               {t("game.medalProgress", { current: next.current, target: next.target })}
-            </p>
-          </div>
-        </div>
+            </span>
+          </span>
+        </button>
       ) : (
         <p className={styles.complete}>{t("game.medalGroupDone")}</p>
       )}
       <ul className={styles.grid}>
         {rest.slice(0, rest.length - hidden).map((medal) => (
           <li key={medal.id}>
-            <MedalLink medal={medal} className={styles.medal}>
+            <button type="button" className={styles.medal} onClick={() => onOpen(medal)}>
               <MedalEmblem medal={medal} size={56} />
               <span className={medal.unlocked_at ? styles.name : styles.nameLocked}>
                 {t(`game.medals.${medal.id}`)}
@@ -144,7 +125,7 @@ function Panel({
                   ? fmtDate(medal.unlocked_at)
                   : `${medal.current}/${medal.target}`}
               </span>
-            </MedalLink>
+            </button>
           </li>
         ))}
       </ul>
@@ -196,6 +177,7 @@ export function MedalBoard({ medals }: { medals: GameMedal[] }) {
   const pager = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
   const [expanded, setExpanded] = useState(false);
+  const [open, setOpen] = useState<GameMedal | null>(null);
   const groups = grouped(medals);
 
   const show = (index: number) => {
@@ -223,9 +205,11 @@ export function MedalBoard({ medals }: { medals: GameMedal[] }) {
             group={group}
             expanded={expanded && i === current}
             onExpand={() => setExpanded(true)}
+            onOpen={setOpen}
           />
         ))}
       </div>
+      {open && <MedalDetail medal={open} onClose={() => setOpen(null)} />}
     </div>
   );
 }

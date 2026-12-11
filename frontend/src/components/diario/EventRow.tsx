@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Camera, Megaphone } from "lucide-react";
+import { Megaphone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
-import { MediaPlaceholder } from "@/components/common/MediaPlaceholder";
 import { RegattaRaceDays } from "@/components/gruppi/RegattaRaceDays";
 import { PostComposer } from "@/components/gruppi/PostComposer";
 import { RichText } from "@/components/ui/RichText";
 import { fmtDateRange, fmtDateTime } from "@/utils/format";
+import { CardMedia } from "./CardMedia";
 import { OutingSummary } from "./OutingSummary";
 import type { EventItem, UUID } from "@/types";
 import styles from "./EventRow.module.css";
@@ -50,73 +50,19 @@ export function EventRow({
   const [announcing, setAnnouncing] = useState(false);
   const description = item.kind === "activity" ? item.activity.description : item.regatta.description;
   const href = item.kind === "activity" ? `/diario/activities/${item.id}` : `/diario/regate/regatta/${item.id}`;
-  // The track render is what identifies an outing at a glance — where it went
-  // and what shape it was — so it stays the card's main image and the photo
-  // rides along as an inset. A photo only takes the main slot when there is
-  // no track to show (a manual activity, a worker render that never landed),
-  // where it beats the tinted placeholder. A regatta has one hero image and
-  // no track at all.
-  const track = item.kind === "activity" ? item.activity.thumbnail : null;
-  const photo = item.kind === "activity" ? item.activity.cover_photo : null;
-  const inset = track && photo ? photo : null;
-  const imageUrl =
-    item.kind === "activity"
-      ? (track?.url ?? photo?.url)
-      : item.regatta.image?.url;
-  const isPhoto = item.kind === "activity" && !track && !!photo;
-  const photoCount = item.kind === "activity" ? item.activity.photo_count : 0;
-
   return (
     <article className={styles.card} data-tour={dataTour} data-featured={featured || undefined}>
-      {/* Same destination as the title link below, so it stays out of the tab
-          order and the accessibility tree: one named link per card, not a
-          second, nameless one (its images are decorative, alt=""). */}
-      <Link to={href} className={styles.mediaLink} tabIndex={-1} aria-hidden>
-        <div className={styles.mediaBox}>
-          {imageUrl ? (
-            // Absolutely positioned inside a plain-div fixed-aspect-ratio
-            // box, not sized via the <img>'s own aspect-ratio/intrinsic
-            // dimensions — those vary per track (a long thin route vs. a
-            // squarish one), which was making cards with vs. without a
-            // thumbnail (or with different track shapes) different heights.
-            <img
-              src={imageUrl}
-              alt=""
-              className={styles.media}
-              data-fit={isPhoto ? "photo" : "track"}
-            />
-          ) : (
-            <MediaPlaceholder kind={item.kind} />
-          )}
-          {inset && (
-            // The photo lifted off the track as its own tile rather than
-            // shown beside it: the card's media box is a fixed 4/3 slot, so
-            // splitting it would shrink both images instead of letting the
-            // track stay readable.
-            <span className={styles.inset}>
-              <img src={inset.url} alt="" className={styles.insetImg} />
-              {photoCount > 1 && (
-                <span
-                  className={styles.insetCount}
-                  aria-label={t("sessions.photoCount", { count: photoCount })}
-                >
-                  <Camera size={11} aria-hidden />
-                  {photoCount}
-                </span>
-              )}
-            </span>
-          )}
-          {isPhoto && photoCount > 1 && (
-            <span
-              className={styles.photoCount}
-              aria-label={t("sessions.photoCount", { count: photoCount })}
-            >
-              <Camera size={12} aria-hidden />
-              {photoCount}
-            </span>
-          )}
-        </div>
-      </Link>
+      {item.kind === "activity" ? (
+        <CardMedia
+          href={href}
+          kind={item.kind}
+          track={item.activity.thumbnail}
+          photo={item.activity.cover_photo}
+          photoCount={item.activity.photo_count}
+        />
+      ) : (
+        <CardMedia href={href} kind={item.kind} track={item.regatta.image} />
+      )}
       <div className={styles.body}>
         <div className={styles.badges}>
           <span className={`sf-badge ${item.kind === "regatta" ? "sf-badge--regatta" : "sf-badge--activity"}`}>

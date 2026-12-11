@@ -24,6 +24,7 @@ from ..schemas.gamification import (
     StreakModel,
     UnlockModel,
 )
+from . import regatta_outings
 from .progress import to_local
 
 PERCENTILE_WINDOW = timedelta(days=30)
@@ -47,6 +48,9 @@ def _records(user_id: uuid.UUID, tz_offset_minutes: int) -> "list[game.SessionRe
         maneuvers.setdefault(m["session_id"], []).append(_maneuver(m))
     winds = repo.session_winds(user_id)
     crew = repo.crewmates(user_id)
+    history = repo.history(user_id)
+    raced = regatta_outings.matches({row["id"]: row["started_at"] for row in history},
+                                    tz_offset_minutes=tz_offset_minutes)
     return [game.SessionRecord(
         session_id=row["id"],
         activity_id=row["activity_id"],
@@ -58,9 +62,9 @@ def _records(user_id: uuid.UUID, tz_offset_minutes: int) -> "list[game.SessionRe
         tws_kts=winds.get(row["id"]),
         class_name=row["class_name"],
         hull=row["hull_type"],
-        is_race=row["activity_type"] == "race",
+        is_race=row["activity_type"] == "race" or row["id"] in raced,
         maneuvers=tuple(maneuvers.get(row["id"], ())),
-    ) for row in repo.history(user_id)]
+    ) for row in history]
 
 
 def _events(outing: game.OutingResult, today: date) -> "list[tuple[str, int]]":

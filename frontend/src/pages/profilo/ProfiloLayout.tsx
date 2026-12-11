@@ -1,62 +1,90 @@
-import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ChevronRight, Heart, Lock, Radio, Sailboat, User } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Camera, Heart, Lock, Radio, Sailboat, User } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { SectionLayout, type SectionTab } from "@/components/layout/SectionLayout";
-import { PullRefreshIndicator } from "@/components/layout/PullRefreshIndicator";
+import { HubLayout, type HubEntry } from "@/components/layout/HubLayout";
+import { ImageUploader } from "@/components/common/ImageUploader";
 import { GradeAvatar } from "@/components/game/GradeAvatar";
 import { gradeName } from "@/components/game/labels";
 import { Button } from "@/components/ui/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { useGamification } from "@/hooks/useGamification";
-import { useIsPhone } from "@/hooks/useIsPhone";
 import { useMe } from "@/hooks/useMe";
+import { usersService, userKeys } from "@/services/users";
 import { canShowSupportLinks } from "@/config/platform";
 import styles from "./ProfiloLayout.module.css";
 
-interface Entry extends SectionTab {
-  key: "details" | "password" | "boats" | "devices" | "info";
-  tone: "boats" | "devices" | "account" | "support";
-}
+type Key = "details" | "password" | "boats" | "devices" | "info";
 
-function useEntries(): Entry[] {
+function useGroups(): HubEntry[][] {
   const { t } = useTranslation();
-  const entry = (
-    key: Entry["key"],
-    path: string,
-    icon: LucideIcon,
-    tone: Entry["tone"],
-  ): Entry => ({ key, to: `/profilo/${path}`, label: t(`profile.${key}`), icon, tone });
+  const entry = (key: Key, path: string, icon: LucideIcon, tone: HubEntry["tone"]): HubEntry => ({
+    to: `/profilo/${path}`,
+    label: t(`profile.${key}`),
+    hint: t(`profile.hub.${key}`),
+    icon,
+    tone,
+  });
 
   return [
-    { ...entry("details", "anagrafica", User, "account"), dataTour: "profilo-tabs" },
-    entry("password", "password", Lock, "account"),
-    entry("boats", "barche", Sailboat, "boats"),
-    entry("devices", "devices", Radio, "devices"),
-    // Store builds use the app stores' own donation systems instead.
-    ...(canShowSupportLinks ? [entry("info", "info", Heart, "support")] : []),
+    [
+      entry("boats", "barche", Sailboat, "primary"),
+      entry("devices", "devices", Radio, "success"),
+    ],
+    [
+      { ...entry("details", "anagrafica", User, "muted"), dataTour: "profilo-tabs" },
+      entry("password", "password", Lock, "muted"),
+      // Store builds use the app stores' own donation systems instead.
+      ...(canShowSupportLinks ? [entry("info", "info", Heart, "brass")] : []),
+    ],
   ];
 }
 
-const HUB_GROUPS: Entry["key"][][] = [
-  ["boats", "devices"],
-  ["details", "password", "info"],
-];
+function PhotoButton() {
+  const { t } = useTranslation();
+  const { user } = useAuth();
+  const me = useMe();
+  const queryClient = useQueryClient();
+
+  return (
+    <ImageUploader
+      crop
+      label={t("profile.profileImage")}
+      create={usersService.createProfileImage}
+      confirm={(id) => usersService.confirmProfileImage(id)}
+      onDone={() => queryClient.invalidateQueries({ queryKey: userKeys.me })}
+      trigger={(open, busy) => (
+        <button
+          type="button"
+          className={styles.avatar}
+          onClick={open}
+          disabled={busy}
+          aria-label={t("profile.changePhoto")}
+        >
+          <GradeAvatar
+            size={104}
+            profileImage={me.data?.profile_image ?? null}
+            firstName={user?.first_name}
+            lastName={user?.last_name}
+          />
+          <span className={styles.camera} aria-hidden="true">
+            <Camera size={15} />
+          </span>
+        </button>
+      )}
+    />
+  );
+}
 
 function Who() {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const me = useMe();
   const grade = useGamification().data?.grade;
 
   return (
     <header className={styles.who}>
-      <GradeAvatar
-        size={104}
-        profileImage={me.data?.profile_image ?? null}
-        firstName={user?.first_name}
-        lastName={user?.last_name}
-      />
+      <PhotoButton />
       <h1 className={styles.name}>
         {[user?.first_name, user?.last_name].filter(Boolean).join(" ") || user?.email}
       </h1>
@@ -72,86 +100,33 @@ function Who() {
   );
 }
 
-function Row({ entry: { key, to, label, icon: Icon, tone } }: { entry: Entry }) {
-  const { t } = useTranslation();
-  return (
-    <Link to={to} className={styles.row}>
-      <span className={`${styles.icon} ${styles[tone]}`} aria-hidden="true">
-        <Icon size={20} />
-      </span>
-      <span className={styles.text}>
-        <span className={styles.label}>{label}</span>
-        <span className={styles.hint}>{t(`profile.hub.${key}`)}</span>
-      </span>
-      <ChevronRight size={18} className={styles.chevron} aria-hidden="true" />
-    </Link>
-  );
-}
-
-/** The phone's profile home: who you are, then a settings-style list. */
-function Hub({ entries }: { entries: Entry[] }) {
+function Logout() {
   const { t } = useTranslation();
   const { logout } = useAuth();
   const navigate = useNavigate();
-
   return (
-    <div className={styles.hub}>
-      <Who />
-      {HUB_GROUPS.map((keys) => (
-        <ul key={keys[0]} className={styles.group}>
-          {keys.flatMap((key) =>
-            entries
-              .filter((e) => e.key === key)
-              .map((e) => (
-                <li key={key}>
-                  <Row entry={e} />
-                </li>
-              )),
-          )}
-        </ul>
-      ))}
-      <Button
-        variant="danger"
-        onClick={async () => {
-          await logout();
-          navigate("/login");
-        }}
-      >
-        {t("auth.logout")}
-      </Button>
-    </div>
+    <Button
+      variant="danger"
+      onClick={async () => {
+        await logout();
+        navigate("/login");
+      }}
+    >
+      {t("auth.logout")}
+    </Button>
   );
 }
 
-/** Tabs on desktop (logout is in the navbar's avatar menu). On a phone, five
- * entries don't fit a tab bar: /profilo is a list and each page links back. */
+/** Desktop logout lives in the navbar's avatar menu. */
 export function ProfiloLayout() {
   const { t } = useTranslation();
-  const { pathname } = useLocation();
-  const isPhone = useIsPhone();
-  const entries = useEntries();
-
-  if (!isPhone) return <SectionLayout tabs={entries} />;
-
-  const path = pathname.replace(/\/$/, "");
   return (
-    <div className="sf-section">
-      <PullRefreshIndicator />
-      {path === "/profilo" ? (
-        <Hub entries={entries} />
-      ) : (
-        <>
-          {entries.some((e) => e.to === path) && (
-            <Link to="/profilo" className={styles.back} data-tour="profilo-tabs">
-              <ChevronLeft size={20} aria-hidden="true" />
-              {t("nav.profilo")}
-            </Link>
-          )}
-          <div className="sf-section__body">
-            <Outlet />
-          </div>
-        </>
-      )}
-    </div>
+    <HubLayout
+      root="/profilo"
+      title={t("nav.profilo")}
+      groups={useGroups()}
+      header={<Who />}
+      footer={<Logout />}
+    />
   );
 }

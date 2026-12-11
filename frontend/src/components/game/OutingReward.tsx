@@ -1,15 +1,16 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import { Check, Circle } from "lucide-react";
+import { Check, ChevronRight, Circle } from "lucide-react";
 import type { GameOuting, UUID } from "@/types";
-import { Section } from "@/components/ui/Section";
+import { Sheet } from "@/components/ui/Sheet";
 import { useAuth } from "@/hooks/useAuth";
 import { useOutingDebrief } from "@/hooks/useGamification";
 import { isDemoId } from "@/demo";
-import { unlockIcon } from "./Emblem";
+import { Emblem, unlockIcon } from "./Emblem";
 import { goalText, unlockText } from "./labels";
-import styles from "./OutingDebrief.module.css";
+import styles from "./OutingReward.module.css";
 
 function trend(t: TFunction, skill: GameOuting["skills"][number]) {
   if (skill.previous_score === null) return null;
@@ -71,8 +72,9 @@ function NextGoal({ data }: { data: GameOuting }) {
   const { t } = useTranslation();
   const { goal, next_goal: next } = data;
   if (!next) return null;
-  const repeated =
-    data.goal_met && goal?.hull === next.hull && goalText(t, goal) === goalText(t, next);
+  const repeated = goal?.hull === next.hull && goalText(t, goal) === goalText(t, next);
+  // An open goal that carries over is already spelled out above.
+  if (repeated && data.counted && !data.goal_met) return null;
   return (
     <p className={styles.next}>
       <strong>{t("game.nextTitle")}:</strong>{" "}
@@ -102,10 +104,13 @@ function SkillResults({ skills }: { skills: GameOuting["skills"] }) {
   );
 }
 
+/** Every skill level below the one reached is unlocked with it; show the top one. */
+const topUnlocks = (unlocks: GameOuting["unlocked"]) =>
+  unlocks.filter((u) => !unlocks.some((o) => o.id === u.id && o.tier > u.tier));
+
 function Unlocks({ unlocks }: { unlocks: GameOuting["unlocked"] }) {
   const { t } = useTranslation();
-  // Every skill level below the one reached is unlocked with it; show the top one.
-  const top = unlocks.filter((u) => !unlocks.some((o) => o.id === u.id && o.tier > u.tier));
+  const top = topUnlocks(unlocks);
   if (!top.length) return null;
   return (
     <ul className={styles.unlocked}>
@@ -122,27 +127,84 @@ function Unlocks({ unlocks }: { unlocks: GameOuting["unlocked"] }) {
   );
 }
 
-export function OutingDebrief({ sessionId }: { sessionId: UUID }) {
+/** The one line that says how the outing went, before opening it. */
+function headline(t: TFunction, data: GameOuting) {
+  if (!data.counted) return t("game.tooShort");
+  if (data.goal) return data.goal_met ? t("game.goalMet") : t("game.goalMissed");
+  return data.xp_record ? t("game.xpRecord") : t("game.xpPresence");
+}
+
+function Strip({ data, onOpen }: { data: GameOuting; onOpen: () => void }) {
+  const { t } = useTranslation();
+  const top = topUnlocks(data.unlocked);
+  return (
+    <button
+      type="button"
+      className={`${styles.strip} ${data.counted ? styles.counted : ""}`}
+      onClick={onOpen}
+    >
+      {data.counted && (
+        <strong className={styles.total}>{t("game.xpEarned", { xp: data.xp })}</strong>
+      )}
+      <span className={styles.summary}>
+        <span className={data.counted && data.goal_met ? styles.met : undefined}>
+          {headline(t, data)}
+        </span>
+        <span className={styles.hint}>
+          {top.length ? t("game.unlockCount", { count: top.length }) : t("game.debriefTitle")}
+        </span>
+      </span>
+      <span className={styles.medals} aria-hidden="true">
+        {top.slice(0, 3).map((u) => (
+          <Emblem key={u.id} icon={unlockIcon(u.id, u.tier)} size={40} />
+        ))}
+      </span>
+      <ChevronRight size={18} aria-hidden="true" />
+    </button>
+  );
+}
+
+function Detail({ data }: { data: GameOuting }) {
+  const { t } = useTranslation();
+  return (
+    <div className={styles.debrief}>
+      <Earned data={data} />
+      {data.sessions > 1 && (
+        <p className="sf-muted">{t("game.wholeDay", { count: data.sessions })}</p>
+      )}
+      <GoalOutcome data={data} />
+      <SkillResults skills={data.skills} />
+      <Unlocks unlocks={data.unlocked} />
+      <NextGoal data={data} />
+    </div>
+  );
+}
+
+/** What the outing was worth to the viewer: one strip on the session, the whole
+ * debrief a tap away. */
+export function OutingReward({ sessionId }: { sessionId: UUID }) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const { data } = useOutingDebrief(sessionId, !!user && !isDemoId(sessionId));
+  const [open, setOpen] = useState(false);
   if (!data) return null;
 
   return (
-    <Section
-      title={t("game.debriefTitle")}
-      actions={<Link to="/diario/progressi">{t("game.openProgress")}</Link>}
-    >
-      <div className={styles.debrief}>
-        <Earned data={data} />
-        {data.sessions > 1 && (
-          <p className="sf-muted">{t("game.wholeDay", { count: data.sessions })}</p>
-        )}
-        <GoalOutcome data={data} />
-        <SkillResults skills={data.skills} />
-        <Unlocks unlocks={data.unlocked} />
-        <NextGoal data={data} />
-      </div>
-    </Section>
+    <>
+      <Strip data={data} onOpen={() => setOpen(true)} />
+      {open && (
+        <Sheet
+          title={t("game.debriefTitle")}
+          onClose={() => setOpen(false)}
+          footer={
+            <Link to="/diario/progressi" className="sf-btn">
+              {t("game.openProgress")}
+            </Link>
+          }
+        >
+          <Detail data={data} />
+        </Sheet>
+      )}
+    </>
   );
 }

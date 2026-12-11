@@ -10,7 +10,7 @@ import logging
 import uuid
 from typing import Optional
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, Response
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request, Response
 
 from ..auth import (
     can_attach_session_to_activity,
@@ -36,7 +36,9 @@ from ..schemas import (
     SessionTrimModel,
     SessionWriteModel,
 )
-from ..services import gpx, ingestion, media, nav_source, physio, session_split
+from ..services import (
+    gpx, ingestion, media, nav_source, physio, regatta_outings, session_split,
+)
 from ._common import blob, load_json_or_404, repos, with_user
 
 router = APIRouter(prefix="/api/sessions", tags=["sessions"])
@@ -123,6 +125,14 @@ def list_sessions(request: Request, activity_id: Optional[uuid.UUID] = None,
 def get_session(session_id: uuid.UUID, request: Request):
     user = current_user(request)
     return _session_payload(_require_visible(session_id, user), user)
+
+
+@router.get("/{session_id}/regatta")
+def get_session_regatta(session_id: uuid.UUID, request: Request,
+                        tz_offset_minutes: int = Query(0, ge=-840, le=840)):
+    """The regatta day this session was sailed at, or ``null``."""
+    session = _require_visible(session_id, current_user(request))
+    return regatta_outings.for_session(session, tz_offset_minutes=tz_offset_minutes)
 
 
 @router.post("")

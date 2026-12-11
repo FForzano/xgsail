@@ -287,6 +287,9 @@ Sporty and confident: weight 600, a clear fill for the one primary action, quiet
 - **Card:** Hull Surface, 1px Rigging Line, 10px radius, `1rem 1.25rem` padding, with a head row (title + actions).
 - **Activity card:** a tappable card with a 4:3 thumbnail on Harbour Deck; the border turns Chart Blue on hover.
 - **Strip row:** a flat list row on a 12% Chart Blue–tinted surface; the muted variant is plain Hull Surface; active gets a Chart Blue border.
+- **Boat card:** the photo at 16:9; without one, a 5:2 well on Night Harbour's second tone with the class silhouette lying on its side in Hull Surface Raised and the sail number large across it. Name and class below, the notebook button on the right; the whole card opens the boat.
+- **Race-day card:** a diary card for one regatta day the sailor recorded: their own track, the "Regata" badge, regatta name, "Giornata n · Prove a–b · date" and their stats. It opens their own session, which links on to the whole regatta.
+- **Sheet:** detail on top of a page (`components/ui/Sheet.tsx`): a bottom sheet on a phone, a dialog elsewhere.
 - **Shadow:** none (Float-Only Rule).
 
 ### Inputs / Fields
@@ -299,7 +302,7 @@ Sporty and confident: weight 600, a clear fill for the one primary action, quiet
 - **Desktop navbar:** 58px, Harbour Deck, sticky, with a hairline bottom border. Brand at 800 weight; links are 600-weight Sea Mist pills that go Sail White on Hull Surface on hover and on Hull Surface Raised when active.
 - **Phone action bar:** fixed bottom, 60px + safe area, Harbour Deck. Icons with 0.7rem / 600 labels; the active item turns Chart Blue. A Distress Red dot flags pending uploads.
 - **Section tabs:** icon plus label, never underlined; sticky on phones. Two or three sections form a **segmented control** (Harbour Deck well, 16-18px corners) with a Chart Blue thumb that slides to the current one. Four or more form an **icon strip**: 52px rounded tiles that scroll edge to edge, fade at the sides and keep the current one centred; only the current tile is filled. In-page switchers (standings division, boat filter) are plain pills.
-- **Profile home (phones):** instead of tabs, the sailor's avatar, name and grade, then grouped rows (tinted 40px icon, title, one-line hint, chevron). Sub-pages carry a "‹ Profilo" back link.
+- **Hub home (phones):** Profile and Admin replace tabs with a list (`HubLayout`): grouped rows (tinted 40px icon, title, one-line hint, chevron), and a "‹" back link on sub-pages. Profile heads it with the sailor's avatar (tap it to change the photo; a camera badge says so), name and grade.
 - **Grade avatar:** the signed-in sailor's own avatar only (action bar, navbar, profile home): a Brass ring filling toward the next grade step and a Brass badge with the grade's icon. Never on other people.
 
 ### Stat Tile (signature)
@@ -327,14 +330,15 @@ The wrist is the one surface used on the water, so it is built for a glance in s
 - **Haptics carry the start**, so the screen is not needed: a strong cue on each minute and at 30s, ticks at 20s and 15s, then every second of the last ten.
 
 ### Progress and earned marks (signature)
-Progress is a course sailed toward the next mark. The marks are drawn (rope ring, boat, wake, buoy), with no mascots, ray bursts or leaderboards. On Progressi they are flat Sections above the yearly volume; on a session page, one Section. Code is in `components/game/`.
+Progress is a course sailed toward the next mark. The marks are drawn (rope ring, boat, wake, buoy), with no mascots, ray bursts or leaderboards. On Progressi they are flat Sections above the yearly volume; on a session page, one strip. Code is in `components/game/`.
 
 - **Course block:** the one surfaced block of the panel, answering "where am I now": a 16px-rounded, Rigging Line-bordered surface with a diagonal gradient from Hull Surface Raised to Harbour Deck, `1.25rem` padding. Inside: a 76px grade emblem beside the grade name (`clamp(1.6rem, 7vw, 2.1rem)`), the course track, and the next outing's goal under a hairline with a Chart Blue target icon.
 - **Emblem:** a medallion inside the laid-rope ring, holding a line icon. Earned is Brass over a 10% tint of itself; not yet earned is Sea Mist with a thinner, fainter ring. Grades add three step pips underneath, filled in Brass up to the current step.
 - **Course track:** a dashed Sea Mist leg 4px tall, a Chart Blue wake filling it to the XP fraction, a Sail White boat sitting where the wake ends and a Chart Blue ring buoy at the far end. A tabular caption states XP and what is missing. It is a `progressbar` with the same text as its value.
 - **Skill list:** hairline-separated rows: name and "level n of max", one equal 7px pill per level (Brass if reached, 18% Sea Mist if not), then current form and only the requirements still missing.
-- **Medal board:** four theme dials (Brass completion ring, short name, count) above a sideways pager, one panel per theme: the closest medal large ("Il più vicino"), then up to eight in four columns and a button for the rest. A medal not earned yet shows a Chart Blue arc of its progress. A medal tied to an outing is a link and lifts 2px on hover or focus.
-- **Outing debrief:** XP total in Brass (1.6rem, tabular) with neutral badges for its parts; the goal outcome (check in Starboard Green when met, plain circle in Sea Mist when not, always with words); distance lost per manoeuvre, "better" in Starboard Green and "worse" in Sea Mist, never red; Brass-outlined unlock chips on a 12% Brass tint; the next goal.
+- **Medal board:** four theme dials (Brass completion ring, short name, count) above a sideways pager, one panel per theme: the closest medal large ("Il più vicino"), then up to eight in four columns and a button for the rest. A medal not earned yet shows a Chart Blue arc of its progress. Every medal is a button that lifts 2px on hover or focus and opens a Sheet: large emblem, when it was earned or how far along it is, what it asks for, and a link to the outing that earned it.
+- **Outing reward:** on a session, one tappable strip (XP in Brass, the goal's outcome, up to three new emblems, chevron) that opens the debrief in a Sheet.
+- **Outing debrief:** XP total in Brass (1.6rem, tabular) with neutral badges for its parts; the goal outcome (check in Starboard Green when met, plain circle in Sea Mist when not, always with words); distance lost per manoeuvre, "better" in Starboard Green and "worse" in Sea Mist, never red; Brass-outlined unlock chips on a 12% Brass tint; the next goal, left out when it is the open goal already shown.
 - **Unlock celebration:** a modal shown once per batch of unlocks. The top one (the grade, if it moved) gets a 112px emblem and a headline; the rest are a hairline list with Brass icons. One primary button closes it.
 
 **Motion.** It plays once and ends on the real state.

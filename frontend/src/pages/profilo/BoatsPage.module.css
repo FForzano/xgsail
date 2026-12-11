@@ -1,83 +1,141 @@
-.cards {
-  flex-direction: column;
-  gap: 0.75rem;
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
 }
-
-.card {
-  position: relative;
+.header button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+}
+.claimHint {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.75rem 0.85rem;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
 }
-
-.cardPhoto {
-  flex: 0 0 auto;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: calc(var(--sf-radius) * 0.9);
-  overflow: hidden;
-  background: var(--sf-surface-2);
+.grid {
   display: grid;
-  place-items: center;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-.cardPhoto img {
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: 16px;
+}
+.card:hover,
+.card:focus-within {
+  border-color: var(--sf-primary);
+}
+.photo {
+  aspect-ratio: 16 / 9;
+}
+.photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
-
-.cardPhotoEmpty {
-  color: var(--sf-muted);
+.marking {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 5 / 2;
+  overflow: hidden;
+  background: var(--sf-bg-2);
 }
-
-.cardMain {
-  min-width: 0;
+/* The drawing is bow up; lying on its side it fits the wide frame. Out of flow,
+ * so its unrotated height doesn't stretch the frame. */
+.drawing {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(90deg);
+}
+.sail {
+  position: relative;
+  color: var(--sf-text);
+  font-size: 1.9rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+}
+.main {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
 }
-
-.cardName {
-  font-weight: 600;
-  color: inherit;
+.name {
+  color: var(--sf-text);
+  font-size: 1.1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
   text-decoration: none;
 }
-
-.cardName::after {
+/* The whole card opens the boat. */
+.name::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-
-.cardMeta {
-  margin-top: 0.15rem;
-  font-size: 0.85rem;
-  color: var(--sf-muted);
+.meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-  flex-wrap: wrap;
+  color: var(--sf-muted);
+  font-size: 0.85rem;
 }
-
-.classLogo {
+.meta img {
   width: 1.1rem;
   height: 1.1rem;
   border-radius: 50%;
   object-fit: cover;
 }
-
-.cardNotebook {
+.notebook {
   position: relative;
   z-index: 1;
-  flex: 0 0 auto;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--sf-radius);
+  background: var(--sf-surface-2);
+  color: var(--sf-text);
 }
-
-.rowNotebook {
-  text-align: right;
-  white-space: nowrap;
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 1rem;
 }
-
-.claimHint {
-  margin: -0.5rem 0 0.75rem;
+.more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  text-decoration: none;
 }

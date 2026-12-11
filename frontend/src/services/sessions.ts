@@ -1,4 +1,5 @@
 import { api, BASE } from "@/api/client";
+import { tzQuery } from "@/services/races";
 import type {
   FileRef,
   FileUploadTicket,
@@ -6,6 +7,7 @@ import type {
   NavSourceCandidate,
   SailingRole,
   Session,
+  SessionRegatta,
   SessionAnalysis,
   SessionCrew,
   SessionManeuver,
@@ -39,6 +41,7 @@ function sessionsQs(params: Record<string, string | undefined>): string {
 }
 
 export const sessionsService = {
+  regatta: (id: UUID) => api.get<SessionRegatta | null>(`/sessions/${id}/regatta?${tzQuery()}`),
   // `aboard` is only meaningful together with `mine: true` — see the
   // `was_aboard`/`aboard` contract in docs and backend/routers/sessions.py.
   list: (

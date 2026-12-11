@@ -186,6 +186,7 @@ def sailor(monkeypatch):
     factory = sessionmaker(engine, expire_on_commit=False)
     monkeypatch.setattr(service, "get_repos",
                         lambda: _Repos(SqlGamificationRepo(factory)))
+    monkeypatch.setattr(service.regatta_outings, "matches", lambda started, **_: {})
     user_id, boat_id, class_id = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
     sessions = []
     with factory() as s:
@@ -244,6 +245,13 @@ def test_old_goals_are_not_celebrated(sailor):
     summary = service.summary(user_id, now=datetime(2026, 9, 1, tzinfo=timezone.utc))
     assert summary.unseen
     assert not [u for u in summary.unseen if u.id.startswith(("goal:", "record:"))]
+
+
+def test_a_recorded_race_day_counts_as_a_regatta(sailor, monkeypatch):
+    monkeypatch.setattr(service.regatta_outings, "matches",
+                        lambda started, **_: dict.fromkeys(started))
+    records = service._records(sailor[0], 0)
+    assert records and all(r.is_race for r in records)
 
 
 def test_unlocked_level_is_never_taken_back(sailor, monkeypatch):
