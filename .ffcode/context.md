@@ -1284,6 +1284,11 @@ Capacitor plugin changes, which still require a store release.
   retroactively; `user_achievements` is the high-water mark that is never taken
   back. Don't persist derived counters, and don't put any of it in a public
   payload (`docs/gamification.md`).
+- **A regatta day's own recording is usually not attached to any race.** A crew
+  records the whole day as a plain solo outing, so `services/regatta_outings.py`
+  also counts a solo session of a start-list boat dated on a race day (the
+  viewer's local date, `tz_offset_minutes`). The diary, the session page and the
+  race medals go through it; the race replay still shows only attached tracks.
 
 If new gotchas turn up (a non-obvious break, a silent trap), add them
 here — this is the highest-value section for avoiding a wrong change.

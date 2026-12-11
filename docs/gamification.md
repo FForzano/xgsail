@@ -76,6 +76,9 @@ Thresholds stay reachable by someone who only sails in summer. Adding one is a
 line in `MEDALS`, its name in both locales and its icon and theme in the
 frontend; no migration, and whoever already earned it gets it on the next read.
 
+An outing counts as a race when it is attached to a race, or is a solo
+recording of a boat on a regatta's start list on one of its race days.
+
 ## Goal and debrief
 
 One goal per outing, on the weakest skill: first complete 5 maneuvers, then reach

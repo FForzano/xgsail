@@ -16,7 +16,7 @@ official race entry, which stays with the organizing authority.
 import uuid
 from typing import Optional
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 from sqlalchemy.exc import IntegrityError
 
 from ..auth import current_user, require_permission, require_user, verify_csrf
@@ -26,8 +26,8 @@ from ..schemas import (
     RegattaDivisionWriteModel, RegattaEntryDivisionModel, RegattaEntryLinkModel,
     RegattaEntryWriteModel, RegattaJoinModel, RegattaWriteModel,
 )
-from ..services import media, scoring
-from ._common import repos
+from ..services import media, regatta_outings, scoring
+from ._common import outing_summary_payload, repos
 
 router = APIRouter(prefix="/api/regattas", tags=["regattas"])
 
@@ -159,6 +159,42 @@ def list_upcoming_regattas(request: Request, limit: int = 5):
     user = require_user(request)
     regattas = repos.regattas.list_upcoming_for_user(user.id, limit=limit)
     return [_regatta_payload(r) for r in regattas]
+
+
+@router.get("/my-days")
+def list_my_days(request: Request,
+                 tz_offset_minutes: int = Query(0, ge=-840, le=840)):
+    """The race days the caller recorded, with their own track — what the
+    personal diary shows in place of the generic regatta card."""
+    user = require_user(request)
+    days = regatta_outings.my_days(user.id, tz_offset_minutes=tz_offset_minutes)
+    primaries = [d["session"] for d in days]
+    covers = repos.sessions.photo_covers([s.id for s in primaries])
+    summaries = repos.activities.outing_summaries([s.activity_id for s in primaries], user.id)
+    regattas: dict = {}
+    for day in days:
+        regatta_id = day["regatta_id"]
+        if regatta_id not in regattas:
+            regattas[regatta_id] = _regatta_payload(repos.regattas.get(regatta_id))
+    return [_my_day_payload(d, regattas[d["regatta_id"]], covers=covers, summaries=summaries)
+            for d in days]
+
+
+def _my_day_payload(day: dict, regatta: dict, *, covers: dict, summaries: dict) -> dict:
+    session = day["session"]
+    track = media.session_thumbnail_payload(session, covers=covers)
+    return {
+        "regatta": regatta,
+        "race_day_id": day["race_day_id"],
+        "date": day["date"],
+        "day_number": day["day_number"],
+        "race_numbers": day["race_numbers"],
+        "session": {k: track[k] for k in (
+            "id", "activity_id", "started_at", "thumbnail", "cover_photo", "photo_count")},
+        "summary": outing_summary_payload(summaries.get(session.activity_id)),
+        "others": [{"id": s.id, "activity_id": s.activity_id, "started_at": s.started_at}
+                   for s in day["others"]],
+    }
 
 
 @router.get("/{regatta_id}")

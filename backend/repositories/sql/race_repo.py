@@ -16,6 +16,7 @@ from typing import Optional
 from sqlalchemy import select
 
 from ...db.models import (
+    ActivityORM,
     OfficialStandingsORM,
     RaceDayORM,
     RaceORM,
@@ -24,6 +25,7 @@ from ...db.models import (
     RegattaORM,
     ResultORM,
     SessionCrewORM,
+    SessionORM,
     UserBoatORM,
     UserClubORM,
 )
@@ -563,6 +565,35 @@ class SqlRaceRepo:
                 return None
             rd = s.get(RaceDayORM, race.race_day_id)
             return rd.regatta_id if rd else None
+
+    def regatta_links(self, session_ids) -> "list[dict]":
+        """Candidate race days per session (``services/regatta_outings``): the
+        race its activity is attached to, or, for a solo outing, every race day
+        of a regatta its boat is entered in."""
+        if not session_ids:
+            return []
+        columns = (SessionORM.id.label("session_id"), RaceDayORM.regatta_id,
+                   RaceDayORM.id.label("race_day_id"), RaceDayORM.date)
+        base = (
+            select(*columns)
+            .select_from(SessionORM)
+            .join(ActivityORM, ActivityORM.id == SessionORM.activity_id)
+            .where(SessionORM.id.in_(list(session_ids)))
+        )
+        attached = (
+            base.join(RaceORM, RaceORM.id == ActivityORM.race_id)
+            .join(RaceDayORM, RaceDayORM.id == RaceORM.race_day_id)
+            .where(RaceDayORM.regatta_id.is_not(None))
+        )
+        entered = (
+            base.join(RegattaEntryORM, RegattaEntryORM.boat_id == SessionORM.boat_id)
+            .join(RaceDayORM, RaceDayORM.regatta_id == RegattaEntryORM.regatta_id)
+            .where(ActivityORM.type == "solo")
+        )
+        with self.Session() as s:
+            return [dict(row._mapping, via=via)
+                    for via, query in (("race", attached), ("entry", entered))
+                    for row in s.execute(query)]
 
     # --- results (one row per race+boat) ---
 
