@@ -1,0 +1,2163 @@
+{
+ "topics": [
+  {
+   "icon": "wind",
+   "title": {
+    "it": "Vento e andature",
+    "en": "Wind and points of sail"
+   },
+   "description": {
+    "it": "Da dove arriva il vento e come ci si naviga.",
+    "en": "Where the wind comes from and how to sail it."
+   },
+   "questions": [
+    {
+     "it": {
+      "prompt": "Quale andatura è la più vicina alla direzione del vento?",
+      "options": [
+       "Bolina",
+       "Traverso",
+       "Gran lasco"
+      ],
+      "explanation": "Di bolina si risale il vento: è il massimo che una barca a vela riesce a stringere."
+     },
+     "en": {
+      "prompt": "Which point of sail is closest to the wind?",
+      "options": [
+       "Close-hauled",
+       "Beam reach",
+       "Broad reach"
+      ],
+      "explanation": "Close-hauled is how a sailboat works upwind: it can't point any higher."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Si naviga al traverso quando il vento arriva…",
+      "options": [
+       "di fianco, a circa 90° dalla prua",
+       "da poppa",
+       "quasi da prua"
+      ],
+      "explanation": "Al traverso il vento è perpendicolare all'asse della barca."
+     },
+     "en": {
+      "prompt": "You are on a beam reach when the wind comes…",
+      "options": [
+       "from the side, about 90° off the bow",
+       "from astern",
+       "from almost dead ahead"
+      ],
+      "explanation": "On a beam reach the wind is at right angles to the boat."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Che cosa significa essere «mure a dritta»?",
+      "options": [
+       "Il vento arriva dal lato destro",
+       "Il boma è a dritta",
+       "Si sta accostando a destra"
+      ],
+      "explanation": "Le mure indicano il lato da cui arriva il vento; il boma sta di norma dalla parte opposta."
+     },
+     "en": {
+      "prompt": "What does being on starboard tack mean?",
+      "options": [
+       "The wind comes from the right-hand side",
+       "The boom is to starboard",
+       "You are turning to the right"
+      ],
+      "explanation": "The tack is named after the side the wind comes from; the boom is normally on the other side."
+     }
+    },
+    {
+     "it": {
+      "prompt": "«Orzare» vuol dire…",
+      "options": [
+       "portare la prua verso il vento",
+       "allontanare la prua dal vento",
+       "ridurre la superficie velica"
+      ],
+      "explanation": "Si orza avvicinando la prua al vento, si poggia allontanandola."
+     },
+     "en": {
+      "prompt": "To «luff up» means…",
+      "options": [
+       "turning the bow towards the wind",
+       "turning the bow away from the wind",
+       "reducing sail area"
+      ],
+      "explanation": "You luff up towards the wind and bear away from it."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Di bolina, rispetto al vento reale, il vento apparente è…",
+      "options": [
+       "più intenso e più a prua",
+       "più debole e più a poppa",
+       "identico"
+      ],
+      "explanation": "Il vento prodotto dall'avanzamento si somma a quello reale e lo sposta verso prua."
+     },
+     "en": {
+      "prompt": "Close-hauled, the apparent wind compared with the true wind is…",
+      "options": [
+       "stronger and further forward",
+       "weaker and further aft",
+       "the same"
+      ],
+      "explanation": "The wind made by your own motion adds to the true wind and shifts it forward."
+     }
+    },
+    {
+     "it": {
+      "prompt": "La brezza di mare, in una tipica giornata estiva di sole, soffia…",
+      "options": [
+       "dal mare verso terra, di giorno",
+       "da terra verso il mare, di giorno",
+       "solo di notte"
+      ],
+      "explanation": "La terra si scalda più del mare, l'aria sale e richiama aria fresca dall'acqua."
+     },
+     "en": {
+      "prompt": "On a typical sunny summer day, the sea breeze blows…",
+      "options": [
+       "from sea to land, during the day",
+       "from land to sea, during the day",
+       "only at night"
+      ],
+      "explanation": "Land heats faster than water; warm air rises and draws cooler air in from the sea."
+     }
+    },
+    {
+     "it": {
+      "prompt": "I filetti sul fiocco sono entrambi stesi verso poppa. Cosa ti dicono?",
+      "options": [
+       "La vela è regolata bene per quella rotta",
+       "La vela è troppo lascata",
+       "Stai per strambare"
+      ],
+      "explanation": "Filetti paralleli indicano flusso attaccato sui due lati della vela."
+     },
+     "en": {
+      "prompt": "Both jib telltales are streaming aft. What does that tell you?",
+      "options": [
+       "The sail is well trimmed for that course",
+       "The sail is eased too far",
+       "You are about to gybe"
+      ],
+      "explanation": "Parallel telltales mean the flow is attached on both sides of the sail."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Di bolina il filetto sopravvento del fiocco si alza e sfarfalla. Cosa fai?",
+      "options": [
+       "Poggio un poco (o cazzo il fiocco)",
+       "Orzo ancora",
+       "Lasco tutta la randa"
+      ],
+      "explanation": "Il filetto sopravvento che si alza segnala che stai stringendo troppo per quella regolazione."
+     },
+     "en": {
+      "prompt": "Close-hauled, the windward jib telltale lifts and flutters. What do you do?",
+      "options": [
+       "Bear away a little (or sheet the jib in)",
+       "Luff up more",
+       "Let the mainsheet right off"
+      ],
+      "explanation": "A lifting windward telltale means you are pointing too high for that trim."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Che cos'è la zona dei «rifiuti» di una barca?",
+      "options": [
+       "L'aria disturbata sottovento alle sue vele",
+       "La scia che lascia a poppa",
+       "L'area di tre lunghezze attorno a una boa"
+      ],
+      "explanation": "Le vele rallentano e sporcano il vento: chi sta nella loro ombra perde velocità."
+     },
+     "en": {
+      "prompt": "What is a boat's wind shadow?",
+      "options": [
+       "The disturbed air to leeward of its sails",
+       "The wake it leaves astern",
+       "The three-length area around a mark"
+      ],
+      "explanation": "Sails slow and disturb the wind: whoever sits in that shadow loses speed."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Di bolina il vento gira e sei costretto a poggiare: è uno «scarso». In regata di solito conviene…",
+      "options": [
+       "virare",
+       "ammainare il fiocco",
+       "proseguire senza cambiare nulla fino alla layline"
+      ],
+      "explanation": "Sullo scarso l'altro bordo è diventato quello favorevole: virando guadagni verso il vento."
+     },
+     "en": {
+      "prompt": "Upwind the wind shifts and forces you to bear away: you've been headed. In a race it usually pays to…",
+      "options": [
+       "tack",
+       "drop the jib",
+       "carry on unchanged to the layline"
+      ],
+      "explanation": "After a header the other tack is the favoured one: tacking gains you ground to windward."
+     }
+    }
+   ]
+  },
+  {
+   "icon": "maneuver",
+   "title": {
+    "it": "Manovre e regolazioni",
+    "en": "Manoeuvres and trim"
+   },
+   "description": {
+    "it": "Virate, strambate e come tenere la barca in assetto.",
+    "en": "Tacks, gybes and keeping the boat balanced."
+   },
+   "questions": [
+    {
+     "it": {
+      "prompt": "Nella virata, quale parte della barca passa attraverso il vento?",
+      "options": [
+       "La prua",
+       "La poppa",
+       "Nessuna: cambia solo la rotta"
+      ],
+      "explanation": "In virata la prua attraversa il letto del vento; nella strambata lo fa la poppa."
+     },
+     "en": {
+      "prompt": "In a tack, which end of the boat passes through the wind?",
+      "options": [
+       "The bow",
+       "The stern",
+       "Neither: only the course changes"
+      ],
+      "explanation": "In a tack the bow crosses the wind; in a gybe the stern does."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Perché la strambata va eseguita con più attenzione della virata?",
+      "options": [
+       "Il boma attraversa la barca di colpo e con forza",
+       "La barca si ferma sempre",
+       "Bisogna ammainare la randa"
+      ],
+      "explanation": "La randa resta piena fino all'ultimo e il boma passa veloce da un lato all'altro."
+     },
+     "en": {
+      "prompt": "Why does a gybe need more care than a tack?",
+      "options": [
+       "The boom swings across suddenly and with force",
+       "The boat always stops",
+       "The mainsail has to be lowered"
+      ],
+      "explanation": "The mainsail stays full until the last moment, then the boom flies across."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Arriva una raffica di bolina e la barca sbanda troppo. Qual è la prima risposta?",
+      "options": [
+       "Lascare la randa (ed eventualmente orzare un poco)",
+       "Cazzare la randa",
+       "Sedersi sottovento"
+      ],
+      "explanation": "Lascando si scarica pressione dalla vela; l'equipaggio intanto si sporge sopravvento."
+     },
+     "en": {
+      "prompt": "A gust hits upwind and the boat heels too much. What's the first response?",
+      "options": [
+       "Ease the mainsheet (and if needed luff slightly)",
+       "Sheet the main in",
+       "Sit to leeward"
+      ],
+      "explanation": "Easing spills pressure from the sail while the crew hikes to windward."
+     }
+    },
+    {
+     "it": {
+      "prompt": "A cosa serve prendere una mano di terzaroli?",
+      "options": [
+       "Ridurre la superficie della randa",
+       "Stringere meglio il vento con poco vento",
+       "Bloccare il timone"
+      ],
+      "explanation": "Con vento forte meno tela significa meno sbandamento e più controllo."
+     },
+     "en": {
+      "prompt": "What does putting in a reef do?",
+      "options": [
+       "Reduces the mainsail area",
+       "Helps you point higher in light air",
+       "Locks the rudder"
+      ],
+      "explanation": "In strong wind less sail means less heel and more control."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Su una deriva, di bolina la deriva mobile va di norma…",
+      "options": [
+       "tutta abbassata",
+       "tutta alzata",
+       "tolta dalla scassa"
+      ],
+      "explanation": "La deriva contrasta lo scarroccio, massimo proprio di bolina."
+     },
+     "en": {
+      "prompt": "On a dinghy, upwind the centreboard is normally…",
+      "options": [
+       "fully down",
+       "fully up",
+       "taken out of its case"
+      ],
+      "explanation": "The centreboard resists leeway, which is greatest when close-hauled."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Sei fermo prua al vento e la barca non risponde al timone. Cosa aiuta di più?",
+      "options": [
+       "Mettere il fiocco a collo per far girare la prua",
+       "Cazzare forte la randa",
+       "Alzare completamente il timone"
+      ],
+      "explanation": "Il fiocco a collo spinge la prua da un lato e fa ripartire la barca."
+     },
+     "en": {
+      "prompt": "You're stuck head to wind and the boat won't answer the helm. What helps most?",
+      "options": [
+       "Backing the jib to push the bow round",
+       "Sheeting the main hard in",
+       "Lifting the rudder right out"
+      ],
+      "explanation": "A backed jib pushes the bow to one side so the boat can get going again."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Che cosa si ottiene mettendosi «alla panna»?",
+      "options": [
+       "La barca resta quasi ferma e stabile",
+       "La massima velocità al lasco",
+       "Una virata più rapida"
+      ],
+      "explanation": "Con fiocco a collo, randa lascata e timone all'orza le spinte si compensano."
+     },
+     "en": {
+      "prompt": "What do you achieve by heaving to?",
+      "options": [
+       "The boat sits almost still and steady",
+       "Maximum speed on a reach",
+       "A quicker tack"
+      ],
+      "explanation": "With the jib backed, the main eased and the helm to windward the forces cancel out."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Con vento forte, come conviene regolare la forma della randa?",
+      "options": [
+       "Più piatta, tesando base e inferitura",
+       "Più grassa, mollando tutto",
+       "Non cambia nulla"
+      ],
+      "explanation": "Una vela magra genera meno forza sbandante; con poco vento serve invece più grasso."
+     },
+     "en": {
+      "prompt": "In strong wind, how should the mainsail be shaped?",
+      "options": [
+       "Flatter, with more foot and luff tension",
+       "Fuller, with everything eased",
+       "It makes no difference"
+      ],
+      "explanation": "A flat sail produces less heeling force; light air calls for a fuller one."
+     }
+    },
+    {
+     "it": {
+      "prompt": "In poppa piena il vento passa dallo stesso lato del boma. Qual è il rischio?",
+      "options": [
+       "Una strambata involontaria",
+       "Di bloccarsi prua al vento",
+       "Di aumentare lo scarroccio"
+      ],
+      "explanation": "Navigando «sulle mure sbagliate» il vento può prendere la randa da dietro e lanciare il boma."
+     },
+     "en": {
+      "prompt": "Running by the lee, the wind comes from the same side as the boom. What's the risk?",
+      "options": [
+       "An accidental gybe",
+       "Getting stuck head to wind",
+       "More leeway"
+      ],
+      "explanation": "By the lee the wind can get behind the mainsail and throw the boom across."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Prima di virare il timoniere deve soprattutto…",
+      "options": [
+       "avvisare l'equipaggio e controllare che l'acqua sia libera",
+       "lascare completamente le scotte",
+       "alzare la deriva"
+      ],
+      "explanation": "Il classico «pronti a virare?» evita sorprese; uno sguardo sopravvento evita collisioni."
+     },
+     "en": {
+      "prompt": "Before tacking, the helm should above all…",
+      "options": [
+       "warn the crew and check the water is clear",
+       "let both sheets fly",
+       "raise the centreboard"
+      ],
+      "explanation": "The usual «ready about?» avoids surprises; a look around avoids collisions."
+     }
+    }
+   ]
+  },
+  {
+   "icon": "boat",
+   "title": {
+    "it": "La barca",
+    "en": "The boat"
+   },
+   "description": {
+    "it": "I nomi giusti delle parti e delle cime.",
+    "en": "The right names for parts and lines."
+   },
+   "questions": [
+    {
+     "it": {
+      "prompt": "Qual è il lato «di dritta» guardando verso prua?",
+      "options": [
+       "Il destro",
+       "Il sinistro",
+       "Quello sopravvento"
+      ],
+      "explanation": "Dritta e sinistra si riferiscono alla barca, non al vento."
+     },
+     "en": {
+      "prompt": "Looking forward, which is the starboard side?",
+      "options": [
+       "The right",
+       "The left",
+       "The windward one"
+      ],
+      "explanation": "Starboard and port belong to the boat, not to the wind."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Come si chiama l'asta orizzontale che regge la base della randa?",
+      "options": [
+       "Boma",
+       "Tangone",
+       "Strallo"
+      ],
+      "explanation": "Il boma è incernierato all'albero; il tangone serve invece alle vele di prua."
+     },
+     "en": {
+      "prompt": "What is the horizontal spar along the foot of the mainsail?",
+      "options": [
+       "Boom",
+       "Spinnaker pole",
+       "Forestay"
+      ],
+      "explanation": "The boom is hinged on the mast; the pole is for headsails."
+     }
+    },
+    {
+     "it": {
+      "prompt": "La cima che serve a issare una vela è la…",
+      "options": [
+       "drizza",
+       "scotta",
+       "borosa"
+      ],
+      "explanation": "La drizza issa, la scotta regola la vela rispetto al vento, la borosa serve ai terzaroli."
+     },
+     "en": {
+      "prompt": "The line that hoists a sail is the…",
+      "options": [
+       "halyard",
+       "sheet",
+       "reefing line"
+      ],
+      "explanation": "The halyard hoists, the sheet trims, the reefing line takes in a reef."
+     }
+    },
+    {
+     "it": {
+      "prompt": "E la cima che regola l'angolo della vela rispetto al vento?",
+      "options": [
+       "Scotta",
+       "Drizza",
+       "Sartia"
+      ],
+      "explanation": "Cazzando o lascando la scotta si apre e si chiude la vela."
+     },
+     "en": {
+      "prompt": "And the line that sets a sail's angle to the wind?",
+      "options": [
+       "Sheet",
+       "Halyard",
+       "Shroud"
+      ],
+      "explanation": "Sheeting in or easing closes and opens the sail."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Le sartie sono…",
+      "options": [
+       "i cavi che sostengono l'albero sui fianchi",
+       "le stecche della randa",
+       "le cime d'ormeggio"
+      ],
+      "explanation": "Con lo strallo a prua (e il paterazzo a poppa) formano il sartiame fisso."
+     },
+     "en": {
+      "prompt": "Shrouds are…",
+      "options": [
+       "the wires holding the mast from the sides",
+       "the mainsail battens",
+       "the mooring lines"
+      ],
+      "explanation": "With the forestay (and backstay) they make up the standing rigging."
+     }
+    },
+    {
+     "it": {
+      "prompt": "A che cosa serve principalmente il vang?",
+      "options": [
+       "A impedire al boma di alzarsi",
+       "A issare il fiocco",
+       "A svuotare il pozzetto"
+      ],
+      "explanation": "Il vang controlla la tensione della balumina, soprattutto nelle andature portanti."
+     },
+     "en": {
+      "prompt": "What is the kicker (vang) mainly for?",
+      "options": [
+       "Stopping the boom from rising",
+       "Hoisting the jib",
+       "Draining the cockpit"
+      ],
+      "explanation": "The vang controls leech tension, especially off the wind."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Il bordo di una vela rivolto a poppa si chiama…",
+      "options": [
+       "balumina",
+       "inferitura",
+       "base"
+      ],
+      "explanation": "L'inferitura è il bordo prodiero, la base quello inferiore."
+     },
+     "en": {
+      "prompt": "The aft edge of a sail is called the…",
+      "options": [
+       "leech",
+       "luff",
+       "foot"
+      ],
+      "explanation": "The luff is the forward edge and the foot the bottom one."
+     }
+    },
+    {
+     "it": {
+      "prompt": "La vela triangolare a prua dell'albero è di solito…",
+      "options": [
+       "il fiocco",
+       "la randa",
+       "la mezzana"
+      ],
+      "explanation": "La randa è inferita sull'albero; il fiocco (o genoa) lavora davanti."
+     },
+     "en": {
+      "prompt": "The triangular sail forward of the mast is usually the…",
+      "options": [
+       "jib",
+       "mainsail",
+       "mizzen"
+      ],
+      "explanation": "The mainsail sits on the mast; the jib (or genoa) works in front of it."
+     }
+    },
+    {
+     "it": {
+      "prompt": "A che cosa serve il cunningham?",
+      "options": [
+       "A tendere l'inferitura della randa",
+       "A regolare il timone",
+       "A fissare l'ancora"
+      ],
+      "explanation": "Tesandolo il grasso della vela si sposta in avanti, utile quando il vento rinforza."
+     },
+     "en": {
+      "prompt": "What does the cunningham do?",
+      "options": [
+       "Tensions the mainsail luff",
+       "Adjusts the rudder",
+       "Secures the anchor"
+      ],
+      "explanation": "Pulling it moves the draft forward, useful as the breeze builds."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Il comando che il timoniere tiene in mano per muovere il timone su una deriva è la…",
+      "options": [
+       "barra (con lo stick)",
+       "chiglia",
+       "galloccia"
+      ],
+      "explanation": "La barra aziona la pala; lo stick ne è la prolunga per timonare sporgendosi."
+     },
+     "en": {
+      "prompt": "On a dinghy the helm steers the rudder with the…",
+      "options": [
+       "tiller (and its extension)",
+       "keel",
+       "cleat"
+      ],
+      "explanation": "The tiller moves the blade; the extension lets you steer while hiking."
+     }
+    }
+   ]
+  },
+  {
+   "icon": "rules",
+   "title": {
+    "it": "Precedenze",
+    "en": "Right of way"
+   },
+   "description": {
+    "it": "Chi deve tenersi discosto quando due barche si incontrano.",
+    "en": "Who keeps clear when two boats meet."
+   },
+   "questions": [
+    {
+     "it": {
+      "prompt": "Due barche su mure opposte: chi deve tenersi discosta?",
+      "options": [
+       "Quella mure a sinistra",
+       "Quella mure a dritta",
+       "Quella sopravvento"
+      ],
+      "explanation": "Mure a sinistra cede sempre il passo a mure a dritta."
+     },
+     "en": {
+      "prompt": "Two boats on opposite tacks: who must keep clear?",
+      "options": [
+       "The one on port tack",
+       "The one on starboard tack",
+       "The windward one"
+      ],
+      "explanation": "Port gives way to starboard."
+     },
+     "source_ref": "RRS 10"
+    },
+    {
+     "it": {
+      "prompt": "Stesse mure, barche ingaggiate: chi si tiene discosta?",
+      "options": [
+       "La barca sopravvento",
+       "La barca sottovento",
+       "La più piccola"
+      ],
+      "explanation": "Chi è sopravvento ha più libertà di manovra e deve lasciare spazio."
+     },
+     "en": {
+      "prompt": "Same tack, overlapped: who keeps clear?",
+      "options": [
+       "The windward boat",
+       "The leeward boat",
+       "The smaller boat"
+      ],
+      "explanation": "The windward boat gives way to the leeward one."
+     },
+     "source_ref": "RRS 11"
+    },
+    {
+     "it": {
+      "prompt": "Stesse mure, non ingaggiate: chi si tiene discosta?",
+      "options": [
+       "La barca libera dalla poppa, cioè quella dietro",
+       "La barca davanti",
+       "Quella più veloce a prescindere"
+      ],
+      "explanation": "Chi segue deve evitare chi precede."
+     },
+     "en": {
+      "prompt": "Same tack, not overlapped: who keeps clear?",
+      "options": [
+       "The boat clear astern",
+       "The boat ahead",
+       "Whichever is faster"
+      ],
+      "explanation": "The boat behind keeps clear of the one ahead."
+     },
+     "source_ref": "RRS 12"
+    },
+    {
+     "it": {
+      "prompt": "Mentre stai virando, dopo aver passato la prua al vento e finché non sei di bolina…",
+      "options": [
+       "devi tenerti discosto dalle altre barche",
+       "hai diritto di rotta",
+       "vale solo la regola sopravvento/sottovento"
+      ],
+      "explanation": "Chi sta virando non può pretendere precedenza finché non ha completato la manovra."
+     },
+     "en": {
+      "prompt": "While tacking, after head to wind and until you are close-hauled, you…",
+      "options": [
+       "must keep clear of other boats",
+       "have right of way",
+       "are only under the windward/leeward rule"
+      ],
+      "explanation": "A tacking boat can't claim right of way until the manoeuvre is complete."
+     },
+     "source_ref": "RRS 13"
+    },
+    {
+     "it": {
+      "prompt": "Hai diritto di rotta ma un contatto sta per avvenire. Cosa dice il regolamento?",
+      "options": [
+       "Devi evitarlo, se ragionevolmente possibile",
+       "Puoi proseguire: la colpa è dell'altro",
+       "Devi ritirarti"
+      ],
+      "explanation": "Il diritto di rotta non è un diritto di urto: quando è chiaro che l'altro non si tiene discosto, si interviene."
+     },
+     "en": {
+      "prompt": "You have right of way but contact is about to happen. What do the rules say?",
+      "options": [
+       "You must avoid it if reasonably possible",
+       "You may carry on: it's their fault",
+       "You must retire"
+      ],
+      "explanation": "Right of way is no licence to collide: once it's clear the other isn't keeping clear, act."
+     },
+     "source_ref": "RRS 14"
+    },
+    {
+     "it": {
+      "prompt": "Quando acquisisci il diritto di rotta (non per azione dell'altro) devi…",
+      "options": [
+       "dare inizialmente all'altra barca lo spazio per tenersi discosta",
+       "mantenere la rotta per almeno un minuto",
+       "avvisare il comitato"
+      ],
+      "explanation": "L'altro deve avere il tempo materiale di reagire."
+     },
+     "en": {
+      "prompt": "When you gain right of way (not through the other's actions) you must…",
+      "options": [
+       "initially give the other boat room to keep clear",
+       "hold your course for at least a minute",
+       "notify the race committee"
+      ],
+      "explanation": "The other boat needs a real chance to react."
+     },
+     "source_ref": "RRS 15"
+    },
+    {
+     "it": {
+      "prompt": "Sei sottovento e vuoi orzare verso chi sta sopravvento. Puoi?",
+      "options": [
+       "Sì, ma dandogli spazio per tenersi discosto",
+       "Sì, anche di scatto",
+       "No, mai"
+      ],
+      "explanation": "Chi ha diritto di rotta e cambia rotta deve lasciare spazio per rispondere."
+     },
+     "en": {
+      "prompt": "You are the leeward boat and want to luff the windward one. May you?",
+      "options": [
+       "Yes, while giving them room to keep clear",
+       "Yes, as sharply as you like",
+       "No, never"
+      ],
+      "explanation": "A right-of-way boat that changes course must leave room to respond."
+     },
+     "source_ref": "RRS 16.1"
+    },
+    {
+     "it": {
+      "prompt": "Quanto è grande la «zona» attorno a una boa?",
+      "options": [
+       "Tre lunghezze di scafo",
+       "Una lunghezza di scafo",
+       "Dieci metri per tutte le barche"
+      ],
+      "explanation": "Si misura con la lunghezza della barca più vicina alla boa."
+     },
+     "en": {
+      "prompt": "How big is the zone around a mark?",
+      "options": [
+       "Three hull lengths",
+       "One hull length",
+       "Ten metres for every boat"
+      ],
+      "explanation": "It's measured with the length of the boat nearer the mark."
+     },
+     "source_ref": "RRS, definizione di Zona"
+    },
+    {
+     "it": {
+      "prompt": "Due barche ingaggiate entrano nella zona di una boa. Chi deve dare spazio alla boa?",
+      "options": [
+       "Quella esterna a quella interna",
+       "Quella interna a quella esterna",
+       "Nessuna delle due"
+      ],
+      "explanation": "Conta la situazione nel momento in cui la prima raggiunge la zona."
+     },
+     "en": {
+      "prompt": "Two overlapped boats reach a mark's zone. Who gives mark-room?",
+      "options": [
+       "The outside boat to the inside one",
+       "The inside boat to the outside one",
+       "Neither"
+      ],
+      "explanation": "What counts is the picture when the first of them reaches the zone."
+     },
+     "source_ref": "RRS 18.2(a)"
+    },
+    {
+     "it": {
+      "prompt": "Di bolina, due barche su mure opposte arrivano alla boa. Si applica la regola dello spazio alla boa?",
+      "options": [
+       "No, valgono le precedenze normali",
+       "Sì, sempre",
+       "Solo se la boa si lascia a sinistra"
+      ],
+      "explanation": "In bolina su mure opposte la regola 18 non si applica: mure a sinistra si tiene discosta."
+     },
+     "en": {
+      "prompt": "Upwind, two boats on opposite tacks arrive at the mark. Does mark-room apply?",
+      "options": [
+       "No, the normal right-of-way rules do",
+       "Yes, always",
+       "Only for port-rounding marks"
+      ],
+      "explanation": "On a beat, rule 18 doesn't apply between opposite tacks: port keeps clear."
+     },
+     "source_ref": "RRS 18.1(a)"
+    },
+    {
+     "it": {
+      "prompt": "Che cosa si chiama quando, di bolina, stai per finire su un ostacolo e un'altra barca ti impedisce di virare?",
+      "options": [
+       "«Spazio per virare!»",
+       "«Acqua!» e si vira comunque",
+       "«Protesto!»"
+      ],
+      "explanation": "L'altra deve rispondere virando oppure replicando subito «vira tu» e dandoti spazio."
+     },
+     "en": {
+      "prompt": "Close-hauled, nearing an obstruction, another boat stops you tacking. What do you hail?",
+      "options": [
+       "«Room to tack!»",
+       "«Water!», then tack regardless",
+       "«Protest!»"
+      ],
+      "explanation": "The hailed boat must tack, or reply «you tack» and give you room."
+     },
+     "source_ref": "RRS 20"
+    },
+    {
+     "it": {
+      "prompt": "Le due barche in figura si incrociano su mure opposte. Chi deve dare la precedenza?",
+      "options": [
+       "La barca A",
+       "La barca B",
+       "Chi arriva per prima al punto d'incrocio"
+      ],
+      "explanation": "Il vento arriva da prua: la barca A ha il vento a destra (mure a dritta), la B a sinistra (mure a sinistra). Mure a sinistra cede il passo."
+     },
+     "en": {
+      "prompt": "The two boats in the diagram cross on opposite tacks. Who must keep clear?",
+      "options": [
+       "Boat A",
+       "Boat B",
+       "Whoever reaches the crossing point first"
+      ],
+      "explanation": "The wind comes from ahead: boat A has it on the right (starboard tack), boat B on the left (port tack). Port keeps clear."
+     },
+     "figure": {
+      "alt_it": "Vento dall'alto. La barca A, a destra, naviga verso l'alto a sinistra con il vento sul lato destro. La barca B, a sinistra, naviga verso l'alto a destra con il vento sul lato sinistro. Le rotte si incrociano al centro.",
+      "alt_en": "Wind from the top. Boat A, on the right, sails up and to the left with the wind on its right side. Boat B, on the left, sails up and to the right with the wind on its left side. Their courses cross in the middle.",
+      "wind_from": 0,
+      "boats": [
+       {
+        "x": 65,
+        "y": 50,
+        "heading": 315,
+        "tone": "a",
+        "label": "A"
+       },
+       {
+        "x": 30,
+        "y": 55,
+        "heading": 45,
+        "tone": "b",
+        "label": "B"
+       }
+      ],
+      "paths": [
+       {
+        "points": [
+         [
+          65,
+          50
+         ],
+         [
+          50,
+          35
+         ]
+        ],
+        "tone": "a",
+        "dashed": true
+       },
+       {
+        "points": [
+         [
+          30,
+          55
+         ],
+         [
+          50,
+          35
+         ]
+        ],
+        "tone": "b",
+        "dashed": true
+       }
+      ]
+     },
+     "source_ref": "RRS 10"
+    }
+   ]
+  },
+  {
+   "icon": "race",
+   "title": {
+    "it": "In regata",
+    "en": "Racing"
+   },
+   "description": {
+    "it": "Partenza, segnali, penalità.",
+    "en": "Starts, signals and penalties."
+   },
+   "questions": [
+    {
+     "it": {
+      "prompt": "Con la sequenza standard, il segnale di avviso viene dato…",
+      "options": [
+       "5 minuti prima della partenza",
+       "10 minuti prima della partenza",
+       "1 minuto prima della partenza"
+      ],
+      "explanation": "Avviso a 5, preparatorio a 4, ultimo minuto a 1, partenza a 0."
+     },
+     "en": {
+      "prompt": "In the standard sequence the warning signal is made…",
+      "options": [
+       "5 minutes before the start",
+       "10 minutes before the start",
+       "1 minute before the start"
+      ],
+      "explanation": "Warning at 5, preparatory at 4, one-minute at 1, start at 0."
+     },
+     "source_ref": "RRS 26"
+    },
+    {
+     "it": {
+      "prompt": "Se il segnale sonoro di partenza non si sente, che cosa fa fede?",
+      "options": [
+       "Il segnale visivo (la bandiera)",
+       "Il primo colpo che si sente",
+       "L'orologio del vicino"
+      ],
+      "explanation": "I tempi si prendono dalle bandiere; la mancanza del suono è ignorata."
+     },
+     "en": {
+      "prompt": "If you don't hear the sound signal, what counts?",
+      "options": [
+       "The visual signal (the flag)",
+       "The first sound you do hear",
+       "Your neighbour's watch"
+      ],
+      "explanation": "Times are taken from the flags; a missing sound is disregarded."
+     },
+     "source_ref": "RRS 26"
+    },
+    {
+     "it": {
+      "prompt": "Il comitato espone la bandiera X con un suono subito dopo la partenza. Significa…",
+      "options": [
+       "richiamo individuale: qualcuno è partito in anticipo",
+       "richiamo generale: si ripete per tutti",
+       "percorso ridotto"
+      ],
+      "explanation": "Chi era oltre la linea deve tornare completamente sul lato di pre-partenza."
+     },
+     "en": {
+      "prompt": "The committee flies flag X with one sound right after the start. It means…",
+      "options": [
+       "individual recall: someone was over early",
+       "general recall: everyone restarts",
+       "shortened course"
+      ],
+      "explanation": "Boats that were over must return completely to the pre-start side."
+     },
+     "source_ref": "RRS 29.1"
+    },
+    {
+     "it": {
+      "prompt": "Quale segnale indica il richiamo generale?",
+      "options": [
+       "Primo ripetitore con due suoni",
+       "Bandiera X con un suono",
+       "Bandiera S con due suoni"
+      ],
+      "explanation": "Si usa quando il comitato non riesce a identificare chi è partito in anticipo."
+     },
+     "en": {
+      "prompt": "Which signal means a general recall?",
+      "options": [
+       "First substitute with two sounds",
+       "Flag X with one sound",
+       "Flag S with two sounds"
+      ],
+      "explanation": "Used when the committee can't tell which boats were over."
+     },
+     "source_ref": "RRS 29.2"
+    },
+    {
+     "it": {
+      "prompt": "Con la bandiera nera esposta, chi viene trovato nel triangolo di partenza nell'ultimo minuto…",
+      "options": [
+       "è squalificato senza udienza",
+       "deve solo rientrare e ripartire",
+       "prende un giro di penalità"
+      ],
+      "explanation": "È la penalità di partenza più severa: vale anche se la partenza viene ripetuta."
+     },
+     "en": {
+      "prompt": "Under the black flag, a boat found in the start triangle in the last minute…",
+      "options": [
+       "is disqualified without a hearing",
+       "just goes back and restarts",
+       "takes a one-turn penalty"
+      ],
+      "explanation": "It's the harshest start penalty: it applies even if the race is restarted."
+     },
+     "source_ref": "RRS 30.4"
+    },
+    {
+     "it": {
+      "prompt": "Hai toccato una boa. Che penalità esegui?",
+      "options": [
+       "Un giro: una virata e un'abbattuta",
+       "Due giri",
+       "Nessuna, se non hai guadagnato"
+      ],
+      "explanation": "Ci si porta ben lontani dalle altre barche appena possibile e si compie il giro."
+     },
+     "en": {
+      "prompt": "You've touched a mark. What penalty do you take?",
+      "options": [
+       "One turn: one tack and one gybe",
+       "Two turns",
+       "None, if you gained nothing"
+      ],
+      "explanation": "Get well clear of other boats as soon as possible and take the turn."
+     },
+     "source_ref": "RRS 31, 44"
+    },
+    {
+     "it": {
+      "prompt": "Hai infranto una regola di precedenza (senza danni gravi). La penalità normale è…",
+      "options": [
+       "due giri",
+       "un giro",
+       "il ritiro"
+      ],
+      "explanation": "Salvo diversa indicazione del bando o delle istruzioni: due giri nella stessa direzione."
+     },
+     "en": {
+      "prompt": "You broke a right-of-way rule (no serious damage). The standard penalty is…",
+      "options": [
+       "two turns",
+       "one turn",
+       "retiring"
+      ],
+      "explanation": "Unless the notice of race or sailing instructions say otherwise: two turns the same way."
+     },
+     "source_ref": "RRS 44"
+    },
+    {
+     "it": {
+      "prompt": "Il comitato espone la bandiera Y con un suono. Devi…",
+      "options": [
+       "indossare il dispositivo di galleggiamento",
+       "rientrare a terra",
+       "ridurre la velatura"
+      ],
+      "explanation": "La Y rende obbligatorio indossare l'aiuto al galleggiamento."
+     },
+     "en": {
+      "prompt": "The committee flies flag Y with one sound. You must…",
+      "options": [
+       "wear your personal flotation device",
+       "head ashore",
+       "reduce sail"
+      ],
+      "explanation": "Flag Y makes wearing a PFD compulsory."
+     },
+     "source_ref": "RRS 40"
+    },
+    {
+     "it": {
+      "prompt": "Che cosa significa la bandiera N con tre suoni?",
+      "options": [
+       "La prova è interrotta",
+       "La partenza è rinviata di un minuto",
+       "Percorso ridotto"
+      ],
+      "explanation": "N interrompe la prova; l'Intelligenza (AP) la differisce; la S riduce il percorso."
+     },
+     "en": {
+      "prompt": "What does flag N with three sounds mean?",
+      "options": [
+       "The race is abandoned",
+       "The start is delayed by one minute",
+       "Shortened course"
+      ],
+      "explanation": "N abandons; AP postpones; S shortens the course."
+     },
+     "source_ref": "RRS 32"
+    },
+    {
+     "it": {
+      "prompt": "Pompare ripetutamente le vele per spingere la barca in condizioni normali è…",
+      "options": [
+       "vietato",
+       "sempre consentito",
+       "consentito solo di bolina"
+      ],
+      "explanation": "Si regata usando vento e acqua: sono ammesse eccezioni precise, per esempio per partire in planata."
+     },
+     "en": {
+      "prompt": "Repeatedly pumping the sails to drive the boat in normal conditions is…",
+      "options": [
+       "prohibited",
+       "always allowed",
+       "allowed only upwind"
+      ],
+      "explanation": "You race on wind and water alone, with precise exceptions such as to start planing."
+     },
+     "source_ref": "RRS 42"
+    },
+    {
+     "it": {
+      "prompt": "Il vento arriva come in figura. Quale estremo della linea di partenza è favorito?",
+      "options": [
+       "Il B, a destra",
+       "L'A, a sinistra",
+       "Sono equivalenti"
+      ],
+      "explanation": "L'estremo più avanzato verso il vento accorcia la strada fino alla prima boa. Con il vento da destra rispetto alla perpendicolare della linea, è il B."
+     },
+     "en": {
+      "prompt": "The wind comes as in the diagram. Which end of the start line is favoured?",
+      "options": [
+       "B, on the right",
+       "A, on the left",
+       "They are equivalent"
+      ],
+      "explanation": "The end further up to windward shortens the way to the first mark. With the wind coming from the right of the line's perpendicular, that is B."
+     },
+     "figure": {
+      "alt_it": "Linea di partenza orizzontale tra due boe, A a sinistra e B a destra. Il vento arriva dall'alto, inclinato verso destra di venti gradi.",
+      "alt_en": "A horizontal start line between two marks, A on the left and B on the right. The wind comes from the top, tilted twenty degrees to the right.",
+      "wind_from": 20,
+      "wind_label": "20°",
+      "marks": [
+       {
+        "x": 15,
+        "y": 68,
+        "label": "A"
+       },
+       {
+        "x": 85,
+        "y": 68,
+        "label": "B"
+       }
+      ],
+      "lines": [
+       {
+        "start": [
+         15,
+         68
+        ],
+        "end": [
+         85,
+         68
+        ],
+        "dashed": false,
+        "label": null
+       }
+      ],
+      "boats": [
+       {
+        "x": 50,
+        "y": 82,
+        "heading": 0,
+        "tone": "c",
+        "label": null
+       }
+      ]
+     },
+     "source_ref": "RRS 26"
+    },
+    {
+     "it": {
+      "prompt": "Sei in bolina a mure a dritta, già sulla layline e ancora lontano dalla boa. Il vento ti arriva di 12° più di prua. Cosa succede?",
+      "options": [
+       "Passi sotto la boa: servirà un'altra virata",
+       "Raggiungi la boa con più margine",
+       "Nulla: la layline si sposta con te"
+      ],
+      "explanation": "Un salto di vento che ti scarseggia sposta la layline mentre sei ancora lontano: la boa resta sopravvento alla tua prua e dovrai virare di nuovo. Arrivare presto alla layline toglie la libertà di rispondere ai salti."
+     },
+     "en": {
+      "prompt": "You are close-hauled on starboard tack, already on the layline and still far from the mark. The wind heads you by 12°. What happens?",
+      "options": [
+       "You pass below the mark: another tack is needed",
+       "You reach the mark with room to spare",
+       "Nothing: the layline moves with you"
+      ],
+      "explanation": "A header moves the layline while you are still far away: the mark stays upwind of your bow and you must tack again. Reaching the layline early takes away your freedom to answer the shifts."
+     },
+     "figure": {
+      "alt_it": "Boa di bolina in alto, con due layline tratteggiate a V. Una barca naviga di bolina sulla layline di destra, lontana dalla boa. Il vento è girato di 12 gradi e la sua rotta passa sotto la boa.",
+      "alt_en": "Windward mark at the top with two dashed laylines in a V. A boat sails close-hauled on the right layline, far from the mark. The wind has turned 12 degrees and its course passes below the mark.",
+      "wind_from": 348,
+      "wind_label": "-12°",
+      "marks": [
+       {
+        "x": 50,
+        "y": 14,
+        "label": null
+       }
+      ],
+      "lines": [
+       {
+        "start": [
+         50,
+         14
+        ],
+        "end": [
+         8,
+         56
+        ],
+        "dashed": true,
+        "label": null
+       },
+       {
+        "start": [
+         50,
+         14
+        ],
+        "end": [
+         92,
+         56
+        ],
+        "dashed": true,
+        "label": "layline"
+       }
+      ],
+      "paths": [
+       {
+        "points": [
+         [
+          82,
+          46
+         ],
+         [
+          48,
+          26
+         ]
+        ],
+        "tone": "b",
+        "dashed": true
+       }
+      ],
+      "boats": [
+       {
+        "x": 82,
+        "y": 46,
+        "heading": 303,
+        "tone": "a",
+        "label": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "icon": "safety",
+   "title": {
+    "it": "Sicurezza e meteo",
+    "en": "Safety and weather"
+   },
+   "description": {
+    "it": "Leggere il cielo e sapere cosa fare quando qualcosa va storto.",
+    "en": "Reading the sky and knowing what to do when things go wrong."
+   },
+   "questions": [
+    {
+     "it": {
+      "prompt": "La deriva si è scuffiata e non riesci a raddrizzarla. La cosa più sicura è…",
+      "options": [
+       "restare vicino alla barca e aggrapparti",
+       "nuotare verso riva",
+       "togliere l'aiuto al galleggiamento per muoverti meglio"
+      ],
+      "explanation": "La barca galleggia e si vede molto più di una persona sola in acqua."
+     },
+     "en": {
+      "prompt": "Your dinghy has capsized and you can't right it. The safest thing is to…",
+      "options": [
+       "stay with the boat and hold on",
+       "swim for the shore",
+       "take off your buoyancy aid to move better"
+      ],
+      "explanation": "The boat floats and is far easier to spot than a lone swimmer."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Un componente dell'equipaggio cade in acqua. Qual è la prima cosa da fare?",
+      "options": [
+       "Dare l'allarme, non perderlo di vista e lanciare un galleggiante",
+       "Tuffarsi subito",
+       "Ammainare tutte le vele e aspettare"
+      ],
+      "explanation": "Chi lo vede lo indica con il braccio; intanto si prepara la manovra di recupero."
+     },
+     "en": {
+      "prompt": "A crew member goes overboard. What comes first?",
+      "options": [
+       "Raise the alarm, keep watching them and throw flotation",
+       "Dive in after them",
+       "Drop all sails and wait"
+      ],
+      "explanation": "Someone keeps pointing at them while you set up the recovery."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Quale canale VHF si usa per le chiamate di soccorso?",
+      "options": [
+       "16",
+       "72",
+       "6"
+      ],
+      "explanation": "Il 16 è il canale internazionale di soccorso e chiamata."
+     },
+     "en": {
+      "prompt": "Which VHF channel is used for distress calls?",
+      "options": [
+       "16",
+       "72",
+       "6"
+      ],
+      "explanation": "Channel 16 is the international distress and calling channel."
+     }
+    },
+    {
+     "it": {
+      "prompt": "La parola «Mayday» si usa quando…",
+      "options": [
+       "c'è un pericolo grave e immediato per persone o barca",
+       "si è in ritardo al rientro",
+       "serve un'informazione meteo"
+      ],
+      "explanation": "Per urgenze meno gravi si usa «Pan-pan»."
+     },
+     "en": {
+      "prompt": "«Mayday» is used when…",
+      "options": [
+       "there is grave and imminent danger to people or boat",
+       "you are running late",
+       "you need a weather update"
+      ],
+      "explanation": "Less serious urgencies use «Pan-pan»."
+     }
+    },
+    {
+     "it": {
+      "prompt": "La pressione barometrica scende rapidamente. Di solito indica…",
+      "options": [
+       "un peggioramento in arrivo",
+       "una giornata di calma stabile",
+       "nulla di rilevante"
+      ],
+      "explanation": "Più veloce è il calo, più è probabile vento forte."
+     },
+     "en": {
+      "prompt": "The barometer is falling fast. This usually means…",
+      "options": [
+       "worse weather is on the way",
+       "a stable calm day",
+       "nothing in particular"
+      ],
+      "explanation": "The faster the fall, the likelier a strong blow."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Quale nuvola annuncia temporali e groppi improvvisi?",
+      "options": [
+       "Cumulonembo",
+       "Cirro isolato",
+       "Piccolo cumulo di bel tempo"
+      ],
+      "explanation": "Torreggiante, scura alla base e spesso a incudine: meglio rientrare per tempo."
+     },
+     "en": {
+      "prompt": "Which cloud warns of thunderstorms and sudden squalls?",
+      "options": [
+       "Cumulonimbus",
+       "An isolated cirrus",
+       "A small fair-weather cumulus"
+      ],
+      "explanation": "Towering, dark underneath, often anvil-shaped: head in while there's time."
+     }
+    },
+    {
+     "it": {
+      "prompt": "A quanto corrisponde un nodo?",
+      "options": [
+       "Un miglio nautico all'ora (1,852 km/h)",
+       "Un chilometro all'ora",
+       "Un metro al secondo"
+      ],
+      "explanation": "Il miglio nautico misura 1852 metri."
+     },
+     "en": {
+      "prompt": "What is one knot?",
+      "options": [
+       "One nautical mile per hour (1.852 km/h)",
+       "One kilometre per hour",
+       "One metre per second"
+      ],
+      "explanation": "A nautical mile is 1,852 metres."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Forza 4 della scala Beaufort corrisponde circa a…",
+      "options": [
+       "11–16 nodi",
+       "1–3 nodi",
+       "34–40 nodi"
+      ],
+      "explanation": "È il vento «moderato»: compaiono piccole onde che iniziano a frangere."
+     },
+     "en": {
+      "prompt": "Beaufort force 4 is roughly…",
+      "options": [
+       "11–16 knots",
+       "1–3 knots",
+       "34–40 knots"
+      ],
+      "explanation": "A moderate breeze: small waves with frequent white horses."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Prima di uscire in mare, quale abitudine è più utile?",
+      "options": [
+       "Controllare le previsioni e dire a qualcuno rotta e orario di rientro",
+       "Spegnere il telefono",
+       "Caricare il più possibile la barca"
+      ],
+      "explanation": "Se non rientri, qualcuno sa quando e dove cercarti."
+     },
+     "en": {
+      "prompt": "Before going out, which habit matters most?",
+      "options": [
+       "Check the forecast and tell someone your plan and return time",
+       "Switch your phone off",
+       "Load the boat as much as you can"
+      ],
+      "explanation": "If you don't come back, someone knows when and where to look."
+     }
+    },
+    {
+     "it": {
+      "prompt": "Quando c'è più rischio di ipotermia in una giornata ventosa?",
+      "options": [
+       "Quando si è bagnati ed esposti al vento, anche non in pieno inverno",
+       "Solo con aria sotto zero",
+       "Solo se si cade in acqua"
+      ],
+      "explanation": "Vestiti bagnati e vento sottraggono calore molto in fretta."
+     },
+     "en": {
+      "prompt": "On a windy day, when is hypothermia a risk?",
+      "options": [
+       "Whenever you are wet and exposed to wind, even outside winter",
+       "Only below freezing",
+       "Only if you fall in"
+      ],
+      "explanation": "Wet clothes and wind strip heat very quickly."
+     }
+    }
+   ]
+  }
+ ],
+ "daily": [
+  {
+   "it": {
+    "prompt": "Quale nodo crea un anello che non scorre e si scioglie facilmente anche dopo essere stato in tensione?",
+    "options": [
+     "Gassa d'amante",
+     "Nodo savoia",
+     "Nodo scorsoio"
+    ],
+    "explanation": "La gassa d'amante tiene sotto carico e si slega a mano: è il nodo da avere sempre nelle dita."
+   },
+   "en": {
+    "prompt": "Which knot makes a fixed loop that is easy to untie even after it has been loaded?",
+    "options": [
+     "Bowline",
+     "Figure-eight",
+     "Slip knot"
+    ],
+    "explanation": "The bowline holds under load and unties by hand: the knot to know by heart."
+   }
+  },
+  {
+   "it": {
+    "prompt": "A che cosa serve il nodo savoia in fondo a una scotta?",
+    "options": [
+     "A impedirle di sfilarsi dal bozzello",
+     "A unire due cime",
+     "A fare un anello fisso"
+    ],
+    "explanation": "È un nodo d'arresto: la cima non può uscire dalla puleggia o dal passacavo."
+   },
+   "en": {
+    "prompt": "What is a figure-eight knot at the end of a sheet for?",
+    "options": [
+     "To stop it running out through the block",
+     "To join two lines",
+     "To make a fixed loop"
+    ],
+    "explanation": "It is a stopper knot: the line cannot escape through the pulley or fairlead."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Che cosa vuol dire «abbozzare» una cima?",
+    "options": [
+     "Fermarla con alcuni giri su una bitta o una galloccia",
+     "Tagliarla a misura",
+     "Scioglierla di colpo"
+    ],
+    "explanation": "Si dà volta con giri e un finale ben fatto, così la cima regge e si molla in fretta."
+   },
+   "en": {
+    "prompt": "What does it mean to «make fast» a line to a cleat?",
+    "options": [
+     "Secure it with turns around the cleat",
+     "Cut it to length",
+     "Release it suddenly"
+    ],
+    "explanation": "A few turns and a locking hitch hold the line and still let it off quickly."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Di che cosa si parla quando si dice che un'altra barca è «sopravvento» alla tua?",
+    "options": [
+     "È dal lato da cui arriva il vento",
+     "È dal lato verso cui va il vento",
+     "Ti sta davanti"
+    ],
+    "explanation": "Sopravvento è il lato da cui soffia il vento; sottovento è quello opposto."
+   },
+   "en": {
+    "prompt": "When another boat is «to windward» of you, it is…",
+    "options": [
+     "On the side the wind comes from",
+     "On the side the wind blows toward",
+     "Ahead of you"
+    ],
+    "explanation": "Windward is the side the wind comes from; leeward is the opposite one."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Che cos'è la sentina?",
+    "options": [
+     "La parte più bassa dello scafo, dove si raccoglie l'acqua",
+     "Il ponte di coperta",
+     "Il vano della cuccetta"
+    ],
+    "explanation": "L'acqua che entra in barca finisce lì, ed è dove lavora la pompa di sentina."
+   },
+   "en": {
+    "prompt": "What is the bilge?",
+    "options": [
+     "The lowest part of the hull, where water collects",
+     "The deck",
+     "The bunk space"
+    ],
+    "explanation": "Any water that gets aboard ends up there, and it is where the bilge pump works."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Che cos'è lo scarroccio?",
+    "options": [
+     "Lo spostamento laterale della barca spinta dal vento",
+     "La velocità sul fondo",
+     "L'inclinazione della barca"
+    ],
+    "explanation": "Per questo la rotta seguita sul fondo non coincide con la prua: si compensa con la deriva e il timone."
+   },
+   "en": {
+    "prompt": "What is leeway?",
+    "options": [
+     "The sideways drift of the boat pushed by the wind",
+     "Speed over the ground",
+     "The heel of the boat"
+    ],
+    "explanation": "That is why the track over the ground differs from where the bow points."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Quanti metri vale circa un miglio nautico?",
+    "options": [
+     "1852",
+     "1609",
+     "1000"
+    ],
+    "explanation": "Un miglio nautico è un minuto d'arco di meridiano; un nodo è un miglio nautico all'ora."
+   },
+   "en": {
+    "prompt": "About how many metres is a nautical mile?",
+    "options": [
+     "1852",
+     "1609",
+     "1000"
+    ],
+    "explanation": "A nautical mile is one minute of arc of latitude; a knot is one nautical mile per hour."
+   }
+  },
+  {
+   "it": {
+    "prompt": "A che cosa serve una deriva mobile o una chiglia?",
+    "options": [
+     "A contrastare lo spostamento laterale",
+     "A far girare più in fretta",
+     "A raffreddare il motore"
+    ],
+    "explanation": "Senza un profilo in acqua la barca scivolerebbe di lato invece di avanzare."
+   },
+   "en": {
+    "prompt": "What is a daggerboard or keel for?",
+    "options": [
+     "To resist sideways slip",
+     "To turn faster",
+     "To cool the engine"
+    ],
+    "explanation": "Without a foil in the water the boat would slide sideways instead of going forward."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Dei cirri sottili si infittiscono e si abbassano mentre la pressione scende. Che cosa annunciano di solito?",
+    "options": [
+     "Un peggioramento in arrivo",
+     "Bel tempo stabile",
+     "Nebbia mattutina"
+    ],
+    "explanation": "È la sequenza tipica di un fronte caldo: cirri, cirrostrati, poi nubi basse e pioggia."
+   },
+   "en": {
+    "prompt": "Thin cirrus thickens and lowers while the pressure falls. What does it usually mean?",
+    "options": [
+     "Worse weather on the way",
+     "Settled fair weather",
+     "Morning fog"
+    ],
+    "explanation": "It is the typical sequence of a warm front: cirrus, cirrostratus, then low cloud and rain."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Dopo il passaggio di un fronte freddo, nell'emisfero nord, il vento di solito…",
+    "options": [
+     "Gira in senso orario e rinforza",
+     "Gira in senso antiorario e cala",
+     "Non cambia direzione"
+    ],
+    "explanation": "Il salto di vento è netto, spesso con groppi: conviene ridurre vela prima."
+   },
+   "en": {
+    "prompt": "After a cold front passes, in the northern hemisphere, the wind usually…",
+    "options": [
+     "Veers clockwise and strengthens",
+     "Backs anticlockwise and drops",
+     "Keeps its direction"
+    ],
+    "explanation": "The shift is sharp, often with squalls: better to reduce sail early."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Nel Mediterraneo, da dove soffia il maestrale?",
+    "options": [
+     "Nord-ovest",
+     "Sud-est",
+     "Nord-est"
+    ],
+    "explanation": "Maestrale NW, scirocco SE, bora NE, libeccio SW."
+   },
+   "en": {
+    "prompt": "In the Mediterranean, where does the mistral blow from?",
+    "options": [
+     "North-west",
+     "South-east",
+     "North-east"
+    ],
+    "explanation": "Mistral NW, sirocco SE, bora NE, libeccio SW."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Nell'alto Adriatico la bora soffia da…",
+    "options": [
+     "Nord-est",
+     "Sud-ovest",
+     "Sud-est"
+    ],
+    "explanation": "È un vento freddo e a raffiche violente: a Trieste lo conoscono bene."
+   },
+   "en": {
+    "prompt": "In the northern Adriatic the bora blows from…",
+    "options": [
+     "North-east",
+     "South-west",
+     "South-east"
+    ],
+    "explanation": "It is a cold wind in violent gusts, well known in Trieste."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Che cosa misura la scala Douglas?",
+    "options": [
+     "Lo stato del mare",
+     "La forza del vento",
+     "La visibilità"
+    ],
+    "explanation": "La scala Beaufort misura il vento; la Douglas descrive il mare, da calmo a tempestoso."
+   },
+   "en": {
+    "prompt": "What does the Douglas scale measure?",
+    "options": [
+     "The sea state",
+     "The wind force",
+     "Visibility"
+    ],
+    "explanation": "The Beaufort scale measures wind; the Douglas scale describes the sea."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Che cos'è un groppo?",
+    "options": [
+     "Un aumento improvviso e breve del vento",
+     "Una calma improvvisa",
+     "Una corrente di marea"
+    ],
+    "explanation": "Si vede spesso come una linea scura sull'acqua: arriva in fretta e dura poco."
+   },
+   "en": {
+    "prompt": "What is a squall?",
+    "options": [
+     "A sudden, short increase in wind",
+     "A sudden calm",
+     "A tidal current"
+    ],
+    "explanation": "It often shows as a dark line on the water: it arrives fast and does not last."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Che cosa significa il messaggio radio «Pan-Pan»?",
+    "options": [
+     "Urgenza: c'è un problema ma non un pericolo immediato",
+     "Pericolo di vita imminente",
+     "Prova della radio"
+    ],
+    "explanation": "Mayday è per il pericolo grave e imminente; Pan-Pan per l'urgenza."
+   },
+   "en": {
+    "prompt": "What does the radio call «Pan-Pan» mean?",
+    "options": [
+     "Urgency: a problem, but no immediate danger",
+     "Imminent danger to life",
+     "A radio check"
+    ],
+    "explanation": "Mayday is for grave and imminent danger; Pan-Pan is for urgency."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Quando si indossa il giubbotto di salvataggio?",
+    "options": [
+     "Prima che serva",
+     "Quando si cade in acqua",
+     "Solo con il mare forte"
+    ],
+    "explanation": "In acqua non c'è il tempo di cercarlo: va addosso prima."
+   },
+   "en": {
+    "prompt": "When should you put on a lifejacket?",
+    "options": [
+     "Before it is needed",
+     "After falling in",
+     "Only in rough seas"
+    ],
+    "explanation": "There is no time to look for it in the water: put it on beforehand."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Sei in acqua fredda dopo una scuffia. Che cosa riduce di più il rischio di ipotermia?",
+    "options": [
+     "Uscire dall'acqua il più possibile, per esempio salendo sullo scafo rovesciato",
+     "Nuotare fino a riva",
+     "Togliersi i vestiti pesanti"
+    ],
+    "explanation": "L'acqua porta via calore molto più in fretta dell'aria: meglio stare fuori e fermi."
+   },
+   "en": {
+    "prompt": "You are in cold water after a capsize. What best reduces the risk of hypothermia?",
+    "options": [
+     "Get out of the water as much as possible, for instance onto the upturned hull",
+     "Swim for shore",
+     "Take off heavy clothes"
+    ],
+    "explanation": "Water takes heat away much faster than air: stay out of it and keep still."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Qualcuno cade in acqua. Chi non deve mai distogliere lo sguardo da lui?",
+    "options": [
+     "Una persona dell'equipaggio incaricata solo di indicarlo",
+     "Il timoniere mentre manovra",
+     "Nessuno: si guarda la bussola"
+    ],
+    "explanation": "Nel mare mosso una testa sparisce in un attimo: serve chi la indica, con il braccio teso."
+   },
+   "en": {
+    "prompt": "Someone falls overboard. Who must never take their eyes off them?",
+    "options": [
+     "A crew member whose only job is to point at them",
+     "The helmsman while manoeuvring",
+     "Nobody: watch the compass"
+    ],
+    "explanation": "In a seaway a head vanishes in seconds: someone points, arm out."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Quanta catena si fila di solito, rispetto alla profondità, per ancorarsi?",
+    "options": [
+     "Da tre a cinque volte",
+     "Uguale alla profondità",
+     "La metà"
+    ],
+    "explanation": "Più catena fa lavorare l'ancora in orizzontale; con vento forte se ne dà di più."
+   },
+   "en": {
+    "prompt": "How much chain do you usually pay out, compared with the depth, when anchoring?",
+    "options": [
+     "Three to five times",
+     "The same as the depth",
+     "Half"
+    ],
+    "explanation": "More chain keeps the pull on the anchor horizontal; give more in strong wind."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Di notte vedi il fanale verde di un'altra barca. Su quale suo lato lo stai guardando?",
+    "options": [
+     "Dritta",
+     "Sinistra",
+     "Poppa"
+    ],
+    "explanation": "Verde a dritta, rosso a sinistra, bianco a poppa."
+   },
+   "en": {
+    "prompt": "At night you see another boat's green light. Which of its sides are you looking at?",
+    "options": [
+     "Starboard",
+     "Port",
+     "Stern"
+    ],
+    "explanation": "Green to starboard, red to port, white at the stern."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Quale trofeo è il più antico ancora conteso nello sport internazionale?",
+    "options": [
+     "L'America's Cup",
+     "La Coppa del Mondo di calcio",
+     "Le Olimpiadi"
+    ],
+    "explanation": "Si assegna dal 1851, ed è nata da una regata attorno all'isola di Wight."
+   },
+   "en": {
+    "prompt": "Which is the oldest trophy still contested in international sport?",
+    "options": [
+     "The America's Cup",
+     "The football World Cup",
+     "The Olympic Games"
+    ],
+    "explanation": "It has been awarded since 1851, born from a race round the Isle of Wight."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Che cosa significa la bandiera P (Blue Peter) nella sequenza di partenza?",
+    "options": [
+     "Segnale preparatorio",
+     "Richiamo generale",
+     "Percorso accorciato"
+    ],
+    "explanation": "Si alza a quattro minuti dalla partenza e si ammaina a uno."
+   },
+   "en": {
+    "prompt": "In the starting sequence, what does flag P (Blue Peter) mean?",
+    "options": [
+     "Preparatory signal",
+     "General recall",
+     "Shortened course"
+    ],
+    "explanation": "It goes up four minutes before the start and comes down at one."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Che cosa significa la bandiera A (Alfa) nel codice internazionale dei segnali?",
+    "options": [
+     "Ho un subacqueo in immersione: tieniti a distanza",
+     "Chiedo un pilota",
+     "Ho bisogno di aiuto medico"
+    ],
+    "explanation": "È bianca e blu, a coda di rondine: da non confondere con una bandiera di regata."
+   },
+   "en": {
+    "prompt": "In the international code of signals, what does flag A (Alpha) mean?",
+    "options": [
+     "I have a diver down: keep clear",
+     "I require a pilot",
+     "I need medical assistance"
+    ],
+    "explanation": "It is blue and white, swallow-tailed: not to be confused with a race flag."
+   }
+  },
+  {
+   "it": {
+    "prompt": "A che cosa serve il trapezio su una deriva?",
+    "options": [
+     "A portare il peso dell'equipaggio fuori bordo, contro lo sbandamento",
+     "A sostenere l'albero",
+     "A tenere la randa tesa"
+    ],
+    "explanation": "Più il peso è lontano dalla barca, più forte è il momento che raddrizza."
+   },
+   "en": {
+    "prompt": "What is the trapeze on a dinghy for?",
+    "options": [
+     "To put the crew's weight outboard against heeling",
+     "To support the mast",
+     "To keep the mainsail tight"
+    ],
+    "explanation": "The further the weight is out, the stronger the righting moment."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Chi ha compiuto il primo giro del mondo in solitaria in barca a vela, tra il 1895 e il 1898?",
+    "options": [
+     "Joshua Slocum",
+     "Francis Chichester",
+     "Bernard Moitessier"
+    ],
+    "explanation": "Con lo «Spray», una barca di 11 metri che ristrutturò lui stesso."
+   },
+   "en": {
+    "prompt": "Who made the first solo circumnavigation under sail, between 1895 and 1898?",
+    "options": [
+     "Joshua Slocum",
+     "Francis Chichester",
+     "Bernard Moitessier"
+    ],
+    "explanation": "He sailed «Spray», a boat of about 11 metres that he rebuilt himself."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Che cos'è il Vendée Globe?",
+    "options": [
+     "Un giro del mondo in solitaria, senza scalo e senza assistenza",
+     "Una regata costiera a squadre",
+     "Una traversata atlantica a tappe"
+    ],
+    "explanation": "Si corre ogni quattro anni, con partenza e arrivo a Les Sables-d'Olonne."
+   },
+   "en": {
+    "prompt": "What is the Vendée Globe?",
+    "options": [
+     "A solo, non-stop, unassisted round-the-world race",
+     "A coastal team race",
+     "A stage race across the Atlantic"
+    ],
+    "explanation": "It runs every four years, starting and finishing at Les Sables-d'Olonne."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Perché una randa ben regolata fa avanzare la barca di bolina?",
+    "options": [
+     "Il flusso d'aria sul suo profilo crea una differenza di pressione, come su un'ala",
+     "L'aria la spinge da dietro",
+     "Il boma fa da remo"
+    ],
+    "explanation": "Di bolina la vela non è «spinta»: è «tirata» dal lato sottovento."
+   },
+   "en": {
+    "prompt": "Why does a well-trimmed mainsail drive the boat upwind?",
+    "options": [
+     "The air flowing over its curve creates a pressure difference, like a wing",
+     "The wind pushes it from behind",
+     "The boom acts like an oar"
+    ],
+    "explanation": "Upwind the sail is not pushed: it is pulled to leeward."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Una barca che accelera di bolina vede il vento apparente…",
+    "options": [
+     "Aumentare e girare verso prua",
+     "Calare e girare verso poppa",
+     "Restare uguale"
+    ],
+    "explanation": "Ecco perché si regolano le vele a ogni scatto di velocità."
+   },
+   "en": {
+    "prompt": "As a boat speeds up upwind, the apparent wind…",
+    "options": [
+     "Strengthens and moves toward the bow",
+     "Drops and moves toward the stern",
+     "Stays the same"
+    ],
+    "explanation": "That is why sails are trimmed at every gain in speed."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Una barca può navigare più veloce del vento reale?",
+    "options": [
+     "Sì, sfruttando il vento apparente",
+     "No, mai",
+     "Solo con il motore"
+    ],
+    "explanation": "Catamarani e barche con foil lo fanno: andando veloce, creano il proprio vento."
+   },
+   "en": {
+    "prompt": "Can a boat sail faster than the true wind?",
+    "options": [
+     "Yes, by using the apparent wind",
+     "No, never",
+     "Only under engine"
+    ],
+    "explanation": "Catamarans and foiling boats do: moving fast, they make their own wind."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Che cosa dice il regolamento di regata a una barca che ha il diritto di rotta?",
+    "options": [
+     "Può cambiare rotta, ma deve dare spazio all'altra per tenersi discosta",
+     "Può virare addosso all'altra",
+     "Non può mai cambiare rotta"
+    ],
+    "explanation": "Il diritto di rotta non è un permesso di urtare."
+   },
+   "en": {
+    "prompt": "What do the racing rules ask of a boat with right of way?",
+    "options": [
+     "She may alter course, but must give the other room to keep clear",
+     "She may turn into the other",
+     "She may never alter course"
+    ],
+    "explanation": "Right of way is not a licence to hit someone."
+   }
+  },
+  {
+   "it": {
+    "prompt": "Perché si dice «fare il punto»?",
+    "options": [
+     "Perché si determina la posizione della barca sulla carta",
+     "Perché si fa un nodo",
+     "Perché si dà un colpo di timone"
+    ],
+    "explanation": "Con GPS, rilevamenti o stima, la posizione si segna sulla carta nautica."
+   },
+   "en": {
+    "prompt": "What do you do when you «fix the position»?",
+    "options": [
+     "Determine where the boat is, on the chart",
+     "Tie a knot",
+     "Give a push on the helm"
+    ],
+    "explanation": "With GPS, bearings or dead reckoning, the position is marked on the chart."
+   }
+  }
+ ]
+}
