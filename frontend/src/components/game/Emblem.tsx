@@ -6,15 +6,23 @@ import {
   Compass,
   Flag,
   Flame,
+  CalendarRange,
+  Clock,
   LifeBuoy,
+  Map,
+  Medal,
   Megaphone,
+  Repeat,
   Repeat2,
   Route,
   Sailboat,
   ShipWheel,
   Sparkles,
+  Target,
   Trophy,
+  Users,
   Waves,
+  Wind,
   type LucideIcon,
 } from "lucide-react";
 import { GRADE_KEYS } from "./labels";
@@ -35,12 +43,35 @@ const MEDAL_ICONS: Record<string, LucideIcon> = {
   streak_12: CalendarCheck,
   first_record: Trophy,
   first_regatta: Flag,
+  outings_100: Medal,
+  outings_250: Medal,
+  streak_8: Flame,
+  seasons_3: CalendarRange,
+  gybes_50: Repeat,
+  gybes_500: Repeat,
+  tacks_2000: Repeat2,
+  clean_series_10: Sparkles,
+  goals_10: Target,
+  goals_50: Target,
+  records_10: Trophy,
+  miles_1000: Map,
+  long_day: Clock,
+  big_day: Map,
+  strong_wind: Wind,
+  all_winds: Wind,
+  regattas_10: Flag,
+  boats_3: Sailboat,
+  boats_10: Sailboat,
+  crew_5: Users,
+  both_hulls: Anchor,
+  goal: Target,
+  record: Trophy,
 };
 
 export function unlockIcon(id: string, tier: number): LucideIcon {
   if (id === "grade") return GRADE_ICONS[Math.floor(tier / 3)] ?? Award;
   if (id.startsWith("skill:")) return Waves;
-  return MEDAL_ICONS[id] ?? Award;
+  return MEDAL_ICONS[id.split(":")[0]!] ?? Award;
 }
 
 /** A medallion inside a laid-rope ring: brass once earned, an outline before. */

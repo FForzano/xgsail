@@ -6,12 +6,11 @@ import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Section } from "@/components/ui/Section";
 import { Spinner } from "@/components/ui/Spinner";
-import { useGamification, useMarkAchievementsSeen } from "@/hooks/useGamification";
+import { useGamification } from "@/hooks/useGamification";
 import { CourseTrack } from "./CourseTrack";
 import { GradeEmblem } from "./Emblem";
 import { MedalShelf } from "./MedalShelf";
 import { SkillList } from "./SkillList";
-import { UnlockCelebration } from "./UnlockCelebration";
 import { goalText, gradeName } from "./labels";
 import styles from "./GamePanel.module.css";
 
@@ -42,6 +41,13 @@ function Streak({ streak }: { streak: Gamification["streak"] }) {
         </p>
         <div className={styles.streakNotes}>
           <p>{streak.out_this_week ? t("game.outThisWeek") : t("game.notYet")}</p>
+          {streak.next_bonus > 0 && (
+            <p>
+              {t(streak.out_this_week ? "game.bonusNextWeek" : "game.bonusThisWeek", {
+                xp: streak.next_bonus,
+              })}
+            </p>
+          )}
           {streak.weeks > 0 && <Pauses left={streak.pauses_left} />}
         </div>
       </div>
@@ -98,7 +104,6 @@ function Milestones({ medals }: { medals: Gamification["medals"] }) {
 export function GamePanel() {
   const { t } = useTranslation();
   const { data, isError, refetch } = useGamification();
-  const markSeen = useMarkAchievementsSeen();
   if (!data) {
     return (
       <div className={styles.placeholder}>
@@ -130,7 +135,6 @@ export function GamePanel() {
         <SkillList skills={data.skills} />
       </Section>
       <Milestones medals={data.medals} />
-      <UnlockCelebration unseen={data.unseen} onClose={() => markSeen.mutate()} />
     </div>
   );
 }

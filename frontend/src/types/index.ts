@@ -1299,7 +1299,7 @@ export interface GameMedal {
 
 export interface Gamification {
   grade: GameGrade;
-  streak: { weeks: number; pauses_left: number; out_this_week: boolean };
+  streak: { weeks: number; pauses_left: number; out_this_week: boolean; next_bonus: number };
   outings: number;
   more_active_than_pct: number | null;
   scorable: boolean;
@@ -1318,6 +1318,8 @@ export interface GameOuting {
   xp_presence: number;
   xp_goal: number;
   xp_record: number;
+  xp_streak: number;
+  streak_weeks: number;
   xp: number;
   grade: GameGrade;
   skills: {

@@ -1,8 +1,8 @@
 # Gamification
 
 How XP, grades, skills, goals and milestones are computed. The numbers live in
-`backend/gamification.py` and `backend/gamification_reference.json`; this file
-says what they mean. Design intent: `docs/plans/plan-gamification.md`.
+`backend/gamification_rules.py` and `backend/gamification_reference.json`, the
+engine in `backend/gamification.py`; this file says what they mean. Design intent: `docs/plans/plan-gamification.md`.
 
 ## Model
 
@@ -11,7 +11,10 @@ says what they mean. Design intent: `docs/plans/plan-gamification.md`.
   engine. A reprocessed session cannot count twice and nothing is backfilled.
 - **Only unlocks are stored** (`user_achievements`): they are never revoked, even
   if a later reanalysis or a new threshold would no longer grant them. A row with
-  `seen_at` NULL still owes the sailor its celebration (`POST .../seen`).
+  `seen_at` NULL still owes the sailor its celebration (`POST .../seen`), shown
+  on whatever page the app opens on, except during the navigation display or a
+  guided tour. A met goal and a personal record are stored the same way
+  (`goal:<day>`, `record:<day>`), only for outings of the last 14 days.
 - **An outing is a calendar day** in the caller's local time
   (`tz_offset_minutes`). It counts when its sessions total at least 20 minutes.
 
@@ -23,7 +26,7 @@ says what they mean. Design intent: `docs/plans/plan-gamification.md`.
 | The outing's goal met | 30 |
 | Personal record (a skill's best score, or longest distance from the 4th outing) | 20 |
 
-Capped at 70 a day. Grades: Mozzo 0, Marinaio 150, Gabbiere 800, Nostromo 2500,
+Capped at 70 a day, plus the streak bonus. Grades: Mozzo 0, Marinaio 150, Gabbiere 800, Nostromo 2500,
 Capitano 6000, Ammiraglio 12000, each in three steps.
 
 ## Skills
@@ -45,6 +48,16 @@ first two outings back do not count against the level.
 ## Streak
 
 Consecutive weeks with an outing. Up to two empty weeks in a row are forgiven.
+The first outing of a week earns 5 XP for each week the streak already counted,
+up to 20. A broken streak takes nothing back: only the bonus starts again.
+
+## Medals
+
+One-off milestones in four themes: outings and consistency, maneuvers and goals,
+miles and long days, experiences (wind, regattas, boats, crew, hull types).
+Thresholds stay reachable by someone who only sails in summer. Adding one is a
+line in `MEDALS`, its name in both locales and its icon and theme in the
+frontend; no migration, and whoever already earned it gets it on the next read.
 
 ## Goal and debrief
 

@@ -28,7 +28,8 @@ class SqlGamificationRepo:
         what is needed to judge it."""
         with self.Session() as s:
             q = (
-                select(SessionORM.id, SessionORM.activity_id, SessionORM.started_at,
+                select(SessionORM.id, SessionORM.activity_id, SessionORM.boat_id,
+                       SessionORM.started_at,
                        SessionStatsORM.distance_m, SessionStatsORM.duration_s,
                        BoatClassORM.name.label("class_name"), BoatClassORM.hull_type,
                        func.coalesce(BoatORM.loa_m, BoatClassORM.loa_m).label("loa_m"),
@@ -43,6 +44,17 @@ class SqlGamificationRepo:
                 .order_by(SessionORM.started_at)
             )
             return [dict(row._mapping) for row in s.execute(q)]
+
+    def crewmates(self, user_id: uuid.UUID) -> "dict[uuid.UUID, set[uuid.UUID]]":
+        """Who else was aboard each of ``user_id``'s sessions."""
+        mine = select(SessionCrewORM.session_id).where(SessionCrewORM.user_id == user_id)
+        with self.Session() as s:
+            q = select(SessionCrewORM.session_id, SessionCrewORM.user_id).where(
+                SessionCrewORM.session_id.in_(mine), SessionCrewORM.user_id != user_id)
+            found: "dict[uuid.UUID, set[uuid.UUID]]" = {}
+            for session_id, mate in s.execute(q):
+                found.setdefault(session_id, set()).add(mate)
+            return found
 
     def maneuvers(self, user_id: uuid.UUID) -> "list[dict]":
         with self.Session() as s:

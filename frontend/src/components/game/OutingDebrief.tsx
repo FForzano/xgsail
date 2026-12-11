@@ -42,6 +42,11 @@ function Earned({ data }: { data: GameOuting }) {
               {t(key)} {xp}
             </li>
           ))}
+        {data.xp_streak > 0 && (
+          <li className="sf-badge">
+            {t("game.xpStreak", { weeks: data.streak_weeks })} {data.xp_streak}
+          </li>
+        )}
       </ul>
     </div>
   );

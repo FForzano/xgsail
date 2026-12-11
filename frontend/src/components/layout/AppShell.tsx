@@ -12,6 +12,7 @@ import { useE1AutoSync } from "@/services/e1Sync";
 import { useWatchRelay } from "@/hooks/useWatchRelay";
 import { useWatchContextSync } from "@/hooks/useWatchContextSync";
 import { useLiveRecordingPresence } from "@/hooks/useLiveRecordingPresence";
+import { CelebrationHost } from "@/components/game/CelebrationHost";
 import { ToastViewport } from "@/components/ui/ToastViewport";
 import { Avatar } from "@/components/ui/Avatar";
 import { ProfileMenu } from "@/components/layout/ProfileMenu";
@@ -217,6 +218,7 @@ function AppShellInner() {
         ))}
       </nav>
       <ToastViewport />
+      <CelebrationHost suspended={navMode || !user} />
       <TourHelpButton />
     </div>
   );

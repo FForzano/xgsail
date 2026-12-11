@@ -28,6 +28,8 @@ from .progress import to_local
 
 PERCENTILE_WINDOW = timedelta(days=30)
 PERCENTILE_MIN_USERS = 20
+# A goal or record is only celebrated while the outing is still fresh.
+RECENT_EVENT = timedelta(days=14)
 
 
 def _records(user_id: uuid.UUID, tz_offset_minutes: int) -> "list[game.SessionRecord]":
@@ -37,9 +39,12 @@ def _records(user_id: uuid.UUID, tz_offset_minutes: int) -> "list[game.SessionRe
         maneuvers.setdefault(m["session_id"], []).append(game.Maneuver(
             m["maneuver_type"], m["start_time"], m["speed_before_kts"], m["distance_lost_m"]))
     winds = repo.session_winds(user_id)
+    crew = repo.crewmates(user_id)
     return [game.SessionRecord(
         session_id=row["id"],
         activity_id=row["activity_id"],
+        boat_id=row["boat_id"],
+        crewmates=frozenset(crew.get(row["id"], ())),
         started_at=to_local(row["started_at"], tz_offset_minutes),
         duration_s=row["duration_s"] or 0,
         distance_m=row["distance_m"] or 0.0,
@@ -50,6 +55,14 @@ def _records(user_id: uuid.UUID, tz_offset_minutes: int) -> "list[game.SessionRe
         is_race=row["activity_type"] == "race",
         maneuvers=tuple(maneuvers.get(row["id"], ())),
     ) for row in repo.history(user_id)]
+
+
+def _events(outing: game.OutingResult, today: date) -> "list[tuple[str, int]]":
+    """The goal and record of a recent outing, stored so they are celebrated once."""
+    if today - outing.day > RECENT_EVENT:
+        return []
+    hits = (("goal", outing.goal_met), ("record", outing.xp_record))
+    return [(f"{kind}:{outing.day.isoformat()}", 1) for kind, hit in hits if hit]
 
 
 class _State:
@@ -70,7 +83,7 @@ class _State:
              "unlocked_at": (started[outing.session_ids[0]] - offset)
              .replace(tzinfo=timezone.utc)}
             for outing in self.replay.outings
-            for achievement_id, tier in outing.unlocked
+            for achievement_id, tier in outing.unlocked + _events(outing, self.today)
             if (achievement_id, tier) not in have
         ])
         self.achievements = repo.list_achievements(user_id)
@@ -162,7 +175,8 @@ def summary(user_id: uuid.UUID, *, tz_offset_minutes: int = 0,
     weeks, pauses, out = game.current_streak(replay, state.today)
     return GamificationModel(
         grade=_grade(replay.xp, state.tier(game.GRADE_ID)),
-        streak=StreakModel(weeks=weeks, pauses_left=pauses, out_this_week=out),
+        streak=StreakModel(weeks=weeks, pauses_left=pauses, out_this_week=out,
+                           next_bonus=game.streak_bonus(weeks)),
         outings=int(replay.counters["outings"]),
         more_active_than_pct=_more_active_than(user_id, now),
         scorable=replay.last_hull is not None,
@@ -185,7 +199,8 @@ def outing(user_id: uuid.UUID, session_id: uuid.UUID, *, tz_offset_minutes: int 
         day=found.day, sessions=len(found.session_ids), counted=found.counted,
         goal=_goal(found.goal), goal_met=found.goal_met,
         xp_presence=found.xp_presence, xp_goal=found.xp_goal,
-        xp_record=found.xp_record, xp=found.xp,
+        xp_record=found.xp_record, xp_streak=found.xp_streak,
+        streak_weeks=found.streak_weeks, xp=found.xp,
         grade=_grade(found.xp_total),
         skills=[OutingSkillModel(key=r.skill, **{k: v for k, v in asdict(r).items()
                                                   if k != "skill"})

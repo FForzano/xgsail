@@ -2,10 +2,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { gamificationKeys, gamificationService } from "@/services/gamification";
 import type { Gamification, UUID } from "@/types";
 
-export function useGamification() {
+export function useGamification(enabled = true) {
   return useQuery({
     queryKey: gamificationKeys.summary(),
     queryFn: gamificationService.summary,
+    enabled,
   });
 }
 

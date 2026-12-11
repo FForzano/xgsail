@@ -19,9 +19,12 @@ function latest(unseen: GameUnlock[]): GameUnlock[] {
 export function UnlockCelebration({
   unseen,
   onClose,
+  onOpenProgress,
 }: {
   unseen: GameUnlock[];
   onClose: () => void;
+  /** Omitted on the progress page itself. */
+  onOpenProgress?: () => void;
 }) {
   const { t } = useTranslation();
   const [first, ...rest] = latest(unseen);
@@ -36,9 +39,16 @@ export function UnlockCelebration({
       }
       onClose={onClose}
       footer={
-        <Button variant="primary" onClick={onClose}>
-          {t("game.continue")}
-        </Button>
+        <>
+          {onOpenProgress && (
+            <Button variant="ghost" onClick={onOpenProgress}>
+              {t("game.openProgress")}
+            </Button>
+          )}
+          <Button variant="primary" onClick={onClose}>
+            {t("game.continue")}
+          </Button>
+        </>
       }
     >
       <div className={styles.stage}>
