@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Target, Waves } from "lucide-react";
@@ -101,7 +102,8 @@ function Milestones({ medals }: { medals: Gamification["medals"] }) {
 
 /** The sailor's own course, above the yearly volume. It holds its space while
  * loading and fails on its own, never taking the page with it. */
-export function GamePanel() {
+/** `children` sits right under the grade, above the longer boards. */
+export function GamePanel({ children }: { children?: ReactNode }) {
   const { t } = useTranslation();
   const { data, isError, refetch } = useGamification();
   if (!data) {
@@ -125,6 +127,7 @@ export function GamePanel() {
     <div className={styles.panel}>
       {/* Remounted when the celebration closes, so the boat sails in view. */}
       <Course key={String(data.unseen.length > 0)} data={data} />
+      {children}
       {data.outings > 0 && <Streak streak={data.streak} />}
       {data.more_active_than_pct !== null && data.more_active_than_pct > 0 && (
         <p className={`sf-muted ${styles.note}`}>

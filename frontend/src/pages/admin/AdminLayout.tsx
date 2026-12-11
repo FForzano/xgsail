@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Cpu, Sailboat, Settings, Users, Wind, type LucideIcon } from "lucide-react";
+import { Cpu, GraduationCap, Sailboat, Settings, Users, Wind, type LucideIcon } from "lucide-react";
 import { HubLayout, type HubEntry } from "@/components/layout/HubLayout";
 
-type Key = "appSettings" | "windStations" | "users" | "deviceTypes" | "boatClasses";
+type Key = "appSettings" | "windStations" | "users" | "deviceTypes" | "boatClasses" | "quiz";
 
 export function AdminLayout() {
   const { t } = useTranslation();
@@ -23,6 +23,7 @@ export function AdminLayout() {
         [
           entry("users", "users", Users, "success"),
           entry("windStations", "wind", Wind, "primary"),
+          entry("quiz", "quiz", GraduationCap, "success"),
         ],
         [
           entry("boatClasses", "boat-classes", Sailboat, "primary"),

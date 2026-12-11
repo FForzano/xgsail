@@ -1,0 +1,80 @@
+.prompt {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.25rem, 5.5vw, 1.55rem);
+  text-wrap: balance;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  background: var(--sf-surface);
+  color: var(--sf-text);
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+}
+.option svg {
+  flex: none;
+}
+.option:hover:not(:disabled) {
+  border-color: var(--sf-primary);
+}
+.option:disabled {
+  cursor: default;
+}
+.picked {
+  border-color: var(--sf-primary);
+}
+.right {
+  border-color: var(--sf-success);
+  background: color-mix(in srgb, var(--sf-success) 18%, var(--sf-surface));
+}
+.right svg {
+  color: var(--sf-success);
+}
+.wrong {
+  border-color: var(--sf-danger);
+  background: color-mix(in srgb, var(--sf-danger) 18%, var(--sf-surface));
+}
+.wrong svg {
+  color: var(--sf-danger);
+}
+.faded {
+  opacity: 0.55;
+}
+.explain p {
+  margin: 0 0 0.4rem;
+  max-width: 68ch;
+}
+.verdictRight,
+.verdictWrong {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.verdictRight {
+  color: var(--sf-success);
+}
+.verdictWrong {
+  color: var(--sf-text);
+}
+.source {
+  font-size: 0.8rem;
+  color: var(--sf-muted);
+}
+
+.big {
+  min-height: 48px;
+  font-size: 1.05rem;
+}

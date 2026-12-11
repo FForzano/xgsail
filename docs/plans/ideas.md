@@ -3,21 +3,18 @@
 Possible future developments. Nothing here is designed, scheduled or promised;
 an idea that gets picked up moves to its own plan.
 
-## Daily sailing quiz
+## Quiz follow-ups
 
-Short quizzes built on sailing and navigation guides, worth XP: one a day or
-similar, with a streak, next to the outing-based progression in
-[`gamification.md`](../gamification.md).
+The first version of the quiz is built ([`quiz.md`](../quiz.md)). Still open:
 
-To settle before planning:
-
-- Which guides can be used as a source: their licences matter, the project is
-  public and Apache 2.0.
-- Who writes and checks the questions. A wrong answer on rules of the road or
-  safety is worse than no quiz.
-- Weight against sailing: quiz XP must not let someone climb the grades without
-  going out. A separate counter or a cap are two options.
-- Daily streak here versus the weekly outing streak: two streaks may confuse.
+- Bulk import and export of questions (JSON), to grow the bank faster.
+- Whether quiz results should count towards XP, with a cap so that nobody
+  climbs the grades without sailing.
+- More tactical figures (shifts, starts, mark roundings), and a visual editor
+  for them instead of JSON.
+- Question of the day: an admin picking the question for a given date, and a
+  "percent of sailors who got it right" once there are enough answers. A streak
+  was left out on purpose; decide it together with the weekly outing streak.
 
 ## Complementary training
 

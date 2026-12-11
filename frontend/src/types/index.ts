@@ -1359,3 +1359,105 @@ export interface GameOuting {
   unlocked: GameUnlock[];
   next_goal: GameGoal | null;
 }
+
+// --- Sailing quiz -----------------------------------------------------------
+
+export type QuizIcon = "wind" | "maneuver" | "boat" | "rules" | "race" | "safety";
+
+export interface QuizProgress {
+  total: number;
+  learned: number;
+  to_review: number;
+  tier: number;
+}
+
+export interface QuizTopicFields {
+  title_it: string;
+  title_en: string | null;
+  description_it: string | null;
+  description_en: string | null;
+  icon: QuizIcon;
+  position: number;
+  published: boolean;
+}
+
+export type QuizTopic = QuizTopicFields & { id: UUID } & QuizProgress;
+
+export interface QuizOverview {
+  topics: QuizTopic[];
+  last_answered_at: string | null;
+}
+
+export type FigureTone = "a" | "b" | "c";
+
+/** A tactical diagram on a 100 x 100 plan (see backend/schemas/quiz_figure.py). */
+export interface QuizFigure {
+  alt_it: string;
+  alt_en: string | null;
+  wind_from: number;
+  wind_label: string | null;
+  marks: { x: number; y: number; label: string | null }[];
+  lines: {
+    start: [number, number];
+    end: [number, number];
+    dashed: boolean;
+    label: string | null;
+  }[];
+  paths: { points: [number, number][]; tone: FigureTone; dashed: boolean }[];
+  boats: { x: number; y: number; heading: number; tone: FigureTone; label: string | null }[];
+  notes: { x: number; y: number; text: string }[];
+}
+
+export interface QuizAsked {
+  prompt: string;
+  options: string[];
+}
+
+export interface QuizRoundQuestion {
+  id: UUID;
+  topic_id: UUID;
+  content_it: QuizAsked;
+  content_en: QuizAsked | null;
+  figure: QuizFigure | null;
+}
+
+export interface QuizVerdict {
+  correct: boolean;
+  correct_index: number;
+  explanation_it: string;
+  explanation_en: string | null;
+  source_ref: string | null;
+}
+
+export interface QuizDaily {
+  day: string;
+  question: {
+    id: UUID;
+    content_it: QuizAsked;
+    content_en: QuizAsked | null;
+    figure: QuizFigure | null;
+  } | null;
+  answer: (QuizVerdict & { choice: number }) | null;
+  /** The last seven days, oldest first; null where nothing was answered. */
+  week: { day: string; correct: boolean | null }[];
+}
+
+export interface QuizContent {
+  prompt: string;
+  options: string[];
+  explanation: string;
+}
+
+export interface QuizQuestionFields {
+  /** null: a question of the day. */
+  topic_id: UUID | null;
+  content_it: QuizContent;
+  content_en: QuizContent | null;
+  correct_index: number;
+  source_ref: string | null;
+  figure: QuizFigure | null;
+  published: boolean;
+}
+
+export type QuizQuestion = QuizQuestionFields & { id: UUID };
+export type QuizManagedTopic = QuizTopicFields & { id: UUID; total: number };

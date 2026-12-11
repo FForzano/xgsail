@@ -37,6 +37,7 @@ class Repositories:
         osm_pois,
         admin_log,
         gamification,
+        quiz,
     ):
         self.users = users
         self.auth_tokens = auth_tokens
@@ -61,3 +62,4 @@ class Repositories:
         self.osm_pois = osm_pois
         self.admin_log = admin_log
         self.gamification = gamification
+        self.quiz = quiz

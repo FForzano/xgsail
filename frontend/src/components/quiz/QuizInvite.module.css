@@ -1,0 +1,32 @@
+.invite {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+}
+.link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  min-height: 44px;
+  color: var(--sf-text);
+}
+.icon {
+  flex: none;
+  color: var(--sf-primary);
+}
+.text {
+  display: flex;
+  flex-direction: column;
+}
+.title {
+  font-weight: 700;
+}
+.hint {
+  font-size: 0.85rem;
+  color: var(--sf-muted);
+}

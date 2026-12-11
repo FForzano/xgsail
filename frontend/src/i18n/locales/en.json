@@ -1286,7 +1286,52 @@
       "windStations": "Weather data sources",
       "boatClasses": "Catalogue and drawings",
       "deviceTypes": "Supported instruments",
-      "appSettings": "Minimum app versions"
+      "appSettings": "Minimum app versions",
+      "quiz": "Topics and questions"
+    },
+    "quiz": "Quiz",
+    "quizAdmin": {
+      "newTopic": "New topic",
+      "editTopic": "Edit topic",
+      "newQuestion": "New question",
+      "editQuestion": "Edit question",
+      "back": "All topics",
+      "draft": "Draft",
+      "questions_one": "{{count}} question",
+      "questions_other": "{{count}} questions",
+      "noTopics": "No topics. Create one to start.",
+      "noQuestions": "No questions in this topic.",
+      "titleIt": "Title (Italian)",
+      "titleEn": "Title (English)",
+      "descIt": "Description (Italian)",
+      "descEn": "Description (English)",
+      "icon": "Icon",
+      "position": "Order",
+      "published": "Published",
+      "prompt": "Question",
+      "options": "Answers (mark the right one)",
+      "option": "Answer {{n}}",
+      "markRight": "Answer {{n}} is the right one",
+      "explanation": "Explanation",
+      "english": "English version (optional)",
+      "source": "Reference (e.g. RRS 10)",
+      "needOptions": "At least two answers are needed, and the right one cannot be empty.",
+      "needEnglish": "Complete the English version: a question and one answer per Italian answer, or leave it empty.",
+      "deleteTopic": "Delete the topic with all its questions and the answers given?",
+      "deleteQuestion": "Delete the question and the answers given?",
+      "icons": {
+        "wind": "Wind",
+        "maneuver": "Manoeuvres",
+        "boat": "Boat",
+        "rules": "Rules",
+        "race": "Racing",
+        "safety": "Safety"
+      },
+      "dailyHint_one": "{{count}} question in the pool",
+      "dailyHint_other": "{{count}} questions in the pool",
+      "figure": "Tactical diagram",
+      "figureJson": "Diagram (JSON)",
+      "badFigure": "The diagram is not valid JSON with alternative text (alt_it)."
     }
   },
   "updateRequired": {
@@ -1835,6 +1880,64 @@
       "boats_10": "Sail 10 different boats.",
       "crew_5": "Sail with 5 different crewmates, listed in the sessions' crew.",
       "both_hulls": "Sail both a monohull and a multihull. The boats need a class set."
+    }
+  },
+  "quiz": {
+    "title": "Deck quiz",
+    "back": "Progress",
+    "manage": "Manage",
+    "empty": "There are no questions yet.",
+    "learnedOf": "of {{total}} questions learned",
+    "toReview_one": "{{count}} question to review",
+    "toReview_other": "{{count}} questions to review",
+    "mixedHint": "An 8-question leg across every topic.",
+    "start": "Set sail",
+    "topics": "Topics",
+    "topicProgress": "{{learned}} of {{total}} learned",
+    "tier": {
+      "1": "Bronze",
+      "2": "Silver",
+      "3": "Gold"
+    },
+    "course": "Progress along the leg",
+    "leave": "Leave the quiz",
+    "questionOf": "Question {{n}} of {{total}}",
+    "combo_one": "{{count}} in a row",
+    "combo_other": "{{count}} in a row",
+    "right": "Correct answer",
+    "wrong": "Your answer, wrong",
+    "correct": "Spot on!",
+    "incorrect": "Not this time",
+    "next": "Next mark",
+    "finish": "Cross the line",
+    "answerError": "Answer not saved. Tap an option again.",
+    "roundError": "Can't load the questions. Check your connection.",
+    "score": "{{correct}} out of {{total}}",
+    "resultClean": "Clean course, no mark touched.",
+    "resultGood": "Good leg. Your misses will come back.",
+    "resultRetry": "Rough water. The questions you missed come back first.",
+    "tierGained": "{{topic}}: {{tier}} level",
+    "again": "Another leg",
+    "toTopics": "Back to topics",
+    "invite": {
+      "title": "Deck quiz",
+      "hint": "Two minutes: rules, wind and manoeuvres.",
+      "hide": "Hide for a week"
+    },
+    "daily": {
+      "title": "Question of the day",
+      "hint": "A new question every day, outside the learning paths.",
+      "done": "Done for today. Come back tomorrow.",
+      "answer": "Answer",
+      "review": "Review",
+      "invite": "Just one question, outside the learning paths.",
+      "none": "There is no question today.",
+      "tomorrow": "One answer a day: the next one arrives tomorrow.",
+      "toQuiz": "Go to the quiz",
+      "week": "Last seven days: {{count}} answered"
+    },
+    "figure": {
+      "wind": "WIND"
     }
   }
 }
