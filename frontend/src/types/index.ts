@@ -1388,19 +1388,35 @@ export interface QuizOverview {
   last_answered_at: string | null;
 }
 
-export type FigureTone = "a" | "b" | "c";
+export type FigureTone = "a" | "b" | "c" | "n";
 
-/** A tactical diagram on a 100 x 100 plan (see backend/schemas/quiz_figure.py). */
-export interface QuizFigure {
+interface FigureBase {
   alt_it: string;
   alt_en: string | null;
+}
+
+/** A tactical diagram on a 100 x 100 plan (see backend/schemas/quiz_figure.py).
+ * ``kind`` is missing on figures stored before the other kinds existed. */
+export interface TacticFigure extends FigureBase {
+  kind?: "tactic";
   wind_from: number;
   wind_label: string | null;
+  show_wind: boolean;
+  zones: {
+    x: number;
+    y: number;
+    start: number;
+    end: number;
+    radius: number;
+    tone: FigureTone;
+    label: string | null;
+  }[];
   marks: { x: number; y: number; label: string | null }[];
   lines: {
     start: [number, number];
     end: [number, number];
     dashed: boolean;
+    arrow: boolean;
     label: string | null;
   }[];
   paths: { points: [number, number][]; tone: FigureTone; dashed: boolean }[];
@@ -1408,9 +1424,66 @@ export interface QuizFigure {
   notes: { x: number; y: number; text: string }[];
 }
 
+export type FlagColor = "red" | "blue" | "yellow" | "black" | "white" | "orange";
+export type FlagLayer =
+  | { shape: "rect"; color: FlagColor; x: number; y: number; w: number; h: number }
+  | { shape: "circle"; color: FlagColor; x: number; y: number; r: number }
+  | { shape: "poly"; color: FlagColor; points: [number, number][] };
+export interface Flag {
+  code: string | null;
+  outline: "rect" | "swallow" | "pennant";
+  field: FlagColor | null;
+  layers: FlagLayer[];
+  label: string | null;
+}
+export interface FlagFigure extends FigureBase {
+  kind: "flag";
+  flags: Flag[];
+}
+
+export type KnotRole = "standing" | "working" | "other" | "post";
+export interface KnotFigure extends FigureBase {
+  kind: "knot";
+  id: string | null;
+  step: number | null;
+  strands: { points: [number, number][]; role: KnotRole }[];
+  notes: { x: number; y: number; text: string }[];
+}
+
+export interface PartsFigure extends FigureBase {
+  kind: "parts";
+  base: "dinghy";
+  highlight: string[];
+  names: "all" | "highlight" | "none";
+}
+
+export interface TrimFigure extends FigureBase {
+  kind: "trim";
+  telltales: {
+    height: number;
+    side: "windward" | "leeward";
+    state: "streaming" | "lifting" | "stalled";
+  }[];
+}
+
+export interface BuoyFigure extends FigureBase {
+  kind: "buoy";
+  types: string[];
+}
+
+export type QuizFigure =
+  | TacticFigure
+  | FlagFigure
+  | KnotFigure
+  | PartsFigure
+  | TrimFigure
+  | BuoyFigure;
+
 export interface QuizAsked {
   prompt: string;
   options: string[];
+  /** One drawing per option, null for a plain one; the same in both languages. */
+  option_figures?: (QuizFigure | null)[] | null;
 }
 
 export interface QuizRoundQuestion {
@@ -1446,6 +1519,7 @@ export interface QuizContent {
   prompt: string;
   options: string[];
   explanation: string;
+  option_figures?: (QuizFigure | null)[] | null;
 }
 
 export interface QuizQuestionFields {

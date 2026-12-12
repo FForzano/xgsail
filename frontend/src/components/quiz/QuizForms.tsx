@@ -7,9 +7,10 @@ import {
   toQuestionFields,
   toQuestionForm,
   parseFigure,
+  parseOptionFigures,
   type QuestionForm,
 } from "@/components/quiz/questionForm";
-import { TacticFigure } from "@/components/quiz/TacticFigure";
+import { FigureView } from "@/components/quiz/FigureView";
 import { QUIZ_ICONS } from "@/components/quiz/labels";
 import { Button } from "@/components/ui/Button";
 import { InputField, TextAreaField } from "@/components/ui/InputField";
@@ -170,7 +171,9 @@ export function QuestionModal({
   const set = (patch: Partial<QuestionForm>) => setForm((f) => ({ ...f, ...patch }));
   const setAt = (key: "options" | "optionsEn", i: number, value: string) =>
     setForm((f) => ({ ...f, [key]: f[key].map((o, n) => (n === i ? value : o)) }));
-  const [problem, setProblem] = useState<"needOptions" | "needEnglish" | "badFigure" | null>(null);
+  const [problem, setProblem] = useState<
+    "needOptions" | "needEnglish" | "badFigure" | "badOptionFigures" | null
+  >(null);
   const save = useQuizWrite(
     (body: Parameters<typeof quizService.saveQuestion>[1]) =>
       quizService.saveQuestion(question?.id ?? null, body),
@@ -178,6 +181,7 @@ export function QuestionModal({
   );
 
   const preview = parseFigure(form.figure);
+  const optionPreview = parseOptionFigures(form.optionFigures);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const result = toQuestionFields(topicId, form);
@@ -257,7 +261,7 @@ export function QuestionModal({
             onChange={(e) => set({ explanationEn: e.target.value })}
           />
         </details>
-        <details className={styles.english} open={!!form.figure}>
+        <details className={styles.english} open={!!form.figure || !!form.optionFigures}>
           <summary>{t("admin.quizAdmin.figure")}</summary>
           <TextAreaField
             label={t("admin.quizAdmin.figureJson")}
@@ -268,7 +272,18 @@ export function QuestionModal({
             value={form.figure}
             onChange={(e) => set({ figure: e.target.value })}
           />
-          {preview && <TacticFigure figure={preview} />}
+          {preview && <FigureView figure={preview} />}
+          <TextAreaField
+            label={t("admin.quizAdmin.optionFiguresJson")}
+            id="qq-option-figures"
+            rows={6}
+            maxLength={12000}
+            spellCheck={false}
+            value={form.optionFigures}
+            onChange={(e) => set({ optionFigures: e.target.value })}
+          />
+          {Array.isArray(optionPreview) &&
+            optionPreview.map((f, i) => f && <FigureView key={i} figure={f} />)}
         </details>
         <InputField
           label={t("admin.quizAdmin.source")}

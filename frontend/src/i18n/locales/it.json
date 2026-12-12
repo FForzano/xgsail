@@ -1331,7 +1331,9 @@
       "dailyHint_other": "{{count}} domande nel mazzo",
       "figure": "Schema tattico",
       "figureJson": "Schema (JSON)",
-      "badFigure": "Lo schema non è un JSON valido con un testo alternativo (alt_it)."
+      "badFigure": "Lo schema non è un JSON valido con un testo alternativo (alt_it).",
+      "optionFiguresJson": "Disegni delle opzioni (JSON, un elemento per riga, null per nessuno)",
+      "badOptionFigures": "I disegni delle opzioni non sono un elenco JSON di schemi validi, con testo alternativo."
     }
   },
   "updateRequired": {
@@ -1941,7 +1943,34 @@
       "yourAnswer": "La tua risposta"
     },
     "figure": {
-      "wind": "VENTO"
+      "wind": "VENTO",
+      "windward": "Lato sopravvento",
+      "leeward": "Lato sottovento",
+      "parts": {
+        "hull": "Scafo",
+        "bow": "Prua",
+        "stern": "Poppa",
+        "mast": "Albero",
+        "boom": "Boma",
+        "mainsail": "Randa",
+        "jib": "Fiocco",
+        "forestay": "Strallo",
+        "shrouds": "Sartie",
+        "rudder": "Timone",
+        "tiller": "Barra",
+        "centreboard": "Deriva",
+        "vang": "Vang",
+        "mainsheet": "Scotta randa",
+        "jibsheet": "Scotta fiocco",
+        "halyard": "Drizza",
+        "cunningham": "Cunningham",
+        "luff": "Inferitura",
+        "leech": "Balumina",
+        "foot": "Base",
+        "head": "Penna",
+        "tack": "Mura",
+        "clew": "Angolo di scotta"
+      }
     }
   }
 }

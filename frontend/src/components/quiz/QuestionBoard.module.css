@@ -8,6 +8,21 @@
   flex-direction: column;
   gap: 0.6rem;
 }
+/* options that are drawings sit two by two, the picture above its caption */
+.pictured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pictured .option {
+  align-items: flex-start;
+}
+.caption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
 .option {
   display: flex;
   align-items: center;
