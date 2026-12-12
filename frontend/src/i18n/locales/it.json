@@ -1936,7 +1936,9 @@
       "toQuiz": "Vai al quiz",
       "week": "Ultimi sette giorni: {{count}} risposte",
       "sub": "Una domanda, trenta secondi.",
-      "doneShort": "Fatta per oggi"
+      "doneShort": "Fatta per oggi",
+      "rightAnswer": "Risposta giusta",
+      "yourAnswer": "La tua risposta"
     },
     "figure": {
       "wind": "VENTO"

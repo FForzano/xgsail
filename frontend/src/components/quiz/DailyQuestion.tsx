@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Check, ChevronRight, Sun, X } from "lucide-react";
 import { useQuizDaily, useQuizDailyAnswer } from "@/hooks/useQuiz";
+import { DailyRecap } from "@/components/quiz/DailyRecap";
 import { DailyWeek } from "@/components/quiz/DailyWeek";
 import { shuffled } from "@/components/quiz/QuestionBoard";
 import { TacticFigure } from "@/components/quiz/TacticFigure";
@@ -122,7 +123,13 @@ export function DailyQuestion({ embedded = false }: { embedded?: boolean }) {
 
   if (!data?.question) return null;
   const { question, answer: given, week } = data;
-  if (given && !fresh && !embedded) return <Done week={week} correct={given.correct} />;
+  if (given && !fresh) {
+    return embedded ? (
+      <DailyRecap question={question} given={given} week={week} />
+    ) : (
+      <Done week={week} correct={given.correct} />
+    );
+  }
   const prompt = pickLang(i18n.language, question.content_it, question.content_en).prompt;
 
   return (

@@ -59,7 +59,7 @@ export function QuestionBoard({
       <h1 className={styles.prompt}>{content.prompt}</h1>
       {figure && <TacticFigure figure={figure} />}
       <div className={styles.options}>
-        {order.map((original) => {
+        {order.map((original, slot) => {
           const right = verdict?.correct_index === original;
           const wrong = !!verdict && choice === original && !right;
           return (
@@ -77,9 +77,16 @@ export function QuestionBoard({
               aria-pressed={choice === original}
               onClick={() => onPick(original)}
             >
+              <span className={styles.letter}>
+                {right ? (
+                  <Check size={16} strokeWidth={3} aria-label={t("quiz.right")} />
+                ) : wrong ? (
+                  <X size={16} strokeWidth={3} aria-label={t("quiz.wrong")} />
+                ) : (
+                  "ABCDEF"[slot]
+                )}
+              </span>
               <span>{content.options[original]}</span>
-              {right && <Check size={20} aria-label={t("quiz.right")} />}
-              {wrong && <X size={20} aria-label={t("quiz.wrong")} />}
             </button>
           );
         })}
@@ -93,7 +100,7 @@ export function QuestionBoard({
 
       <div aria-live="polite">
         {verdict && (
-          <div className={styles.explain}>
+          <div className={`${styles.explain} ${verdict.correct ? styles.explainRight : ""}`}>
             <p className={verdict.correct ? styles.verdictRight : styles.verdictWrong}>
               {t(verdict.correct ? "quiz.correct" : "quiz.incorrect")}
             </p>

@@ -11,10 +11,9 @@
 .option {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem;
   min-height: 56px;
-  padding: 0.75rem 1rem;
+  padding: 0.6rem 1rem 0.6rem 0.6rem;
   border: 1px solid var(--sf-border);
   border-radius: var(--sf-radius);
   background: var(--sf-surface);
@@ -23,13 +22,35 @@
   line-height: 1.35;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+  transition: border-color 0.18s, background 0.18s, opacity 0.18s, transform 0.18s;
 }
-.option svg {
+.letter {
+  display: grid;
   flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--sf-primary);
+  background: color-mix(in srgb, var(--sf-primary) 14%, transparent);
+}
+.right .letter,
+.wrong .letter {
+  color: var(--sf-bg);
+}
+.right .letter {
+  background: var(--sf-success);
+}
+.wrong .letter {
+  background: var(--sf-danger);
 }
 .option:hover:not(:disabled) {
   border-color: var(--sf-primary);
+}
+.option:active:not(:disabled) {
+  transform: scale(0.985);
 }
 .option:disabled {
   cursor: default;
@@ -41,22 +62,48 @@
   border-color: var(--sf-success);
   background: color-mix(in srgb, var(--sf-success) 18%, var(--sf-surface));
 }
-.right svg {
-  color: var(--sf-success);
-}
 .wrong {
   border-color: var(--sf-danger);
   background: color-mix(in srgb, var(--sf-danger) 18%, var(--sf-surface));
 }
-.wrong svg {
-  color: var(--sf-danger);
-}
 .faded {
   opacity: 0.55;
+}
+.explain {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  background: var(--sf-surface);
+}
+.explainRight {
+  border-color: color-mix(in srgb, var(--sf-success) 55%, var(--sf-border));
+  background: color-mix(in srgb, var(--sf-success) 10%, var(--sf-surface));
 }
 .explain p {
   margin: 0 0 0.4rem;
   max-width: 68ch;
+}
+.explain p:last-child {
+  margin-bottom: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .explain {
+    animation: rise 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .right .letter {
+    animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.5);
+  }
 }
 .verdictRight,
 .verdictWrong {
