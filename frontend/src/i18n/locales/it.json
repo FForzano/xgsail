@@ -2004,7 +2004,7 @@
     "unsetReference": "Togli dal riferimento",
     "copy": "Copia",
     "copyName": "{{name}} (copia)",
-    "addPhoto": "Foto",
+    "addPhoto": "Aggiungi foto",
     "removePhoto": "Togli la foto",
     "photoAlt": "Foto di {{name}}",
     "hint": "I valori di bordo per ogni fascia di vento.",

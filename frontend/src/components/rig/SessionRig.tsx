@@ -91,7 +91,7 @@ function AddToOuting({
   };
 
   return (
-    <div className={styles.intro}>
+    <div className={styles.start}>
       <p className="sf-muted">{t("rig.usedEmpty")}</p>
       {sheets.length > 0 && (
         <Select label={t("rig.startFrom")} id="rig-source" value={selected}
