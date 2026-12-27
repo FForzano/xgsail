@@ -1935,6 +1935,7 @@
       "invite": "Just one question, outside the learning paths.",
       "none": "There is no question today.",
       "tomorrow": "One answer a day: the next one arrives tomorrow.",
+      "popup": "Open the question of the day by itself in the diary",
       "toQuiz": "Go to the quiz",
       "week": "Last seven days: {{count}} answered",
       "sub": "One question, thirty seconds.",
