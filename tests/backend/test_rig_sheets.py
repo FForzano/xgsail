@@ -78,6 +78,22 @@ def test_edit_is_for_the_author_or_a_manager(rig, repo, monkeypatch, case):
         assert error.value.status_code == 403
 
 
+@pytest.mark.parametrize("session_boat", ["same", "other", None],
+                         ids=["own boat", "another boat", "missing"])
+def test_a_sheet_links_only_to_an_outing_of_its_boat(rig, monkeypatch, session_boat):
+    boat = uuid.uuid4()
+    session = None if session_boat is None else types.SimpleNamespace(
+        boat_id=boat if session_boat == "same" else uuid.uuid4())
+    monkeypatch.setattr(rig, "repos", types.SimpleNamespace(
+        sessions=types.SimpleNamespace(get=lambda _: session)))
+    if session_boat == "same":
+        rig._require_session(boat, uuid.uuid4())
+    else:
+        with pytest.raises(HTTPException) as error:
+            rig._require_session(boat, uuid.uuid4())
+        assert error.value.status_code == 404
+
+
 def test_every_row_needs_one_cell_per_band():
     with pytest.raises(ValidationError):
         RigSheetCreateModel(name="x", table={

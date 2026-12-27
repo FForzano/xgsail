@@ -41,6 +41,12 @@ def _editable_sheet(user, boat_id: uuid.UUID, sheet_id: uuid.UUID):
     return sheet
 
 
+def _require_session(boat_id: uuid.UUID, session_id: uuid.UUID) -> None:
+    session = repos.sessions.get(session_id)
+    if session is None or session.boat_id != boat_id:
+        raise HTTPException(404, "Session not found")
+
+
 def _photos(sheet_id: uuid.UUID) -> "list[dict]":
     """Confirmed uploads only: one that never happened neither shows nor
     takes a slot."""
@@ -48,9 +54,16 @@ def _photos(sheet_id: uuid.UUID) -> "list[dict]":
     return [media.image_ref(i) for i in images if i is not None and i.status == "processed"]
 
 
+def _activity_of(session_id: "uuid.UUID | None") -> "uuid.UUID | None":
+    """A session page is addressed under its activity."""
+    session = repos.sessions.get(session_id) if session_id else None
+    return session.activity_id if session else None
+
+
 def _payload(sheet, user, manager: bool) -> dict:
     return sheet.to_dict() | {
         "table": sheet.table,
+        "activity_id": _activity_of(sheet.session_id),
         "author": user_summary(sheet.created_by) if sheet.created_by else None,
         "can_edit": manager or sheet.created_by == user.id,
         "photos": _photos(sheet.id),
@@ -79,6 +92,8 @@ def list_sheets(boat_id: uuid.UUID, request: Request):
 @router.post("")
 def create_sheet(boat_id: uuid.UUID, body: RigSheetCreateModel, request: Request):
     user = _member(request, boat_id, write=True)
+    if body.session_id is not None:
+        _require_session(boat_id, body.session_id)
     sheet = repos.rig.create_sheet(boat_id, user.id, _data(body))
     return _one(user, boat_id, sheet.id)
 

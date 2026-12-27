@@ -1,7 +1,7 @@
 # Regolazioni: registro di rig tuning per barca
 
-Fase 1 implementata (scheda **Regolazioni** nel quaderno della barca); le altre sono
-da fare. Spunto: l'app
+Fasi 1 e 2 implementate (scheda **Regolazioni** nel quaderno della barca e
+"Regolazioni usate" nella pagina dell'uscita); le altre sono da fare. Spunto: l'app
 [Rig-Sense di Spinlock](https://apps.apple.com/us/app/spinlock-rig-sense/id1002143905),
 che ha due concetti, i **template** (quali controlli e quali fasce di vento) e i **log**
 (i valori messi quel giorno, con vento, mare e vele), più confronto storico, un
@@ -38,7 +38,9 @@ Dal [manuale](https://www.rssailingstore.com/files//9ce12a50-80a7-49fc-a566-a85f
 | template di classe | `frontend/src/components/rig/templates.ts`: solo nomi delle regolazioni e fasce |
 
 I template sono testo dell'interfaccia, quindi non stanno nel database. Un template di
-barca non serve: si copia una tabella esistente. `session_id` arriva con la fase 2.
+barca non serve: si copia una tabella esistente. Una scheda con `session_id` registra
+cosa si è usato in quell'uscita: è una copia, quindi cambiare la tabella di partenza non
+riscrive lo storico.
 
 Righe, fasce e celle stanno in colonne JSON validate dai DTO. Vele e fiocchi non sono un
 concetto a parte: sono una riga della tabella, o una scheda in più.
