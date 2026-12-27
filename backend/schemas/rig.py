@@ -1,5 +1,6 @@
 """Request DTOs of the rig tuning sheets."""
 
+import uuid
 from datetime import date
 from typing import Annotated, Optional
 
@@ -38,6 +39,7 @@ class RigTableModel(BaseModel):
 
 
 class RigSheetCreateModel(BaseModel):
+    session_id: Optional[uuid.UUID] = None
     name: SheetName
     table: RigTableModel
     base_band: Optional[int] = Field(default=None, ge=0, lt=MAX_BANDS)

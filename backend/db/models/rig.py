@@ -22,6 +22,10 @@ class RigSheetORM(UUIDPKMixin, TimestampMixin, Base):
     created_by: Mapped[Optional[uuid.UUID]] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
+    # Set when the sheet records what was used in one outing.
+    session_id: Mapped[Optional[uuid.UUID]] = mapped_column(
+        ForeignKey("sessions.id", ondelete="SET NULL"), nullable=True, index=True
+    )
     name: Mapped[str] = mapped_column(String, nullable=False)
     # {"bands": [{"from", "to"}], "rows": [{"name", "cells"}]}, shaped by the DTO.
     table: Mapped[dict] = mapped_column("table_data", JSON, nullable=False)

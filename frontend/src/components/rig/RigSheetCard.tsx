@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { Camera, ChevronDown, ChevronUp, Copy, Pencil, Star, Trash2, X } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -17,6 +18,8 @@ const MAX_PHOTOS = 3;
 export function RigSheetCard({
   sheet,
   manager,
+  inOuting,
+  windBand,
   onEdit,
   onCopy,
   onReference,
@@ -25,6 +28,10 @@ export function RigSheetCard({
 }: {
   sheet: RigSheet;
   manager: boolean;
+  /** Shown on the outing's own page: open, and no link back to it. */
+  inOuting: boolean;
+  /** Column of the outing's wind; the base one is lit otherwise. */
+  windBand: number | null;
   onEdit: () => void;
   onCopy: () => void;
   onReference: () => void;
@@ -32,7 +39,7 @@ export function RigSheetCard({
   onPhotosChanged: () => Promise<unknown>;
 }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(sheet.is_reference);
+  const [open, setOpen] = useState(inOuting || sheet.is_reference);
   const author = [sheet.author?.first_name, sheet.author?.last_name].filter(Boolean).join(" ");
   const meta = [sheet.sheet_date && fmtDate(sheet.sheet_date), author].filter(Boolean).join(" · ");
 
@@ -50,9 +57,14 @@ export function RigSheetCard({
       </button>
       {open && (
         <div className={styles.body}>
-          <RigGrid table={sheet.table} baseBand={sheet.base_band} />
+          <RigGrid table={sheet.table} baseBand={windBand ?? sheet.base_band} />
           {sheet.note && <RichText html={sheet.note} tier="basic" />}
           <Photos sheet={sheet} onChanged={onPhotosChanged} />
+          {!inOuting && sheet.session_id && sheet.activity_id && (
+            <Link to={`/diario/activities/${sheet.activity_id}/barche/${sheet.session_id}`}>
+              {t("rig.openOuting")}
+            </Link>
+          )}
           <div className={styles.actions}>
             {manager && (
               <Button variant="ghost" className="sf-btn--sm" aria-pressed={sheet.is_reference}

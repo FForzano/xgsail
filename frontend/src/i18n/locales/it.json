@@ -1975,6 +1975,15 @@
     }
   },
   "rig": {
+    "used": "Regolazioni usate",
+    "usedEmpty": "Segna come era regolata la barca in questa uscita.",
+    "addUsed": "Aggiungi regolazioni",
+    "startFrom": "Parti da",
+    "blankTable": "Tabella vuota",
+    "outingName": "Uscita del {{date}}",
+    "openOuting": "Apri l'uscita",
+    "estimatedWind": "Vento medio stimato: {{kts}} nodi",
+    "estimatedWindBand": "Vento medio stimato: {{kts}} nodi (fascia {{band}})",
     "tabShort": "Regolazioni",
     "wind": "Vento (nodi)",
     "new": "Nuova tabella",

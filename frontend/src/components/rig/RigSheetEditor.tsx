@@ -12,11 +12,13 @@ import styles from "./Rig.module.css";
 /** Explicit save: a half-typed table saved on close would pass for a real one. */
 export function RigSheetEditor({
   initial,
+  hint,
   busy,
   onSave,
   onClose,
 }: {
   initial: RigSheetDraft;
+  hint?: string;
   busy: boolean;
   onSave: (draft: RigSheetDraft) => void;
   onClose: () => void;
@@ -47,6 +49,7 @@ export function RigSheetEditor({
             value={draft.sheet_date ?? ""}
             onChange={(e) => setDraft({ ...draft, sheet_date: e.target.value || null })} />
         </div>
+        {hint && <p className="sf-muted">{hint}</p>}
         <RigGridEditor draft={draft} onChange={setDraft} />
         <RichTextField label={t("rig.note")} id="rig-note" minHeight="6rem"
           value={draft.note ?? ""}

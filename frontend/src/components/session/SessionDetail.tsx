@@ -18,6 +18,7 @@ import { buildTrack, medianIntervalMs, timeBounds, trackColor } from "@/componen
 import { MapView, type MapMark } from "@/components/race/MapView";
 import { Timeline } from "@/components/race/Timeline";
 import { SpeedChart } from "@/components/race/SpeedChart";
+import { SessionRig } from "@/components/rig/SessionRig";
 import { PlaybackIndicators } from "@/components/session/PlaybackIndicators";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
@@ -1043,6 +1044,10 @@ export function SessionDetail({
           onReanalyze={manager ? () => reanalyze.mutate() : undefined}
         />
       </div>
+
+      {/* Boat members only, see SessionRig. */}
+      <SessionRig boatId={s.boat_id} sessionId={sessionId} startedAt={s.started_at}
+        windKts={windSummary(analysis.data?.true_wind)?.meanKts ?? null} manager={manager} />
 
       {/* Renders nothing unless this viewer may see someone's health data —
           see HealthCard, which also handles the multi-crew case. */}

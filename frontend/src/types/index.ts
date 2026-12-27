@@ -1554,12 +1554,16 @@ export interface RigSheetDraft {
   base_band: number | null;
   note: string | null;
   sheet_date: string | null;
+  /** The outing it was used in; only read on create. */
+  session_id?: UUID | null;
 }
 
 export interface RigSheet extends RigSheetDraft {
   id: UUID;
   boat_id: UUID;
   is_reference: boolean;
+  /** Of the linked outing, to build its page URL. */
+  activity_id: UUID | null;
   created_at: string;
   author: { id: UUID; first_name?: string | null; last_name?: string | null } | null;
   can_edit: boolean;

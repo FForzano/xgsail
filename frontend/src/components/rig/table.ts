@@ -6,6 +6,16 @@ export const MAX_ROWS = 30;
 export const bandLabel = (band: RigBand): string =>
   band.to === null ? `${band.from}+` : `${band.from}-${band.to}`;
 
+/** The band a wind speed falls in; on a shared edge ("6-10" after "0-6") the
+ * upper one wins. Null in a gap between bands. */
+export function bandIndex(bands: RigBand[], kts: number): number | null {
+  for (let i = bands.length - 1; i >= 0; i--) {
+    const { from, to } = bands[i];
+    if (from <= kts && (to === null || kts <= to)) return i;
+  }
+  return null;
+}
+
 export function addRow(table: RigTable): RigTable {
   return { ...table, rows: [...table.rows, { name: "", cells: table.bands.map(() => "") }] };
 }
