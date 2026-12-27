@@ -31,6 +31,7 @@ from .osm_poi_repo import SqlOsmPoiRepo
 from .admin_log_repo import SqlAdminLogRepo
 from .gamification_repo import SqlGamificationRepo
 from .quiz_repo import SqlQuizRepo
+from .rig_repo import SqlRigRepo
 
 
 def build_sql_repos(blob: BlobStore, data_prefix: str) -> Repositories:
@@ -61,6 +62,7 @@ def build_sql_repos(blob: BlobStore, data_prefix: str) -> Repositories:
         admin_log=SqlAdminLogRepo(sf),
         gamification=SqlGamificationRepo(sf),
         quiz=SqlQuizRepo(sf),
+        rig=SqlRigRepo(sf),
     )
 
 

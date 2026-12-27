@@ -71,6 +71,7 @@ from .quiz import QuizAnswerModel, QuizDailyAnswerModel, QuizQuestionModel, Quiz
 from .post import PostCreateModel, PostUpdateModel
 from .note_template import NoteTemplateCreateModel, NoteTemplateUpdateModel
 from .live_recording import LiveRecordingUpsertModel
+from .rig import RigReferenceModel, RigSheetCreateModel, RigSheetUpdateModel
 
 __all__ = [
     "AppConfigUpdateModel",
@@ -96,6 +97,9 @@ __all__ = [
     "BoatMemberRoleModel",
     "BoatClassWriteModel",
     "BoatNoteCreateModel",
+    "RigReferenceModel",
+    "RigSheetCreateModel",
+    "RigSheetUpdateModel",
     "BoatNoteUpdateModel",
     "BoatNoteOrderModel",
     "ClubWriteModel",

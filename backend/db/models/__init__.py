@@ -15,6 +15,7 @@ from .group import GroupORM, UserGroupORM
 from .post import PostORM, PostImageORM
 from .boat import BoatClassORM, BoatORM, UserBoatORM, BoatPhotoORM, BoatNoteORM
 from .boat_claim import BoatClaimORM
+from .rig import RigSheetORM, RigSheetPhotoORM
 from .polar import PolarPointORM
 from .device import DeviceTypeORM, DeviceORM
 from .integration import IntegrationConnectionORM
@@ -44,6 +45,7 @@ from .osm_poi import OsmPoiORM, OsmPoiCellORM
 from .admin_access_log import AdminAccessLogORM
 
 __all__ = [
+    "RigSheetORM", "RigSheetPhotoORM",
     "AppConfigORM",
     "ImageORM",
     "FileORM",

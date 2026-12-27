@@ -1,0 +1,122 @@
+.list,
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.intro,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.intro p {
+  flex: 1 1 14rem;
+  margin: 0;
+  font-size: 0.85rem;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sf-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.head:focus-visible {
+  outline: 2px solid var(--sf-primary);
+  outline-offset: 2px;
+}
+.headText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.body {
+  margin-top: 0.75rem;
+}
+.grid {
+  font-variant-numeric: tabular-nums;
+}
+/* The control names stay in view while the wind bands scroll sideways. */
+.grid .control {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--sf-surface);
+}
+.grid .base {
+  background: color-mix(in srgb, var(--sf-primary) 14%, transparent);
+}
+.band {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.grid .knots {
+  width: 3.5rem;
+}
+.grid .name {
+  width: 9rem;
+}
+.grid .cell {
+  width: 6rem;
+}
+.baseToggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+}
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.photo {
+  position: relative;
+}
+.photo img {
+  display: block;
+  width: 6rem;
+  height: 6rem;
+  object-fit: cover;
+  border-radius: var(--sf-radius);
+}
+.photoRemove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: var(--sf-surface);
+}
+.upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.upload:focus-within {
+  outline: 2px solid var(--sf-primary);
+}

@@ -33,12 +33,13 @@ from backend.db.models import (
     ResultORM,
     SessionORM,
     UserBoatORM,
+    RigSheetORM,
 )
 from backend.repositories.sql.boat_repo import SqlBoatRepo
 
 _TABLES = [
     BoatORM.__table__, BoatClassORM.__table__, UserBoatORM.__table__, BoatClaimORM.__table__,
-    BoatNoteORM.__table__, BoatPhotoORM.__table__, SessionORM.__table__,
+    BoatNoteORM.__table__, BoatPhotoORM.__table__, RigSheetORM.__table__, SessionORM.__table__,
     DeviceORM.__table__, LiveRecordingORM.__table__, PolarPointORM.__table__,
     RegattaEntryORM.__table__, ResultORM.__table__, OfficialStandingsORM.__table__,
 ]

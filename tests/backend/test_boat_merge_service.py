@@ -20,13 +20,14 @@ from backend.db.models import (
     BoatClaimORM, BoatClassORM, BoatNoteORM, BoatORM, BoatPhotoORM, DeviceORM,
     LiveRecordingORM, OfficialStandingsORM, PolarPointORM, RegattaEntryORM,
     ResultORM, SessionORM, UserBoatORM,
+    RigSheetORM,
 )
 from backend.repositories.sql.boat_repo import SqlBoatRepo
 from backend.services import boat_merge
 
 _TABLES = [
     BoatORM.__table__, BoatClassORM.__table__, UserBoatORM.__table__, BoatClaimORM.__table__,
-    BoatNoteORM.__table__, BoatPhotoORM.__table__, SessionORM.__table__,
+    BoatNoteORM.__table__, BoatPhotoORM.__table__, RigSheetORM.__table__, SessionORM.__table__,
     DeviceORM.__table__, LiveRecordingORM.__table__, PolarPointORM.__table__,
     RegattaEntryORM.__table__, ResultORM.__table__, OfficialStandingsORM.__table__,
 ]

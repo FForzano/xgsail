@@ -412,7 +412,7 @@ One module per resource, registered in `routers/__init__.py`
 (`ALL_ROUTERS`): `app_config`, `legal`, `auth`, `users`, `rbac`, `admin`,
 `boats`, `clubs`, `groups`, `posts`, `note_templates`, `devices`,
 `integrations`, `activities`, `sessions`, `live_recordings`, `polars`,
-`regattas`, `racedays`, `races`, `quiz`, `device_api`, `imports`, `ingest`,
+`regattas`, `racedays`, `races`, `quiz`, `rig`, `device_api`, `imports`, `ingest`,
 `uploads`, `download`, `wind`, `osm_poi`, `system`, `video`.
 
 Principals differ per router: cookie- or Bearer-authenticated users
@@ -780,6 +780,13 @@ Capacitor plugin changes, which still require a store release.
   `boats.notes` (a single public Text column) was replaced by this
   table in revision `0047`, which migrated existing values into
   a first entry.
+- **Rig tuning tables (`rig_sheets`) are member-only, like the notebook, but any
+  member writes**: each edits their own, owner/admin edit all and pick the one
+  reference sheet. Never embed them in the boat payload, and `merge_into` has to
+  move them or merging a guest boat deletes them. Class templates hold control
+  names only (`components/rig/templates.ts`): the values in tuning guides belong
+  to sailmakers and class associations.
+
 - **A boat has two kinds of notes with two different audiences —
   don't gate one like the other.** `boat_notes` (the setup
   notebook) is readable by **any** boat member, `visitor` included.
