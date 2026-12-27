@@ -1,8 +1,9 @@
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import {
-  MAX_BANDS, MAX_ROWS, addBand, addRow, removeBand, removeRow,
+  MAX_BANDS, MAX_ROWS, addBand, addRow, bandLabel, removeBand, removeRow,
 } from "@/components/rig/table";
 import type { RigBand, RigSheetDraft } from "@/types";
 import styles from "./Rig.module.css";
@@ -16,7 +17,8 @@ export function RigGridEditor({ draft, onChange }: Props) {
   return (
     <>
       <div className="sf-tablewrap">
-        <table className={`sf-table ${styles.grid}`}>
+        <table className={`sf-table ${styles.grid} ${styles.edit}`}
+          style={{ "--rig-bands": bands.length } as CSSProperties}>
           <thead>
             <tr>
               <th scope="col" className={styles.control}>{t("rig.wind")}</th>
@@ -92,7 +94,7 @@ function Row({ index, draft, onChange }: Props & { index: number }) {
   return (
     <tr>
       <th scope="row" className={styles.control}>
-        <div className={styles.band}>
+        <div className={`${styles.band} ${styles.nameRow}`}>
           <input className={`sf-field__input ${styles.name}`} maxLength={60} value={row.name}
             aria-label={t("rig.controlName")}
             onChange={(e) => set({ ...row, name: e.target.value })} />
@@ -106,7 +108,7 @@ function Row({ index, draft, onChange }: Props & { index: number }) {
       {row.cells.map((cell, c) => (
         <td key={c}>
           <input className={`sf-field__input ${styles.cell}`} maxLength={40} value={cell}
-            aria-label={`${row.name} ${c + 1}`}
+            aria-label={`${row.name}, ${bandLabel(draft.table.bands[c])}`}
             onChange={(e) =>
               set({ ...row, cells: row.cells.map((v, i) => (i === c ? e.target.value : v)) })
             } />

@@ -2004,7 +2004,7 @@
     "unsetReference": "Remove as reference",
     "copy": "Copy",
     "copyName": "{{name}} (copy)",
-    "addPhoto": "Photo",
+    "addPhoto": "Add photo",
     "removePhoto": "Remove photo",
     "photoAlt": "Photo of {{name}}",
     "hint": "Your settings for each wind band.",

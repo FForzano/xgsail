@@ -3,7 +3,7 @@
 .switch {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 4px;
   background: var(--sf-bg-2);
   border: 1px solid var(--sf-border);
@@ -65,6 +65,28 @@
 }
 .switchOption[aria-selected="true"] .switchCount {
   background: color-mix(in srgb, var(--sf-primary-ink) 20%, transparent);
+}
+
+/* Three labels don't fit side by side on a phone: icon over label. */
+@media (max-width: 480px) {
+  .switch {
+    border-radius: 18px;
+  }
+  .switchThumb,
+  .switchOption {
+    border-radius: 14px;
+  }
+  .switchOption {
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 0.25rem;
+    font-size: 0.8rem;
+  }
+  .switchCount {
+    position: absolute;
+    top: 4px;
+    left: calc(50% + 0.7rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

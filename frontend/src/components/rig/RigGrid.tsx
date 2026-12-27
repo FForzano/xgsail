@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { bandLabel } from "@/components/rig/table";
 import type { RigTable } from "@/types";
@@ -8,8 +9,20 @@ export function RigGrid({ table, baseBand }: { table: RigTable; baseBand: number
   const { t } = useTranslation();
   const lit = (i: number) => (i === baseBand ? styles.base : undefined);
 
+  const wrap = useRef<HTMLDivElement>(null);
+
+  // On a phone the lit column can start off screen: bring it next to the names.
+  useLayoutEffect(() => {
+    const box = wrap.current;
+    const column = box?.querySelector<HTMLElement>(`thead .${styles.base}`);
+    const names = box?.querySelector<HTMLElement>(`thead .${styles.control}`);
+    if (!box || !column || !names) return;
+    const hidden = column.offsetLeft + column.offsetWidth > box.clientWidth;
+    box.scrollLeft = hidden ? column.offsetLeft - names.offsetWidth : 0;
+  }, [baseBand, table]);
+
   return (
-    <div className="sf-tablewrap">
+    <div className="sf-tablewrap" ref={wrap}>
       <table className={`sf-table ${styles.grid}`}>
         <thead>
           <tr>

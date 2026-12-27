@@ -35,6 +35,17 @@
   outline: 2px solid var(--sf-primary);
   outline-offset: 2px;
 }
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
 .headText {
   display: flex;
   flex: 1;
@@ -59,7 +70,9 @@
   z-index: 1;
   background: var(--sf-surface);
 }
-.grid .base {
+/* Outranks the table's row hover, which would otherwise unlight the column. */
+.grid .base,
+.grid tbody tr td.base {
   background: color-mix(in srgb, var(--sf-primary) 14%, transparent);
 }
 .band {
@@ -68,13 +81,25 @@
   gap: 0.25rem;
 }
 .grid .knots {
-  width: 3.5rem;
+  width: 2.6rem;
+  padding-inline: 0.25rem;
+  text-align: center;
+  /* The spinner would eat the two digits. */
+  appearance: textfield;
+}
+.knots::-webkit-inner-spin-button {
+  appearance: none;
+}
+/* Tighter than a read-only table, so five bands fit the desktop dialog. */
+.grid.edit tr > * {
+  padding-inline: 0.35rem;
 }
 .grid .name {
-  width: 9rem;
+  width: 9.5rem;
 }
 .grid .cell {
-  width: 6rem;
+  width: 100%;
+  min-width: 4.5rem;
 }
 .baseToggle {
   display: flex;
@@ -88,6 +113,26 @@
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   gap: 0.75rem;
   margin-bottom: 0.75rem;
+}
+.start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+.start p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+}
+.start label {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+.error {
+  margin: 0;
+  color: var(--sf-danger);
+  font-size: 0.85rem;
 }
 .photos {
   display: flex;
@@ -119,4 +164,43 @@
 }
 .upload:focus-within {
   outline: 2px solid var(--sf-primary);
+}
+
+/* On a phone each control's name takes its own line, so the values get the
+   whole width instead of what a name column leaves. */
+@media (max-width: 600px) {
+  /* Long control names wrap instead of pushing the values off screen. */
+  .grid:not(.edit) tbody .control {
+    max-width: 7.5rem;
+    white-space: normal;
+  }
+  .edit,
+  .edit thead,
+  .edit tbody {
+    display: block;
+  }
+  .edit tr {
+    display: grid;
+    grid-template-columns: repeat(var(--rig-bands), 7rem);
+  }
+  .edit tr > .control {
+    position: static;
+    grid-column: 1 / -1;
+    border-bottom: 0;
+    background: none;
+  }
+  .edit tbody td {
+    border-bottom: 0;
+  }
+  .nameRow,
+  .edit thead .control {
+    position: sticky;
+    left: 0;
+    width: min(100%, calc(100vw - 3rem));
+  }
+  .edit .name {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
 }
