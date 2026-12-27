@@ -8,7 +8,7 @@ FROM public.ecr.aws/lambda/python:3.12
 # so the binary is self-contained and identical on Lambda + local. curl already
 # ships in the base image (curl-minimal) — installing it conflicts, so we don't.
 RUN dnf install -y tar xz \
-    && curl -sL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o /tmp/ffmpeg.tar.xz \
+    && curl -fsSL --retry 5 --retry-all-errors --connect-timeout 30 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o /tmp/ffmpeg.tar.xz \
     && tar -xf /tmp/ffmpeg.tar.xz -C /tmp \
     && cp /tmp/ffmpeg-*-amd64-static/ffmpeg /usr/local/bin/ffmpeg \
     && chmod +x /usr/local/bin/ffmpeg \
