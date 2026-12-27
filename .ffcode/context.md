@@ -336,6 +336,8 @@ by the Impeccable design skill (`/impeccable …`) before any UI work:
   `global.css` stays the implementation. `.impeccable/design.json` is
   its sidecar (tonal ramps, shadows, component preview snippets) and is
   regenerated together with it.
+  `DESIGN.md` is compacted (`impeccable design-compact`): frontmatter and a
+  map. The full prose is in `.impeccable/design-full.md`; edit sections there.
 
 `DESIGN.md` describes the current flat, dark-only look on purpose; a
 more modern treatment is an open redesign, not a licence for a one-off

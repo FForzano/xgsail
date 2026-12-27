@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T00:00:00Z",
+  "generatedAt": "2026-12-27T00:00:00Z",
   "title": "Design System: XGSail",
   "extensions": {
     "colorMeta": {
@@ -346,6 +346,13 @@
       "description": "One pill per level; Brass for the levels reached.",
       "html": "<div class=\"ds-skill\"><div class=\"ds-skill-head\"><span class=\"ds-skill-name\">Virata</span><span class=\"ds-skill-level\">Livello 4 di 8</span></div><div class=\"ds-marks\"><span class=\"ds-mark ds-mark-on\"></span><span class=\"ds-mark ds-mark-on\"></span><span class=\"ds-mark ds-mark-on\"></span><span class=\"ds-mark ds-mark-on\"></span><span class=\"ds-mark\"></span><span class=\"ds-mark\"></span><span class=\"ds-mark\"></span><span class=\"ds-mark\"></span></div></div>",
       "css": ".ds-skill { font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; color:#eaf2f8; } .ds-skill-head { display:flex; justify-content:space-between; align-items:baseline; gap:0.75rem; } .ds-skill-name { font-weight:700; } .ds-skill-level { font-size:0.8rem; color:#9fb6c9; font-variant-numeric:tabular-nums; } .ds-marks { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; margin-top:0.45rem; } .ds-mark { height:7px; border-radius:999px; background:color-mix(in srgb,#9fb6c9 18%,transparent); } .ds-mark-on { background:#e3bd74; }"
+    },
+    {
+      "name": "Answer Option",
+      "kind": "button",
+      "description": "Quiz answer row: lettered chip and full-width bordered button; after answering it tints green or red.",
+      "html": "<button class=\"ds-option\"><span class=\"ds-option-letter\">A</span>Poggia e passa dietro</button>",
+      "css": ".ds-option{display:flex;align-items:center;gap:0.75rem;width:100%;min-height:52px;padding:0.55rem 0.8rem 0.55rem 0.55rem;border:1px solid #26506f;border-radius:10px;background:#0b1f33;color:#eaf2f8;font:inherit;line-height:1.3;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,opacity .18s,transform .18s}.ds-option:hover{border-color:#2f9be0}.ds-option:active{transform:scale(0.985)}.ds-option:focus-visible{outline:2px solid #2f9be0;outline-offset:2px}.ds-option-letter{display:grid;flex:none;place-items:center;width:32px;height:32px;border-radius:8px;font-size:0.9rem;font-weight:700;color:#2f9be0;background:color-mix(in srgb,#2f9be0 14%,transparent)}"
     }
   ],
   "narrative": {
@@ -422,5 +429,10 @@
       "Don't add a second font family to create hierarchy; use weight.",
       "Don't treat this file's flat tonal look as the design goal. The owner wants a more modern, on-trend treatment of surfaces and depth. That is open and belongs in a dedicated redesign pass (/impeccable new-work), which will replace this file. Until then, extend the existing system consistently instead of inventing a one-off \"modern\" look per page."
     ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "3b6fa07f339814ac41851e955a80e479db9fedf0fdc0336deb037936425ea1df"
   }
 }

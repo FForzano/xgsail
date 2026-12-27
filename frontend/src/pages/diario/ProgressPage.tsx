@@ -24,7 +24,7 @@ import { Section } from "@/components/ui/Section";
 import { Spinner } from "@/components/ui/Spinner";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { MonthBars, monthBarsLabel } from "@/components/diario/ProgressStrip";
-import { fmtDate, fmtDistance, fmtDuration, fmtKnots } from "@/utils/format";
+import { fmtDate, fmtDistance, fmtDuration, fmtKnots, locale } from "@/utils/format";
 import styles from "./ProgressPage.module.css";
 
 /** Volume only, on purpose: outings, days, miles, hours, personal records.
@@ -41,7 +41,7 @@ const BEST_ICONS = {
 } as const;
 
 function fmtKcal(value: number): string {
-  return `${Math.round(value).toLocaleString()} kcal`;
+  return `${Math.round(value).toLocaleString(locale())} kcal`;
 }
 
 function bestValue(best: ProgressBest): string {
