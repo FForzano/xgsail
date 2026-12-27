@@ -1,0 +1,57 @@
+/* Buoyage marks keep their regulation colours, whatever the theme: that is the
+   information. Same exception as the signal flags. */
+.figure {
+  --flag-red: #d4202c;
+  --flag-green: #1f9d4a;
+  --flag-yellow: #f6d11a;
+  --flag-black: #14161a;
+  --flag-white: #f6f6f2;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  background: radial-gradient(circle at 50% 40%, var(--sf-surface), var(--sf-bg) 120%);
+}
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.buoy {
+  width: min(24%, 8rem);
+  height: auto;
+  overflow: visible;
+}
+.row[data-count="1"] .buoy {
+  width: min(40%, 10rem);
+}
+.sea {
+  fill: var(--sf-primary);
+  opacity: 0.22;
+}
+.foam {
+  fill: var(--sf-border);
+}
+.red {
+  fill: var(--flag-red);
+}
+.green {
+  fill: var(--flag-green);
+}
+.yellow {
+  fill: var(--flag-yellow);
+}
+.black {
+  fill: var(--flag-black);
+  stroke: var(--sf-border);
+  stroke-width: 0.4;
+}
+.white {
+  fill: var(--flag-white);
+}
+.cross {
+  stroke: var(--flag-yellow);
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+}

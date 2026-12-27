@@ -6,7 +6,7 @@ import { useQuizDaily, useQuizDailyAnswer } from "@/hooks/useQuiz";
 import { DailyRecap } from "@/components/quiz/DailyRecap";
 import { DailyWeek } from "@/components/quiz/DailyWeek";
 import { shuffled } from "@/components/quiz/QuestionBoard";
-import { TacticFigure } from "@/components/quiz/TacticFigure";
+import { FigureView } from "@/components/quiz/FigureView";
 import { pickLang } from "@/components/quiz/labels";
 import type { QuizDaily } from "@/types";
 import styles from "./DailyQuestion.module.css";
@@ -138,7 +138,7 @@ export function DailyQuestion({ embedded = false }: { embedded?: boolean }) {
       aria-label={t("quiz.daily.title")}
     >
       {!embedded && <Head done={!!given} />}
-      {question.figure && <TacticFigure figure={question.figure} />}
+      {question.figure && <FigureView figure={question.figure} />}
       <p className={styles.prompt}>{prompt}</p>
       <Options
         question={question}

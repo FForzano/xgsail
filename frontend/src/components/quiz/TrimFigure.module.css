@@ -1,0 +1,46 @@
+.figure {
+  margin: 0;
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  background: radial-gradient(circle at 50% 40%, var(--sf-surface), var(--sf-bg) 120%);
+  overflow: hidden;
+}
+.svg {
+  display: block;
+  width: 100%;
+  max-height: min(52vh, 380px);
+}
+.stay {
+  stroke: var(--sf-muted);
+  stroke-width: 1;
+  fill: none;
+}
+.sail {
+  fill: var(--sf-surface);
+  stroke: var(--sf-border);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+.wind {
+  fill: none;
+  stroke: var(--sf-primary);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tell {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.windward {
+  stroke: var(--sf-text);
+  opacity: 0.55;
+}
+.leeward {
+  stroke: var(--sf-warning);
+}
+.key {
+  fill: var(--sf-muted);
+  font-weight: 600;
+}

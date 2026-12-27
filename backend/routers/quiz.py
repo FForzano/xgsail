@@ -25,8 +25,17 @@ def _fields(body: QuizQuestionModel) -> dict:
             "figure": body.figure and body.figure.model_dump(mode="json")}
 
 
-def _asked(content: "dict | None") -> "dict | None":
-    return content and {"prompt": content["prompt"], "options": content["options"]}
+def _asked(content: "dict | None", figures: "list | None" = None) -> "dict | None":
+    """What a sailor may see before answering. The option drawings are shared
+    by both languages, so both sides take them from the Italian content."""
+    return content and {"prompt": content["prompt"], "options": content["options"],
+                        "option_figures": figures}
+
+
+def _both(question) -> dict:
+    figures = question.content_it.get("option_figures")
+    return {"content_it": _asked(question.content_it, figures),
+            "content_en": _asked(question.content_en, figures)}
 
 
 @router.get("")
@@ -51,9 +60,7 @@ def new_round(request: Request, topic_id: "uuid.UUID | None" = None):
     user = require_user(request)
     questions = {q.id: q for q in repos.quiz.list_questions(topic_id, published_only=True)}
     return [
-        {"id": q.id, "topic_id": q.topic_id,
-         "content_it": _asked(q.content_it), "content_en": _asked(q.content_en),
-         "figure": q.figure}
+        {"id": q.id, "topic_id": q.topic_id, **_both(q), "figure": q.figure}
         for q in (questions[i] for i in quiz.pick_round(list(questions), _state(user)))
     ]
 
@@ -101,8 +108,7 @@ def daily(day: date, request: Request):
         "day": day,
         "question": question and {
             "id": question.id,
-            "content_it": _asked(question.content_it),
-            "content_en": _asked(question.content_en),
+            **_both(question),
             "figure": question.figure,
         },
         "answer": {"choice": week[day][0], **_verdict(question, week[day][1])}

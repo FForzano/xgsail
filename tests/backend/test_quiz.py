@@ -288,6 +288,53 @@ def test_a_figure_is_data_with_capped_size_and_no_extras():
             _with_figure(bad)
 
 
+def test_a_figure_without_a_kind_is_a_tactical_plan_and_dumps_with_one():
+    figure = _with_figure(_figure()).figure
+    assert figure.kind == "tactic"
+    assert figure.model_dump(mode="json")["kind"] == "tactic"
+
+
+def test_each_kind_of_figure_is_checked_for_its_own_fields():
+    ok = [
+        {"kind": "flag", "alt_it": "x", "flags": [{"code": "N"}]},
+        {"kind": "flag", "alt_it": "x", "flags": [
+            {"field": "blue", "layers": [{"shape": "rect", "color": "white", "x": 30, "y": 20, "w": 30, "h": 20}]}]},
+        {"kind": "knot", "alt_it": "x", "id": "bowline", "step": 2},
+        {"kind": "knot", "alt_it": "x", "strands": [{"points": [[1, 1], [9, 9]], "role": "standing"}]},
+        {"kind": "parts", "alt_it": "x", "highlight": ["vang"]},
+        {"kind": "trim", "alt_it": "x", "telltales": [{"height": 40, "side": "windward", "state": "lifting"}]},
+        {"kind": "buoy", "alt_it": "x", "types": ["north"]},
+    ]
+    for figure in ok:
+        assert _with_figure(figure).figure.kind == figure["kind"]
+    for bad in (
+        {"kind": "flag", "alt_it": "x", "flags": [{"code": "N1"}]},
+        {"kind": "flag", "alt_it": "x", "flags": [{"code": "N", "field": "red"}]},
+        {"kind": "flag", "alt_it": "x", "flags": []},
+        {"kind": "flag", "alt_it": "x", "flags": [{"field": "red", "layers": [
+            {"shape": "rect", "color": "pink", "x": 0, "y": 0, "w": 1, "h": 1}]}]},
+        {"kind": "knot", "alt_it": "x"},
+        {"kind": "knot", "alt_it": "x", "id": "bowline", "strands": [{"points": [[1, 1], [2, 2]]}]},
+        {"kind": "parts", "alt_it": "x", "highlight": ["wing"]},
+        {"kind": "trim", "alt_it": "x", "telltales": []},
+        {"kind": "buoy", "alt_it": "x", "types": ["flying"]},
+        {"kind": "video", "alt_it": "x"},
+    ):
+        with pytest.raises(ValueError):
+            _with_figure(bad)
+
+
+def test_options_can_carry_a_figure_each():
+    flag = {"kind": "flag", "alt_it": "N", "flags": [{"code": "N"}]}
+    base = {"topic_id": str(uuid.uuid4()), "correct_index": 0}
+    q = QuizQuestionModel.model_validate({
+        **base, "content_it": {"prompt": "?", "options": ["1", "2"], "option_figures": [flag, None]}})
+    assert q.content_it.option_figures[0].flags[0].code == "N"
+    with pytest.raises(ValueError):
+        QuizQuestionModel.model_validate({
+            **base, "content_it": {"prompt": "?", "options": ["1", "2"], "option_figures": [flag]}})
+
+
 def test_the_starter_bank_ships_some_tactical_figures(repo):
     _run(repo, "upgrade")
     drawn = [q for q in repo.list_questions(published_only=True) if q.figure]

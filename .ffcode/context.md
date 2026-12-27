@@ -1301,9 +1301,17 @@ Capacitor plugin changes, which still require a store release.
   would count as learned and move `last_answered_at`. Today's question is fixed
   lazily in `quiz_daily`: don't recompute it on read (`docs/quiz.md`).
 - **A quiz figure is stored as the author wrote it, so the client fills in the
-  defaults.** The starter bank omits empty lists, and a migration cannot import
-  the schema, so `TacticFigure`/`parseFigure` go through `withDefaults`
-  (`components/quiz/figure.ts`); drawing a raw figure crashed the page.
+  defaults.** The starter bank omits empty lists and the `kind`, and a migration
+  cannot import the schema, so every figure goes through `withDefaults`
+  (`components/quiz/figure.ts`) before it is drawn; drawing a raw figure crashed
+  the page. A figure without a `kind` is a tactical plan (`with_kind` on the
+  backend, the `default` branch in `FigureView`); a new kind needs a model in
+  `schemas/quiz_figure.py`, a type, a `withDefaults` case and a `FigureView` case
+  together. Option drawings live in `content_it.option_figures` (aligned to
+  `options`, same length enforced) and `GET /round`/`/daily` copy them into the
+  English content too. Catalogue names (flag codes, knot ids, part ids) are
+  validated by the backend but drawn by the client: a name the client lacks draws
+  nothing, so add to both.
 
 If new gotchas turn up (a non-obvious break, a silent trap), add them
 here — this is the highest-value section for avoiding a wrong change.

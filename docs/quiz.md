@@ -39,20 +39,35 @@ round, a tier or "learned".
   `{day, choice}` (409 if already answered), `GET /api/quiz/manage/daily/questions`;
   managing a question with no topic uses the same create/update/delete endpoints.
 
-## Tactical figures
+## Figures
 
-A question may carry a diagram (`quiz_questions.figure`, JSON): a 100 x 100 plan
-with the wind from the top unless `wind_from` says otherwise, `y` growing
-downwards and a heading of 0 pointing up. It holds marks, dashed or solid guide
-lines (laylines, the start line), routes with an arrow, boats (heading, tone
-`a`/`b`/`c`) and short notes, plus a required `alt_it` (and optional `alt_en`)
-that is the figure's accessible description. The client draws it as SVG from
-these numbers (`TacticFigure`), so a figure is data, never markup, and every
-list and coordinate is capped in `backend/schemas/quiz_figure.py`. Labels are
+A question may carry a drawing (`quiz_questions.figure`, JSON), and each option
+may carry one of its own (`content_it.option_figures`, one entry per option,
+`null` for a plain one, shared by both languages; the option text stays as the
+caption). A figure is data, never markup: the client draws SVG from it
+(`FigureView` picks the renderer from `kind`), `alt_it` is required (`alt_en`
+optional) as the accessible description, and every list and coordinate is capped
+in `backend/schemas/quiz_figure.py`. A figure with no `kind` is a tactical plan,
+which is what every figure was before the others existed. No migration was
+needed: both live in JSON columns.
+
+| `kind` | Draws | Notes |
+|---|---|---|
+| `tactic` | a 100 x 100 plan: marks, guide lines (optionally arrowed), routes, boats, `zones` (sectors: no-go zone, wind shadow, light sectors), notes | wind from the top unless `wind_from`; `show_wind: false` hides the arrow; tones `a`/`b`/`c`/`n` |
+| `flag` | 1 to 4 signal flags | `code` (A to Z, `black`, `orange`, `blue`) or a `field` plus `layers` (rect, circle, poly) on a 90 x 60 canvas; `outline` rect/swallow/pennant |
+| `knot` | a catalogue knot is one continuous rope per strand with a height per point, so what passes over what comes from the geometry (or, for `weave` knots, from alternating along the rope); hand-made `strands` are painted in the order given | `id` (`bowline`, `figure_eight`, `reef`, `clove_hitch`) or hand-made `strands`; `step` (1–12) draws a catalogue knot only up to that fraction of each rope's length, so a question can ask for the next move |
+| `parts` | a dinghy with named parts pinned | `highlight` parts, `names` all/highlight/none; names are translated by part id |
+| `trim` | a jib with telltales | `height` 0 to 100, `side` windward/leeward, `state` streaming/lifting/stalled |
+| `buoy` | 1 to 4 buoyage marks (IALA A) | `port`, `starboard`, the four cardinals, `safe_water`, `isolated_danger`, `special` |
+
+The catalogues (flags, knots, parts, buoys) live in the client; the backend only
+checks the names. Flags and buoys keep their regulation colours whatever the
+theme (the one exception to the token rule, see `DESIGN.md`). Labels are
 language-neutral on purpose (A, B, 12°): the prompt and options carry the words,
 and options never rely on colour alone. Admins edit the JSON in the question
-form, with a live preview. The starter bank has three (crossing on opposite
-tacks, the favoured end of the start line, an early layline).
+form, with a live preview of the figure and of the option drawings. Drafts of
+five tactical questions to insert from the admin panel are in
+`docs/plans/quiz-tactics-questions.md`.
 
 ## Where it shows
 

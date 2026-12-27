@@ -1,0 +1,78 @@
+.figure {
+  margin: 0;
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  background: radial-gradient(circle at 50% 40%, var(--sf-surface), var(--sf-bg) 120%);
+  overflow: hidden;
+}
+.svg {
+  display: block;
+  width: 100%;
+  max-height: min(52vh, 380px);
+  margin: 0 auto;
+}
+.halo,
+.strandHalo,
+.edge,
+.fill,
+.sheen,
+.postBody {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: butt;
+}
+/* the halo is what cuts a rope out of the one it passes over */
+.halo,
+.strandHalo {
+  stroke: var(--sf-surface);
+  stroke-width: 11;
+}
+.strandHalo {
+  stroke-linecap: round;
+}
+.edge {
+  stroke: var(--sf-bg);
+  stroke-width: 7.4;
+}
+.fill {
+  stroke-width: 5;
+}
+.round {
+  stroke-linecap: round;
+}
+.standing {
+  stroke: var(--sf-primary);
+}
+.working {
+  stroke: var(--sf-warning);
+}
+.other {
+  stroke: var(--sf-text);
+}
+.dotStanding {
+  fill: var(--sf-primary);
+}
+.dotWorking {
+  fill: var(--sf-warning);
+}
+.dotOther {
+  fill: var(--sf-text);
+}
+.sheen {
+  stroke: rgb(255 255 255 / 0.3);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+.postBody {
+  stroke: color-mix(in srgb, var(--sf-muted) 40%, var(--sf-bg));
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+.note {
+  font-weight: 600;
+  fill: var(--sf-muted);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--sf-bg);
+  stroke-width: 1.2px;
+}

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Check, X } from "lucide-react";
 import type { QuizAsked, QuizFigure, QuizVerdict } from "@/types";
-import { TacticFigure } from "@/components/quiz/TacticFigure";
+import { FigureView } from "@/components/quiz/FigureView";
 import { pickLang } from "@/components/quiz/labels";
 import styles from "./QuestionBoard.module.css";
 
@@ -47,6 +47,8 @@ export function QuestionBoard({
   const content = pickLang(i18n.language, it, en);
   const order = useMemo(() => shuffled(it.options.length), [it.options.length]);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const drawn = it.option_figures ?? [];
+  const pictured = drawn.some(Boolean);
 
   useEffect(() => {
     if (!verdict) return;
@@ -57,8 +59,8 @@ export function QuestionBoard({
   return (
     <>
       <h1 className={styles.prompt}>{content.prompt}</h1>
-      {figure && <TacticFigure figure={figure} />}
-      <div className={styles.options}>
+      {figure && <FigureView figure={figure} />}
+      <div className={`${styles.options} ${pictured ? styles.pictured : ""}`}>
         {order.map((original, slot) => {
           const right = verdict?.correct_index === original;
           const wrong = !!verdict && choice === original && !right;
@@ -86,7 +88,10 @@ export function QuestionBoard({
                   "ABCDEF"[slot]
                 )}
               </span>
-              <span>{content.options[original]}</span>
+              <span className={styles.caption}>
+                {drawn[original] && <FigureView figure={drawn[original]} />}
+                <span>{content.options[original]}</span>
+              </span>
             </button>
           );
         })}

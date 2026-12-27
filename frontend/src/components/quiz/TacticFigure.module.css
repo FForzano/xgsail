@@ -23,6 +23,20 @@
   stroke: var(--sf-primary);
   fill: var(--sf-primary);
 }
+.toneN {
+  stroke: var(--sf-text);
+  fill: var(--sf-text);
+}
+.zone {
+  fill-opacity: 0.16;
+  stroke-opacity: 0.7;
+  stroke-width: 0.4;
+}
+.arrowed {
+  stroke: var(--sf-text);
+  stroke-width: 0.8;
+  opacity: 1;
+}
 .path {
   fill: none;
   stroke-width: 0.9;

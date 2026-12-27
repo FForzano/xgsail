@@ -1,4 +1,4 @@
-import { withDefaults } from "@/components/quiz/figure";
+import { FIGURE_KINDS, withDefaults } from "@/components/quiz/figure";
 import type { QuizFigure, QuizQuestion, QuizQuestionFields, UUID } from "@/types";
 
 const OPTION_ROWS = 4;
@@ -15,6 +15,8 @@ export interface QuestionForm {
   source: string;
   /** The diagram as JSON text; empty for none. */
   figure: string;
+  /** One drawing per option row as a JSON array (null for a plain one); empty for none. */
+  optionFigures: string;
   published: boolean;
 }
 
@@ -32,8 +34,28 @@ export function toQuestionForm(question: QuizQuestion | null): QuestionForm {
     correct: question?.correct_index ?? 0,
     source: question?.source_ref ?? "",
     figure: question?.figure ? JSON.stringify(question.figure, null, 1) : "",
+    optionFigures: question?.content_it.option_figures?.some(Boolean)
+      ? JSON.stringify(rows2(question.content_it.option_figures), null, 1)
+      : "",
     published: question?.published ?? true,
   };
+}
+
+const rows2 = (figures: (QuizFigure | null)[]) =>
+  Array.from({ length: OPTION_ROWS }, (_, i) => figures[i] ?? null);
+
+/** The option drawings, aligned to the four rows; "bad" when the text is not an
+ * array of figures. Null entries are plain options. */
+export function parseOptionFigures(text: string): (QuizFigure | null)[] | null | "bad" {
+  if (!text.trim()) return null;
+  try {
+    const raw = JSON.parse(text) as unknown;
+    if (!Array.isArray(raw)) return "bad";
+    const figures = raw.map((entry) => (entry === null ? null : parseFigure(JSON.stringify(entry))));
+    return figures.some((f, i) => f === null && raw[i] !== null) ? "bad" : figures;
+  } catch {
+    return "bad";
+  }
 }
 
 /** The figure text as a figure with every list present, as the server stores
@@ -44,6 +66,7 @@ export function parseFigure(text: string): QuizFigure | null {
   try {
     const raw = JSON.parse(text) as Partial<QuizFigure> | null;
     if (!raw || typeof raw !== "object" || typeof raw.alt_it !== "string") return null;
+    if (raw.kind !== undefined && !(FIGURE_KINDS as readonly string[]).includes(raw.kind)) return null;
     return withDefaults(raw as QuizFigure);
   } catch {
     return null;
@@ -55,7 +78,7 @@ export function parseFigure(text: string): QuizFigure | null {
 export function toQuestionFields(
   topicId: UUID | null,
   form: QuestionForm,
-): QuizQuestionFields | "needOptions" | "needEnglish" | "badFigure" {
+): QuizQuestionFields | "needOptions" | "needEnglish" | "badFigure" | "badOptionFigures" {
   const used = form.options.flatMap((option, i) => (option.trim() ? [i] : []));
   if (used.length < 2 || !used.includes(form.correct)) return "needOptions";
 
@@ -72,12 +95,17 @@ export function toQuestionFields(
   const figure = parseFigure(form.figure);
   if (form.figure.trim() && !figure) return "badFigure";
 
+  const drawn = parseOptionFigures(form.optionFigures);
+  if (drawn === "bad") return "badOptionFigures";
+  const optionFigures = drawn?.some(Boolean) ? used.map((i) => drawn[i] ?? null) : null;
+
   return {
     topic_id: topicId,
     content_it: {
       prompt: form.prompt,
       options: used.map((i) => form.options[i]!),
       explanation: form.explanation,
+      ...(optionFigures ? { option_figures: optionFigures } : {}),
     },
     content_en: english
       ? {

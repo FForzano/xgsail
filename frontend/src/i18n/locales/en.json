@@ -1331,7 +1331,9 @@
       "dailyHint_other": "{{count}} questions in the pool",
       "figure": "Tactical diagram",
       "figureJson": "Diagram (JSON)",
-      "badFigure": "The diagram is not valid JSON with alternative text (alt_it)."
+      "badFigure": "The diagram is not valid JSON with alternative text (alt_it).",
+      "optionFiguresJson": "Option drawings (JSON, one entry per row, null for none)",
+      "badOptionFigures": "The option drawings are not a JSON list of valid figures with alt text."
     }
   },
   "updateRequired": {
@@ -1941,7 +1943,34 @@
       "yourAnswer": "Your answer"
     },
     "figure": {
-      "wind": "WIND"
+      "wind": "WIND",
+      "windward": "Windward side",
+      "leeward": "Leeward side",
+      "parts": {
+        "hull": "Hull",
+        "bow": "Bow",
+        "stern": "Stern",
+        "mast": "Mast",
+        "boom": "Boom",
+        "mainsail": "Mainsail",
+        "jib": "Jib",
+        "forestay": "Forestay",
+        "shrouds": "Shrouds",
+        "rudder": "Rudder",
+        "tiller": "Tiller",
+        "centreboard": "Centreboard",
+        "vang": "Vang",
+        "mainsheet": "Mainsheet",
+        "jibsheet": "Jib sheet",
+        "halyard": "Halyard",
+        "cunningham": "Cunningham",
+        "luff": "Luff",
+        "leech": "Leech",
+        "foot": "Foot",
+        "head": "Head",
+        "tack": "Tack",
+        "clew": "Clew"
+      }
     }
   }
 }
