@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ChevronRight } from "lucide-react";
 import { useQuizOverview } from "@/hooks/useQuiz";
 import { useCapabilities } from "@/hooks/useCapabilities";
 import { DailyQuestion } from "@/components/quiz/DailyQuestion";
+import { dailyPopupEnabled, setDailyPopupEnabled } from "@/components/quiz/dailyPopupPref";
 import { Emblem } from "@/components/game/Emblem";
 import { QUIZ_ICONS, pickLang } from "@/components/quiz/labels";
 import { BackLink } from "@/components/ui/BackLink";
@@ -53,6 +55,7 @@ export function QuizHubPage() {
       <HubHead />
 
       <DailyQuestion />
+      <DailyPopupToggle />
 
       {topics.length === 0 ? (
         <EmptyState>{t("quiz.empty")}</EmptyState>
@@ -70,6 +73,25 @@ export function QuizHubPage() {
         </>
       )}
     </div>
+  );
+}
+
+function DailyPopupToggle() {
+  const { t } = useTranslation();
+  const [on, setOn] = useState(dailyPopupEnabled);
+
+  return (
+    <label className="sf-check">
+      <input
+        type="checkbox"
+        checked={on}
+        onChange={(e) => {
+          setDailyPopupEnabled(e.target.checked);
+          setOn(e.target.checked);
+        }}
+      />
+      <span>{t("quiz.daily.popup")}</span>
+    </label>
   );
 }
 

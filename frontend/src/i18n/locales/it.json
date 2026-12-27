@@ -1935,6 +1935,7 @@
       "invite": "Una sola domanda, fuori dai percorsi.",
       "none": "Oggi non c'è nessuna domanda.",
       "tomorrow": "Una sola risposta al giorno: la prossima arriva domani.",
+      "popup": "Apri da sola la domanda del giorno nel diario",
       "toQuiz": "Vai al quiz",
       "week": "Ultimi sette giorni: {{count}} risposte",
       "sub": "Una domanda, trenta secondi.",

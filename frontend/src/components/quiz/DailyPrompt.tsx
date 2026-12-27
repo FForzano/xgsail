@@ -4,6 +4,7 @@ import { Sun } from "lucide-react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { DailyQuestion } from "@/components/quiz/DailyQuestion";
 import { useQuizDaily } from "@/hooks/useQuiz";
+import { dailyPopupEnabled } from "@/components/quiz/dailyPopupPref";
 import styles from "./DailyPrompt.module.css";
 
 const OFFERED_KEY = "sf_quiz_daily_offered";
@@ -16,9 +17,9 @@ function offeredToday(day: string): boolean {
   }
 }
 
-/** The question of the day, offered once a day in a sheet and then kept behind
- * a small sun button (dotted while unanswered): never a permanent block of the
- * diary. Closing the sheet is enough to be left alone until tomorrow. */
+/** The question of the day, kept behind a small sun button (dotted while
+ * unanswered): never a permanent block of the diary. Only who opted in gets it
+ * opened once a day; closing the sheet then lasts until tomorrow. */
 export function DailyPrompt() {
   const { t } = useTranslation();
   const { data } = useQuizDaily();
@@ -27,7 +28,7 @@ export function DailyPrompt() {
   const pending = !!data?.question && !data.answer;
 
   useEffect(() => {
-    if (!day || !pending || offeredToday(day)) return;
+    if (!day || !pending || !dailyPopupEnabled() || offeredToday(day)) return;
     try {
       localStorage.setItem(OFFERED_KEY, day);
     } catch {

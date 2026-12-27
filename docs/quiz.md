@@ -73,14 +73,14 @@ five tactical questions to insert from the admin panel are in
 
 `/quiz` (topics and the question of the day), `/quiz/daily` and `/quiz/:topicId`
 (a round, `all` for mixed). The question of the day (`DailyQuestion`) is answered in place, with no page in
-between. In the diary it is never a block of the page: `DailyPrompt` opens it once a
-day in a bottom sheet (the day is remembered in `localStorage`, `sf_quiz_daily_offered`;
-closing the sheet means being left alone until tomorrow) and keeps it behind a small
-sun button in the diary toolbar, dotted while unanswered. On Progress and the hub it
+between. In the diary it is never a block of the page: `DailyPrompt` keeps it behind a
+small sun button in the diary toolbar, dotted while unanswered. The bottom sheet opens
+by itself only for who ticked the box on `/quiz` (off by default, per device,
+`sf_quiz_daily_popup`), and then once a day (`sf_quiz_daily_offered`). On Progress and the hub it
 is a card inline (open) or one slim row linking to `/quiz` (answered). A round is offered by one row on
 Progress and by a dismissible row in the diary, after the second entry, hidden on a
 day already played and for a week once closed. The sheet is the quiz's only popup,
-once a day; no count badges, no notifications. Reopened after answering, the sheet and
+opt-in and once a day; no count badges, no notifications. Reopened after answering, the sheet and
 `/quiz/daily` show a recap (outcome, right answer, explanation, week), never the question
 and its options again.
 
