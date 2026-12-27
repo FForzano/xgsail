@@ -1,8 +1,15 @@
 // Shared date/number formatters (timezone-safe: full timestamps go through
 // Date, bare YYYY-MM-DD dates are noon-anchored so they don't shift a day).
 
+import i18n from "@/i18n";
 import { unitsStore } from "@/stores/unitsStore";
 import { normalizeDeg } from "@/utils/geo";
+
+/** Dates and numbers follow the app's language. The browser's regional format
+ * is kept when it is of that same language (en-GB vs en-US). */
+export function locale(): string {
+  return navigator.language?.startsWith(i18n.language) ? navigator.language : i18n.language;
+}
 
 const KN_TO_KMH = 1.852;
 const MS_TO_KN = 1.943844;
@@ -16,7 +23,7 @@ export function msToKnots(ms: number): number {
 export function fmtDate(date?: string | null): string {
   if (!date) return "—";
   const d = date.length === 10 ? new Date(date + "T12:00:00") : new Date(date);
-  return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  return d.toLocaleDateString(locale(), { day: "numeric", month: "short", year: "numeric" });
 }
 
 /** Span of a multi-day event (a regatta, an entry's validity). Collapses to a
@@ -30,7 +37,7 @@ export function fmtDateRange(start?: string | null, end?: string | null): string
 
 export function fmtDateTime(ts?: string | null): string {
   if (!ts) return "—";
-  return new Date(ts).toLocaleString(undefined, {
+  return new Date(ts).toLocaleString(locale(), {
     day: "numeric",
     month: "short",
     hour: "2-digit",
@@ -42,7 +49,7 @@ export function fmtDateTime(ts?: string | null): string {
  * people remember an outing by and the short form reads like a log entry. */
 export function fmtDateTimeLong(ts?: string | null): string {
   if (!ts) return "—";
-  return new Date(ts).toLocaleString(undefined, {
+  return new Date(ts).toLocaleString(locale(), {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -52,7 +59,7 @@ export function fmtDateTimeLong(ts?: string | null): string {
 }
 
 export function fmtTime(ms: number): string {
-  return new Date(ms).toLocaleTimeString(undefined, {
+  return new Date(ms).toLocaleTimeString(locale(), {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",

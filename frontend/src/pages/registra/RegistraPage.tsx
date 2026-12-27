@@ -18,7 +18,7 @@ import * as nativeWatch from "@/services/nativeWatch";
 import { ERROR_LOCATION_SERVICES_DISABLED, ERROR_PERMISSION_DENIED } from "@/services/nativeRecording";
 import type { RecordingMeta } from "@/services/nativeRecording";
 import { activityDisplayName } from "@/utils/activityName";
-import { fmtDuration, userLabel } from "@/utils/format";
+import { fmtDuration, userLabel, locale } from "@/utils/format";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
@@ -292,7 +292,7 @@ function RecordingRow({
   return (
     <Card>
       <p className="sf-field__label">
-        {new Date(recording.startedAt).toLocaleString()} — {boatName}
+        {new Date(recording.startedAt).toLocaleString(locale())} — {boatName}
       </p>
       <p className="sf-muted">
         {!online && (recording.status === "stopped" || recording.status === "failed")

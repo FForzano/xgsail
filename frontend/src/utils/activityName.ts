@@ -1,3 +1,4 @@
+import { locale } from "@/utils/format";
 import type { Activity } from "@/types";
 
 function timeOfDayKey(hour: number): "morning" | "afternoon" | "evening" | "night" {
@@ -19,6 +20,6 @@ export function activityDisplayName(
   if (!a.started_at) return t(`activities.types.${a.type}`);
   const d = new Date(a.started_at);
   const period = t(`activities.timeOfDay.${timeOfDayKey(d.getHours())}`);
-  const date = d.toLocaleDateString(undefined, { day: "numeric", month: "long" });
+  const date = d.toLocaleDateString(locale(), { day: "numeric", month: "long" });
   return `${period} - ${date}`;
 }
