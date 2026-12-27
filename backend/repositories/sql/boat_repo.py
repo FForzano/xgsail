@@ -13,7 +13,7 @@ from sqlalchemy.orm import aliased as orm_aliased
 from ...db.models import (
     BoatClaimORM, BoatClassORM, BoatNoteORM, BoatORM, BoatPhotoORM, DeviceORM,
     LiveRecordingORM, OfficialStandingsORM, PolarPointORM, RegattaEntryORM,
-    ResultORM, SessionORM, UserBoatORM,
+    ResultORM, RigSheetORM, SessionORM, UserBoatORM,
 )
 from ...db.models.boat import USER_BOAT_ROLES
 
@@ -644,6 +644,15 @@ class SqlBoatRepo:
     @staticmethod
     def _merge_photos_and_notes(s, source_id: uuid.UUID,
                                 target_id: uuid.UUID) -> "dict[str, int]":
+        # Rig sheets move over; the target's reference sheet stays the only one.
+        if s.scalars(select(RigSheetORM.id).where(
+                RigSheetORM.boat_id == target_id, RigSheetORM.is_reference)).first():
+            s.execute(update(RigSheetORM).where(RigSheetORM.boat_id == source_id)
+                      .values(is_reference=False))
+        sheets = s.execute(
+            update(RigSheetORM).where(RigSheetORM.boat_id == source_id)
+            .values(boat_id=target_id)
+        ).rowcount
         # boat_photos is unique on (boat_id, image_id) — the same picture
         # already linked to the target is just a duplicate link.
         taken = select(BoatPhotoORM.image_id).where(BoatPhotoORM.boat_id == target_id)
@@ -667,7 +676,7 @@ class SqlBoatRepo:
             update(BoatNoteORM).where(BoatNoteORM.boat_id == source_id)
             .values(boat_id=target_id, position=BoatNoteORM.position + offset)
         ).rowcount
-        return {"photos": photos, "notes": notes}
+        return {"photos": photos, "notes": notes, "rig_sheets": sheets}
 
     @staticmethod
     def _merge_claims(s, source_id: uuid.UUID, target_id: uuid.UUID) -> "dict[str, int]":

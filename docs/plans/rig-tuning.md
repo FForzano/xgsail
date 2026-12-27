@@ -1,6 +1,7 @@
 # Regolazioni: registro di rig tuning per barca
 
-Proposta, non ancora implementata. Spunto: l'app
+Fase 1 implementata (scheda **Regolazioni** nel quaderno della barca); le altre sono
+da fare. Spunto: l'app
 [Rig-Sense di Spinlock](https://apps.apple.com/us/app/spinlock-rig-sense/id1002143905),
 che ha due concetti, i **template** (quali controlli e quali fasce di vento) e i **log**
 (i valori messi quel giorno, con vento, mare e vele), più confronto storico, un
@@ -31,12 +32,13 @@ Dal [manuale](https://www.rssailingstore.com/files//9ce12a50-80a7-49fc-a566-a85f
 
 ## Modello
 
-Uguale, con due entità.
-
-| Entità | Contenuto |
+| Cosa | Dove |
 |---|---|
-| `rig_templates` | righe e fasce di vento; di classe (`boat_class_id`, forniti da noi) o di una barca |
-| `rig_sheets` | tabella di una barca: copia di righe e fasce, celle, colonna base, nota, foto, data, `session_id` facoltativo |
+| `rig_sheets` (+ `rig_sheet_photos`) | tabella di una barca: righe e fasce, celle, colonna base, nota, foto, data |
+| template di classe | `frontend/src/components/rig/templates.ts`: solo nomi delle regolazioni e fasce |
+
+I template sono testo dell'interfaccia, quindi non stanno nel database. Un template di
+barca non serve: si copia una tabella esistente. `session_id` arriva con la fase 2.
 
 Righe, fasce e celle stanno in colonne JSON validate dai DTO. Vele e fiocchi non sono un
 concetto a parte: sono una riga della tabella, o una scheda in più.
@@ -63,7 +65,7 @@ questo entra nel payload pubblico della barca.
   alto, le altre sotto per data.
 - "Nuova scheda" parte da un template o copiando una scheda esistente.
 - Nella pagina dell'uscita, "Regolazioni usate", con la colonna del vento stimato evidenziata.
-- In acqua (app nativa) la tabella si legge offline.
+- In acqua (app nativa) la tabella si legge offline (da fare).
 
 ## Fasi
 

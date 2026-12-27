@@ -38,6 +38,7 @@ class Repositories:
         admin_log,
         gamification,
         quiz,
+        rig,
     ):
         self.users = users
         self.auth_tokens = auth_tokens
@@ -63,3 +64,4 @@ class Repositories:
         self.admin_log = admin_log
         self.gamification = gamification
         self.quiz = quiz
+        self.rig = rig

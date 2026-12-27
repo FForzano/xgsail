@@ -10,6 +10,7 @@ import {
   Pencil,
   ScrollText,
   Search,
+  SlidersHorizontal,
   Trash2,
 } from "lucide-react";
 import { boatsService, boatKeys } from "@/services/boats";
@@ -26,6 +27,7 @@ import { RichTextField } from "@/components/ui/RichTextField";
 import { RichText } from "@/components/ui/RichText";
 import { Modal } from "@/components/ui/Modal";
 import { SessionNotesEditor } from "@/components/session/SessionNotesEditor";
+import { RigTab } from "@/components/rig/RigTab";
 import { Spinner } from "@/components/ui/Spinner";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { fmtDateTime } from "@/utils/format";
@@ -33,7 +35,7 @@ import { richTextExcerpt } from "@/utils/richTextExcerpt";
 import type { BoatNote, BoatSessionNote, UUID } from "@/types";
 import styles from "./BoatNotebook.module.css";
 
-type Tab = "notebook" | "log";
+type Tab = "notebook" | "rig" | "log";
 const LOG_PAGE_SIZE = 20;
 const LOG_SEARCH_DEBOUNCE_MS = 300;
 
@@ -316,6 +318,7 @@ export function BoatNotebookPage() {
 
   const tabs = [
     { id: "notebook" as const, label: t("boatNotes.tabShort"), Icon: NotebookText, count: notes.data?.length },
+    { id: "rig" as const, label: t("rig.tabShort"), Icon: SlidersHorizontal, count: undefined },
     // No count badge here: with pagination, `sessionNoteList.length` is only
     // "loaded so far," not the true total, and showing it as if it were the
     // total would misrepresent it (unlike the notebook tab, which has none).
@@ -432,6 +435,10 @@ export function BoatNotebookPage() {
             )}
           </div>
         </Section>
+      ) : tab === "rig" ? (
+        <div role="tabpanel" id="boat-nb-panel-rig" aria-labelledby="boat-nb-tab-rig">
+          <RigTab boatId={boatId!} manager={manager} />
+        </div>
       ) : (
         <Section className={styles.panel}>
           <div

@@ -1535,3 +1535,33 @@ export interface QuizQuestionFields {
 
 export type QuizQuestion = QuizQuestionFields & { id: UUID };
 export type QuizManagedTopic = QuizTopicFields & { id: UUID; total: number };
+
+/** A wind band in knots; `to: null` means "and above". */
+export interface RigBand {
+  from: number;
+  to: number | null;
+}
+
+export interface RigTable {
+  bands: RigBand[];
+  rows: { name: string; cells: string[] }[];
+}
+
+/** What the editor writes — see POST/PATCH /boats/{id}/rig-sheets. */
+export interface RigSheetDraft {
+  name: string;
+  table: RigTable;
+  base_band: number | null;
+  note: string | null;
+  sheet_date: string | null;
+}
+
+export interface RigSheet extends RigSheetDraft {
+  id: UUID;
+  boat_id: UUID;
+  is_reference: boolean;
+  created_at: string;
+  author: { id: UUID; first_name?: string | null; last_name?: string | null } | null;
+  can_edit: boolean;
+  photos: ImageRef[];
+}
